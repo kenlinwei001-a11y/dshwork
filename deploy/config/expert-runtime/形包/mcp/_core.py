@@ -22,6 +22,7 @@ import os
 import pathlib
 import re
 import sqlite3
+import subprocess
 import sys
 import traceback
 
@@ -3648,6 +3649,40 @@ def list_human_owned(project, section=None):
             "sections": sections}
 
 
+
+def _proof_gate_check(project, section):
+    """Optional proof-ledger pre-submit gate.
+
+    A project opts in by creating `.proof-ledger/ledger.jsonl`.  The mode file
+    (`.proof-ledger/mode`) is observe|warn|block; missing mode defaults to
+    observe so installing the ledger cannot break existing writers.
+    """
+    ledger_dir = PROJECTS / str(project) / ".proof-ledger"
+    if not (ledger_dir / "ledger.jsonl").is_file():
+        return None
+    try:
+        mode = (ledger_dir / "mode").read_text(encoding="utf-8").strip() or "observe"
+    except Exception:
+        mode = "observe"
+    script = pathlib.Path.home() / ".agents" / "skills" / "writing-core" / "scripts" / "proof_ledger.py"
+    if not script.is_file():
+        return {"mode": mode, "advisory": "proof ledger tool missing"}
+    task = "T-" + str(section)
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(script), "gate", "--dir", str(ledger_dir), "--task", task],
+            capture_output=True, text=True, timeout=60)
+        data = json.loads((proc.stdout or "").strip() or "{}")
+    except Exception as exc:
+        data = {"ok": False, "error": "%s: %s" % (type(exc).__name__, exc)}
+        proc = None
+    ok = bool(data.get("ok"))
+    if mode == "block" and not ok:
+        return {"mode": mode, "block": True, "result": data}
+    if mode == "warn" and not ok:
+        return {"mode": mode, "advisory": "proof ledger debt: %s" % data.get("proof_debt"), "result": data}
+    return {"mode": mode, "ok": ok, "result": data}
+
 def submit_draft(project, section, text, chapter=None, actor="ai", base_sha256=None,
                  rewrite_human_owned=False, allow_overwrite=None, allow_unsourced=False):
     """交稿：章号校验 → base_sha256 检查 → 段落对齐（人改段冲突）→ 写盘 →
@@ -3665,6 +3700,15 @@ def submit_draft(project, section, text, chapter=None, actor="ai", base_sha256=N
                 "human_owned_file": str(_human_owned_path(project, section))}
     _failed = _run_submit_gates(project, section, text)
     _advisories = list(_LAST_GATE_ADVISORIES)
+    _proof = _proof_gate_check(project, section)
+    if _proof and _proof.get("block"):
+        return {"ok": False, "error": "proof_gate_failed", "section": section,
+                "proof": _proof.get("result") or {},
+                "hint": "清偿 proof debt 或把 .proof-ledger/mode 改为 observe/warn"}
+    if _proof and _proof.get("advisory"):
+        _advisories.append({"gate": "PROOF-LEDGER", "level": "advisory",
+                            "reason": _proof.get("advisory"),
+                            "proof": _proof.get("result") or {}})
     if allow_unsourced:
         _failed = [f for f in _failed if f.get("gate") != "G-UNSOURCED"]
     if _failed:

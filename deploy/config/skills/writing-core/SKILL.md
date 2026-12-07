@@ -91,6 +91,55 @@ python3 "$HOME/.agents/skills/writing-core/scripts/pipeline_consumer.py" audit-c
 - `writing-context` 的 contract 是写作范围：`required_questions` 必须逐条落点；`claim_refs`、`standard_refs`、`calculation_refs` 只能引用 contract 给的值；contract 未覆盖的问题先登记缺口。
 - `audit-context` 只提供确定性检查证据，**不替代 audit 的语义/对抗判断**；audit 仍须按自身准则独立判定。
 
+
+## Runtime proof ledger（P0，项目 opt-in）
+
+项目根出现 `.proof-ledger/ledger.jsonl` 时，`submit_draft` 会检查 proof debt。
+模式写在 `.proof-ledger/mode`：`observe`（只记录）/ `warn`（返回 advisory）/
+`block`（debt>0 直接拒绝交稿）。
+
+### 开工 seed
+
+```bash
+python3 "$HOME/.agents/skills/writing-core/scripts/proof_log.py" seed \
+  --project <项目> --section <节> --mode observe
+```
+
+### 逐段 append
+
+每写完一个子节，写 `_proof/<节>-claims.json`：
+
+```json
+[
+  {
+    "claim_id": "C-5.3-012",
+    "claim": "重现期两套口径并列，不裁决",
+    "status": "supported",
+    "obligation_refs": ["O-5.3#1.4"],
+    "evidence_refs": ["P-e9574afe0876"],
+    "calculation_refs": [],
+    "standard_refs": [],
+    "reasoning": "两套口径不能相互印证，按 304 说明并列披露"
+  }
+]
+```
+
+然后：
+
+```bash
+python3 "$HOME/.agents/skills/writing-core/scripts/proof_log.py" append \
+  --project <项目> --section <节> --claims _proof/<节>-claims.json
+python3 "$HOME/.agents/skills/writing-core/scripts/proof_log.py" gate \
+  --project <项目> --section <节>
+```
+
+### 铁律
+
+- claim 必须带可解析的 evidence/calculation/standard/gap；没有就写 `status: gap` 并登记缺口。
+- 不得为了降 debt 把无证据 claim 标成 supported；ledger 会把它算成 unsupported。
+- `gate` 不 PASS 时先清偿债务（补证据/补义务/登记缺口），不得改 `.proof-ledger` 文件。
+- `block` 模式只用于 baseline 校准后的项目；新项目先用 `observe`，否则会被历史债务卡死。
+
 ## 执行步骤
 
 1. 回改优先：`list_rev_tasks(project)`；SYNC 必改、REVIEW 送审、CAUSAL 核对。调用失败 → 停并上报。
