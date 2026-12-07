@@ -31,3 +31,19 @@ _core.submit_draft(demo,1.1,body) -> ok, body_sha256=019ab1a3eb348d0b
 说明：临时 home 没有官方 `@deepseek-ai/dsh-tools`，直接 `node import` report-runtime
 插件会缺 peer 依赖；真实部署由官方 DSH profile 提供。该插件已在 bundles 里，
 重启后由宿主加载。
+
+## 终验（2026-12-07 14:55）
+
+在 `/tmp/openbox-final` 从零执行 `install-local-config.sh`：
+
+```text
+install rc=0
+list_blocks('5')                 -> 188 blocks
+gen/self_check.py 1.1 demo       -> rc=0
+gen/audit_precheck.py 1.1 demo   -> rc=0
+pid_status(demo, 1.1)            -> ok
+section_status(demo, 1.1)        -> ok
+submit_draft(demo, 1.1, body)    -> ok, body_sha256=019ab1a3eb348d0b
+```
+
+模板项目正文只有占位内容，self_check 报 C1 major 是写前预期，不是安装失败。
