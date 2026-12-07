@@ -5,14 +5,17 @@ trigger:
   event: "reference.selected"
   address_types: ["local_dir", "local_manifest", "http_manifest"]
   payload:
-    reference_report_address: "string; 必填；本地目录/本地 manifest/HTTP(S) manifest URL"
+    reference_index_address: "string; 优先；向量库/章节索引服务 HTTP base 或本地 index"
+    reference_report_address: "string; fallback；本地目录/本地 manifest/HTTP(S) manifest URL"
+    report_ids: "array; 本次选中的报告"
     report_id: "string"
     sections: "array; 可选，限定本次参考的章节"
     mode: "structure | structure+wording"
     selected_by: "string; 可选"
 rules:
   - "没有地址：正常启动，只用形包 + 项目融合事实。"
-  - "有地址：写作团按 canonical_section 读取对应章节/子章节，只借文体与结构，不借事实。"
+  - "有 reference_index_address：先查章节索引，再在选中章节内查子章节索引，只借文体与结构，不借事实。"
+  - "只有 reference_report_address：按单报告包读取对应章节/子章节。"
   - "地址不可读：停手上报 E_REFERENCE_ADDRESS，不得假装没有参考报告。"
   - "参考报告不是证据：数字、专名、结论、标准不得继承。"
 layout:

@@ -153,10 +153,16 @@ python3 "$HOME/.agents/skills/writing-core/shape/shape_fusion.py" build \
 
 ### 客户选了
 
-系统会推送 `reference_report_address`，或你提供报告包路径：
+优先使用 `reference_index_address`（向量库 + 章节索引 + 子章节索引）：
+写作团先按节标题/canonical_section 查章节，再在选中章节内按子章节标题查片段。
+
+如果只有单份报告包，也可以用 `reference_report_address`：
 
 ```text
-参考报告地址（本地目录/本地 manifest/HTTP(S) manifest URL 均可）：
+reference_index_address：
+http://127.0.0.1:PORT/reference
+
+或单报告包地址：
 /Users/apple/Desktop/可研-亮马J/07-参考报告
 
 只按 canonical_section 读取 2–3 段参考；

@@ -101,17 +101,30 @@ python3 "$HOME/.agents/skills/writing-core/scripts/docx_export.py" \
 
 ## 参考历史报告（P1，可选）
 
-系统会在客户选择历史报告后推送 `reference.selected`，payload 至少包含：
+系统会在客户选择历史报告后推送 `reference.selected`。优先使用**两段检索**：
 
-- `reference_report_address`：报告包地址（本地目录、本地 manifest，或 HTTP(S) manifest URL）；
+1. **章节索引**：按节标题/canonical_section 找章节；
+2. **子章节索引**：在选中的章节内按子章节标题找片段。
+
+payload 至少包含：
+
+- `reference_index_address`：向量库/章节索引服务地址（HTTP base 或本地 index）；
+- `reference_report_address`：单报告包 fallback（本地目录/manifest/HTTP(S) manifest）；
+- `report_ids`：本次选中的报告（可选）；
 - `sections`：本次参考的章节（可选）；
 - `mode`：`structure` 或 `structure+wording`。
 
 处理规则：
 
-- **有地址**：用 `$HOME/.agents/skills/writing-core/shape/reference_pack.py show --address <地址> --section <节>` 读取对应章节/子章节；只借文体、段落节奏、结构提示，不借事实。
+- **有 `reference_index_address`**：
+  1. 从 Section Contract 取节标题、`canonical_section`、`subsections`；
+  2. 调：
+     `reference_search.py search --address <地址> --chapter "<节标题/canonical_section>" --subsection "<子章节标题>" --report-ids <ids> --top-k 3`
+  3. 工具先查章节索引，再在选中章节内查子章节索引；
+  4. 每节取 2–3 段，按分数/质量排序，低分/未批准不取。
+- **只有 `reference_report_address`**：按 `reference_pack.py show --address ... --section ...` 读单报告包。
 - 章节检索卡：`references/chapter-reference-map.yaml`（每章 canonical sections + query terms）。
-- 参考包构建：`shape/reference_build.py`（报告 docx/md → reference_pack.json + sections）。
+- 参考包构建：`shape/reference_build.py`（离线 fallback）。
 - 参考泄漏检查：`shape/reference_guard.py`（数字/专名/长段复制）。
 - **无地址**：正常启动，只用形包 + 项目融合事实，不等待、不轮询。
 - **地址不可读**：停手上报 `E_REFERENCE_ADDRESS`，不得假装没有参考报告。

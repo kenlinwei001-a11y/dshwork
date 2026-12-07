@@ -54,7 +54,7 @@ argument-brief -> chapter-writer -> argument-revision -> submit_draft
 - 正文只写报告内容；冲突/缺口/限制/证据引用/claim 编号进 `_annotations/<section>.json`，由文档构建导出 Word 批注，不写在正文段落。
 - 文体采用智库提法：每节 1–2 处“以‘A、B’为原则 / 形成‘A即B’ / 以‘A、B、C’为基本策略”，提法后必须有机制、数据或来源；禁止空喊口号和无证据的“真正实现/领先/完美”。
 - 标准节优先复用 `writing-core/modules/` 的经审模块；填槽后仍按 C1–C6 重新取证；模块不得携带项目事实。
-- 参考历史报告是可选输入：收到 `reference.selected` 的 `reference_report_address` 后，按 section 读取 2–3 段参考片段，只借文体/结构，不借事实；无地址正常启动，地址不可读停手上报。
+- 参考历史报告是可选输入：收到 `reference.selected` 后，优先用 `reference_index_address` 先查章节索引、再查子章节索引，取 2–3 段；`reference_report_address` 只作单报告包 fallback。只借文体/结构，不借事实；无地址正常启动，地址不可读停手上报。
 - 目标驱动缺口闭合：每个 gap/not_found 必须有结论；客户项目事实禁止 web 代替；公开标准/政策/公开数据允许自动 web 检索，但搜索摘要不算证据，必须抓原文并留 URL/发布机构/日期/摘录/hash。
 - 写作—抽取互动：写作发现缺信息只发结构化 gap request（`_gaps/`/事件），不直接聊天；blocking=true 的节不得发布，其他节继续；抽取 resolved 后写手才填值。
 - 统一目标契约：所有角色按 `Goal / State / Actions / Evidence / Stop` 执行；抽取 ReAct、写作工作流+失败时 ReAct、审核结构化判定；没有证据不进下一步，没有停止条件不无限循环。
