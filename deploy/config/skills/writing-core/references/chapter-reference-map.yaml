@@ -1,0 +1,144 @@
+schema_version: '1.0'
+version: '2026-12-07'
+purpose: 章节 skill 的参考检索卡：每章查哪些 canonical section、用什么 query terms。
+rule: 只借文体/结构；不借事实/数字/专名/结论/标准；结构只认 Section Contract。
+chapters:
+  ch01-overview:
+    canonical_sections:
+    - '1.1'
+    - '1.2'
+    - '1.3'
+    - '1.4'
+    - '1.5'
+    - '1.6'
+    query_terms:
+    - 项目概况
+    - 项目单位
+    - 编制依据
+    - 研究过程
+    - 技术经济指标
+    - 结论建议
+  ch02-background:
+    canonical_sections:
+    - '2.1'
+    - '2.2'
+    - '2.3'
+    query_terms:
+    - 建设背景
+    - 政策符合性
+    - 规划符合性
+    - 建设必要性
+    - 需求缺口
+  ch03-demand:
+    canonical_sections:
+    - '3.1'
+    - '3.2'
+    - '3.3'
+    - '3.4'
+    - '3.5'
+    query_terms:
+    - 建设目标
+    - 服务范围
+    - 需求分析
+    - 建设内容
+    - 建设规模
+    - 产出方案
+  ch04-site:
+    canonical_sections:
+    - '4.1'
+    - '4.2'
+    - '4.3'
+    - '4.4'
+    query_terms:
+    - 选址
+    - 场址条件
+    - 工程地质
+    - 市政配套
+    - 要素保障
+  ch05-scheme:
+    canonical_sections:
+    - '5.1'
+    - '5.2'
+    - '5.3'
+    - '5.4'
+    - '5.5'
+    - '5.6'
+    - '5.7'
+    - '5.8'
+    - '5.9'
+    - '5.10'
+    - '5.11'
+    - '7.1'
+    - '7.2'
+    - '7.3'
+    query_terms:
+    - 设计依据
+    - 工程概况
+    - 总体布局
+    - 总平面
+    - 交通组织
+    - 建筑设计
+    - 结构设计
+    - 给排水
+    - 暖通
+    - 电气
+    - 绿色设计
+    - 消防
+    - 无障碍
+    - 建设管理
+    - 实施进度
+    - 招标方案
+  ch06-operation:
+    canonical_sections:
+    - '6.1'
+    - '6.2'
+    - '6.3'
+    - '6.4'
+    query_terms:
+    - 运营模式
+    - 组织机构
+    - 人力资源
+    - 安全保障
+  ch07-finance:
+    canonical_sections:
+    - '8.1'
+    - '8.2'
+    - '8.3'
+    query_terms:
+    - 投资估算
+    - 资金筹措
+    - 财务评价
+    - 经济评价
+  ch08-impact:
+    canonical_sections:
+    - '9.1'
+    - '9.2'
+    - '9.3'
+    - '9.4'
+    query_terms:
+    - 社会影响
+    - 生态环境
+    - 节能
+    - 资源利用
+    - 卫生防疫
+    - 劳动安全
+  ch09-risk:
+    canonical_sections:
+    - '10.1'
+    - '10.2'
+    - '10.3'
+    - '10.4'
+    - '10.5'
+    query_terms:
+    - 风险识别
+    - 风险分析
+    - 风险评价
+    - 风险管控
+    - 风险结论
+  ch10-conclusion:
+    canonical_sections:
+    - '11.1'
+    - '11.2'
+    query_terms:
+    - 结论
+    - 建议

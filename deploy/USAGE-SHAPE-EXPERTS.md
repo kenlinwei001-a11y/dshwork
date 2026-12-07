@@ -156,7 +156,7 @@ python3 "$HOME/.agents/skills/writing-core/shape/shape_fusion.py" build \
 系统会推送 `reference_report_address`，或你提供报告包路径：
 
 ```text
-参考报告地址：
+参考报告地址（本地目录/本地 manifest/HTTP(S) manifest URL 均可）：
 /Users/apple/Desktop/可研-亮马J/07-参考报告
 
 只按 canonical_section 读取 2–3 段参考；

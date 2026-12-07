@@ -3,8 +3,9 @@ version: "2026-12-07"
 purpose: "系统把客户选择的历史报告推送给推演写作专家团时使用的地址契约。"
 trigger:
   event: "reference.selected"
+  address_types: ["local_dir", "local_manifest", "http_manifest"]
   payload:
-    reference_report_address: "string; 必填"
+    reference_report_address: "string; 必填；本地目录/本地 manifest/HTTP(S) manifest URL"
     report_id: "string"
     sections: "array; 可选，限定本次参考的章节"
     mode: "structure | structure+wording"

@@ -22,10 +22,25 @@ import argparse
 import json
 import pathlib
 import sys
+import urllib.parse
+import urllib.request
 
 
 class ReferencePackError(RuntimeError):
     pass
+
+
+def _is_remote(address):
+    return str(address).startswith(("http://", "https://"))
+
+
+def _fetch_text(url, max_bytes=2_000_000):
+    req = urllib.request.Request(str(url), headers={"User-Agent": "workdsh-reference-pack/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = resp.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise ReferencePackError("E_REFERENCE_ADDRESS: remote section too large")
+    return data.decode("utf-8", errors="replace")
 
 
 def _manifest_path(address):
@@ -36,13 +51,23 @@ def _manifest_path(address):
 
 
 def load(address):
-    p = _manifest_path(address)
-    if not p.is_file():
-        raise ReferencePackError("E_REFERENCE_ADDRESS: manifest not found: %s" % p)
-    data = json.loads(p.read_text(encoding="utf-8"))
+    raw = str(address)
+    if _is_remote(raw):
+        try:
+            data = json.loads(_fetch_text(raw))
+        except Exception as exc:
+            raise ReferencePackError("E_REFERENCE_ADDRESS: manifest fetch failed: %s" % exc)
+        data["_base"] = raw.rsplit("/", 1)[0] + "/"
+        data["_remote"] = True
+    else:
+        p = _manifest_path(raw)
+        if not p.is_file():
+            raise ReferencePackError("E_REFERENCE_ADDRESS: manifest not found: %s" % p)
+        data = json.loads(p.read_text(encoding="utf-8"))
+        data["_base"] = str(p.parent)
+        data["_remote"] = False
     if not isinstance(data, dict) or not isinstance(data.get("sections"), dict):
         raise ReferencePackError("E_REFERENCE_ADDRESS: invalid manifest")
-    data["_base"] = str(p.parent)
     return data
 
 
@@ -58,6 +83,10 @@ def section(address, section_id, max_chars=3000):
     data = load(address)
     entry = (data.get("sections") or {}).get(str(section_id))
     if not entry:
+        alias = (data.get("aliases") or {}).get(str(section_id))
+        if alias:
+            entry = (data.get("sections") or {}).get(str(alias))
+    if not entry:
         # Allow canonical-section fallback (e.g. 5.2.1 -> 5.1).
         for k, v in (data.get("sections") or {}).items():
             if str(v.get("canonical_section")) == str(section_id):
@@ -67,8 +96,15 @@ def section(address, section_id, max_chars=3000):
         return {"ok": True, "report_id": data.get("report_id"),
                 "section": section_id, "snippets": [],
                 "note": "no section in reference pack"}
-    path = _safe_path(data["_base"], entry.get("path") or "")
-    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    if data.get("_remote"):
+        path = urllib.parse.urljoin(data["_base"], entry.get("path") or "")
+        try:
+            text = _fetch_text(path)
+        except Exception:
+            text = ""
+    else:
+        path = _safe_path(data["_base"], entry.get("path") or "")
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
     text = text[:max_chars]
     return {
         "ok": True,
