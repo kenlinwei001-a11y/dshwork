@@ -1,0 +1,61 @@
+{
+  "score": 130,
+  "total": 130,
+  "ok": true,
+  "checks": [
+    {
+      "id": "A1.tests",
+      "ok": true,
+      "detail": "q': 7, 'replay_events': 1, 'projections': ['T']}\nASSERT recover.replay: PASS {'ok': True, 'checkpoint': {'task': 'T', 'seq': 6, 'event_hash': 'e6feb7f02160a26befe68afcf033022431ca71b04568c452072fee4bd48251ba', 'projection_hash': 'b78504ba1ef1324d0a15904b368bede24eee2d7f5a709698568833eebe2004d6', 'proof_debt': 0, 'quality': 1.0, 'ts': '2026-12-07T15:29:26+0800', 'signature': '0e0d5fc4cb8403b6e5e10b6aee2553a30592c4bc4e44b33d747f2a6a2e5d74da'}, 'from_seq': 6, 'to_seq': 7, 'replay_events': 1, 'projections': ['T']}\nASSERT recover.chain: PASS {'ok': True, 'events': 7, 'errors': []}\nASSERT tamper.cha",
+      "points": 60
+    },
+    {
+      "id": "A1.mutations",
+      "ok": true,
+      "detail": "ARTIAL', 'where': 'O-1', 'message': 'obligation only partially supported'}]}\nASSERT mut.evidence_unresolved: PASS {'ok': False, 'task': 'T', 'projection_hash': '99a68838ca09d0cd1b8a82d4fd7b922f889b2d2c209902739ccf4e505cbf7dc3', 'proof_debt': 1.5, 'quality': 0.5, 'blockers': [{'code': 'E_EVIDENCE_UNRESOLVED', 'where': 'P-2', 'message': 'evidence source unresolved'}, {'code': 'E_OBLIGATION_PARTIAL', 'where': 'O-1', 'message': 'obligation only partially supported'}]}\nASSERT mut.conflict: PASS {'ok': False, 'task': 'T', 'projection_hash': 'a94a6e9abaaea480ea582abde3b89c0cc7037de1998678adb364339288",
+      "points": 20
+    },
+    {
+      "id": "A1.seed_rc",
+      "ok": true,
+      "detail": "{\n  \"ok\": true,\n  \"ledger\": \"/var/folders/s5/h10bkvvx6t5brvxmrcjdyv2c0000gn/T/pcl-accept-9u0ssy2t/ledger\",\n  \"verdict\": \"FAIL\",\n  \"quality\": 0.92328,\n  \"proof_debt\": 14.5,\n  \"obligations\": 17,\n  \"claims\": 159,\n  \"evidence\": 448,\n  \"conflicts\": 5,\n  \"gaps\": 8,\n  \"blockers\": 17,\n  \"sample_blockers\": [\n    {\n      \"code\": \"E_EVIDENCE_UNKNOWN\",\n      \"where\": \"批次-02#43\",\n      \"message\": \"evidence not attached in ledger\"\n    },\n    {\n      \"code\": \"E_EVIDENCE_UNKNOWN\",\n      \"where\": \"批次-02#46\",\n      \"message\": \"evidence not attached in ledger\"\n    },\n    {\n      \"code\": \"E_EVIDENCE_UNKNOWN\",\n   ",
+      "points": 10
+    },
+    {
+      "id": "A1.seed_obligations",
+      "ok": true,
+      "detail": "17",
+      "points": 5
+    },
+    {
+      "id": "A1.seed_q",
+      "ok": true,
+      "detail": "0.92328",
+      "points": 5
+    },
+    {
+      "id": "A1.chain",
+      "ok": true,
+      "detail": "{\n  \"ok\": true,\n  \"events\": 629,\n  \"errors\": []\n}\n",
+      "points": 10
+    },
+    {
+      "id": "A1.gate_blocks_debt",
+      "ok": true,
+      "detail": "ally supported\"\n    },\n    {\n      \"code\": \"E_OBLIGATION_OPEN\",\n      \"where\": \"O-5.3#2.8\",\n      \"message\": \"obligation has no claim\"\n    },\n    {\n      \"code\": \"E_OBLIGATION_OPEN\",\n      \"where\": \"O-5.3#2.9\",\n      \"message\": \"obligation has no claim\"\n    },\n    {\n      \"code\": \"E_OBLIGATION_PARTIAL\",\n      \"where\": \"O-5.3#3.1\",\n      \"message\": \"obligation only partially supported\"\n    }\n  ]\n}\n",
+      "points": 5
+    },
+    {
+      "id": "A1.audit_independent",
+      "ok": true,
+      "detail": "FAIL",
+      "points": 5
+    },
+    {
+      "id": "A1.no_live_write",
+      "ok": true,
+      "detail": "[]",
+      "points": 10
+    }
+  ]
+}

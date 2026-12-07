@@ -1,0 +1,18 @@
+loop: LOOP-20261207-PROOF-LEDGER
+title: 无人参与 runtime 评测 · Proof-Carrying Ledger
+architect: apple-09
+phase: "T2-integration"
+status: "P0 code+openbox+mutation done; live observe seeded; restart + real LLM writer append pending"
+next: "live seed observe；重启 preview；真实 chapter-writer 写 _proof claims；39 节 baseline+变异"
+dod: DOD.md
+history:
+  - at: "2026-12-07T15:10:00+08:00"
+    event: "loop created; design: one append-only proof ledger covers audit/context/permissions/quality/recovery"
+  - at: "2026-12-07T15:20:00+08:00"
+    event: "T1 accepted 110/110; tests 20 asserts; 5.3 seed Q=0.92328 debt=14.5 gate=FAIL; no live writes"
+  - at: "2026-12-07T15:35:00+08:00"
+    event: "P0 wiring: submit_draft proof gate observe/warn/block; proof_log/proof_section live; skill updated; team rev-e03bc5fa611d; openbox tested; pushed d6adcde2d2"
+  - at: "2026-12-07T15:24:00+08:00"
+    event: "live 5.3/7.1 .proof-ledger seeded mode=observe; debt 14.5/1.0; body+DB hashes unchanged; gate activates on next restart"
+  - at: "2026-12-07T15:40:00+08:00"
+    event: "mutation suite 5/5 PASS; acceptance 130/130; live 5.3/7.1 observe ledgers seeded; running service still old _core until restart"
