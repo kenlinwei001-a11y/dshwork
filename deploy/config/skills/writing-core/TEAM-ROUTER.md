@@ -21,6 +21,7 @@ argument-brief -> chapter-writer -> argument-revision -> submit_draft
 - 公共写作规则：`writing-core`
 - 全篇章节索引：`writing-core/references/report-outline.yaml`（10 章 40 节；不含页码）
 - 可复用交集形包：`writing-core/references/canonical-outline.yaml`（11 章 50 节）+ `shape-writing.yaml` / `shape-extraction.yaml`
+- 融合工具：`writing-core/shape/shape_fusion.py`（确定性编译，不是独立专家；主理人调用）
 - 布局与参考：`writing-core/shape/layout_templates.yaml`、`references/reference-handoff.yaml`
   - 章序：1 概述 / 2 项目背景和建设必要性 / 3 项目需求分析与产出方案 / 4 项目选址与要素保障 / 5 项目建设方案 / 6 项目运营方案 / 7 项目投融资与财务方案 / 8 影响效果分析 / 9 项目风险管控方案 / 10 研究结论及建议
   - 附表：投资估算表；附图：总平面、鸟瞰、效果、地下层/首层/二至四层平面、立面、剖面

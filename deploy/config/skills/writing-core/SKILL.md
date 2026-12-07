@@ -31,6 +31,7 @@ version: "2026-12-07"
 - 抽取投影：`references/shape-extraction.yaml`（槽位/证据提示/状态）。
 - 两份历史报告来源映射：`references/shape-crosswalk.md`。
 - 布局模板：`shape/layout_templates.yaml`；校验/渲染：`shape/layout_compiler.py`。
+- 融合工具：`shape/shape_fusion.py`（确定性，不是专家）；主理人用它把 `fusion.json + 形包-写作 + canonical + layout` 编译成每节 Section Contract。
 - 形包是项目无关的；项目值、证据、冲突、缺口必须来自融合产物，不得写进形包。
 
 ## 正文与批注分离（P0）
