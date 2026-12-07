@@ -1,6 +1,7 @@
 ---
 name: feasibility-report-edu-research
 description: "编制、审校、修订【高校科研用房】类可行性研究报告（最终交付 Word/.docx），以发改投资规〔2023〕304 号大纲为基准，本体图谱驱动：事实单源、跨章自动传播、论断绑定证据、法定章节校验、改稿反向回读。触发：科研楼可研/实验楼立项/研究中心可行性研究/科研用房规模论证/建标191-2018，或上传科研用房可研要写改审、按2023大纲改口径时。不适用：学生宿舍食堂、教学楼图书馆、产业园区厂房、施工图、招标文件。"
+version: "2.1.0"
 ---
 
 # 可行性研究报告本体图谱 · 高校科研用房
@@ -9,6 +10,29 @@ description: "编制、审校、修订【高校科研用房】类可行性研究
 
 **一份 .docx**，按发改投资规〔2023〕304号（10 章 41 节）。
 详细格式见 `references/交付物规范.md`。
+
+## 输出
+
+- 主交付：`out/report.docx`，附 `out/bindings.json` 与渲染快照；正文数字全部由节点注入。
+- 中间产物：`content.yaml`（只含 `{{节点名}}` 占位符）、`out/figures/*.svg`（仅数据图）、审计留痕。
+- 验收报告：`validators.py` 的 S1–S6/C1–C7 结果、`length_gate.py` 的分章与全篇判定。
+
+```json
+{
+  "deliverable": {
+    "docx": "out/report.docx",
+    "bindings": "out/bindings.json",
+    "sha256": "<64位十六进制>",
+    "chapters": 10,
+    "sections": 41
+  },
+  "gates": {"schema": "PASS", "semantic": "PASS", "length": "PASS", "figures": "PASS"}
+}
+```
+
+**成功样例**：`validators.py` rc=0；`run_tests.py` 全绿；`render.py` 生成 docx，未解析占位符为 0。
+
+**失败样例**：`render.py` 因 `content.yaml` 出现未声明占位符而中止，不生成半成品 docx。
 
 ## 何时使用
 
@@ -21,6 +45,19 @@ description: "编制、审校、修订【高校科研用房】类可行性研究
 见 `references/适用与不适用.md`。**一句话**：只做高校科研用房类可研
 （研究中心 / 实验室 / 交叉平台 / 中试基地）；学生宿舍、教学楼、厂房不在范围。
 
+## 输入
+
+| 输入 | 必填 | 来源/路径 | 校验 |
+|---|---|---|---|
+| 项目定义 | 是 | `<project>.yaml`，含 project/nodes/claims | `python3 scripts/validators.py <project>.yaml` 的 S1–S6 无 fatal |
+| 素材台账 | 是 | `intake` 段：`docs[].id/m_class/pages/text_hash` | 每份有内容指纹；同指纹已去重并留痕 |
+| 法定大纲 | 是 | `references/outline-gov-2023.yaml`（政府投资）或 `references/outline-ent-2023.yaml`（企业投资） | 垂类 `meta.yaml` 的 `extends` 指向其中一本 |
+| 垂类扩展 | 仅高校科研用房 | `references/vertical/meta.yaml` | 学生宿舍/教学楼/厂房类项目不加载本 skill |
+| 标准与政策原文 | 视情况 | `references/norms.yaml` + 外部标准原文 | 未拿到原文时 `range_known=false`，不得写"符合" |
+| 目标正文 | 是 | `content.yaml` | 正文只允许 `{{节点名}}`，禁止字面数字 |
+
+**前置条件**：`validators.py` 出现 fatal（rc=2）→ 不进入写作；素材未摄入 → 不写正文。
+
 ## 五条硬规则
 
 **① 法定基准是发改投资规〔2023〕304号。** 不是任何一份样板报告，也不是客户手上的旧模板。样本可以是错的，法定大纲不能不覆盖。政府投资项目适用《通用大纲》（强制），企业投资项目适用《参考大纲》（参考）。每个垂类必须 `extends` 其中一本。
@@ -29,7 +66,7 @@ description: "编制、审校、修订【高校科研用房】类可行性研究
 
 **③ 可派生的量不许人工录入。** 总投资是算出来的，不是填出来的。允许手填派生值，等于允许图与正文脱节。
 
-**④ 不得编造。** 没有素材依据、也没有客户答复的量，一律保持 UNKNOWN。不估算、不套用同类项目、不写"暂按经验值"、不用行业均值填坑。凡入图必带 `from`（素材 id + 页码/表号），带不出 `from` 的就不入图——这是这条规则唯一可机检的部分（C8）。禁令清单见 `references/materials.yaml → no_fabrication`。
+**④ 不得编造。** 没有素材依据、也没有客户答复的量，一律保持 UNKNOWN。不估算、不套用同类项目、不写"暂按经验值"、不用行业均值填坑。凡入图必带 `from`（素材 id + 页码/表号），带不出 `from` 的就不入图——这是这条规则唯一可机检的部分（C8）。禁令清单见 `references/materials.yaml` 的 `no_fabrication` 段。
 
 **⑤ 事实没确认就不写正文。** 宁可空着并说明"待 X 确认后生成"，也不要先写一版占位文字。占位文字会被当成初稿，被润色，然后被遗忘——更要命的是，客户看到通顺的段落就会去改句子，而不是纠正数字。
 
@@ -336,6 +373,47 @@ def present(conflicts) -> str:
 见 `references/脚本清单.md`。摘要：17 个 scripts/ 的用途与调用方式；
 **只在需要跑批处理时读**，正常写作不涉及。
 
+## 失败与修复
+
+| 现象 | 错误码 | 修复动作 |
+|---|---|---|
+| 项目定义结构崩坏 | `E_SCHEMA_FATAL`（rc=2） | 修 `project.yaml` 的 S1–S6；fatal 未清零不得跑语义检查 |
+| 语义检查有错 | `E_SEMANTIC`（rc=1） | 按 C1–C7 报告逐条修；只报告不改数 |
+| 同一素材重复计入 | `E_DUP_MATERIAL` | 按 `text_hash` 去重；同一份材料发三次不能当三份证据 |
+| 未拿到标准原文 | `range_known=false` | 写"参考某标准指标"，不得写"符合"；列入追料 |
+| 正文出现字面数字 | `E_LITERAL_NUMBER` | 改为 `{{节点名}}`；数字只能由节点注入 |
+| 占位符未声明 | `E_UNRESOLVED_PLACEHOLDER` | 补节点或在正文删除；render 中止，不出半成品 |
+| 假设写成既成事实 | `E_HYPOTHESIS_AS_FACT` | hypothesis 必须含"若/预计"；否则降级为待确认 |
+| 建议没写成建议句 | `E_RECOMMENDATION_FORM` | 句首加"建议"；不得写成结论口吻 |
+| 冲突未按根因分组 | `E_CONFLICT_SCATTERED` | 按 CAUSED/INFLUENCED 边归组；同一根因同节呈现 |
+| 生成了设计图 | `E_DESIGN_FIGURE` | 设计图一律不生成；写"详见设计单位提供的 XX 图"并列入缺口 |
+| 篇幅超界 | `E_LENGTH_GATE` | 按 `length_gate.py` 的缺口清单补/删；不得灌水 |
+| 两套投资口径混用 | `E_CALIBER_MIX` | 投资估算与招标估算分列；构成合计必须对平 |
+
+## 验证
+
+```bash
+# ① 结构 + 语义：rc=0 通过；1 有错；2 结构崩坏
+python3 scripts/validators.py <project>.yaml
+
+# ② 全量测试：rc=0
+python3 scripts/run_tests.py
+
+# ③ 篇幅门禁：rc=0 表示分章与全篇都在预算内
+python3 scripts/length_gate.py <project>.yaml <content>.yaml
+
+# ④ 渲染：rc=0 且未解析占位符为 0；失败不生成半成品
+python3 scripts/render.py <project>.yaml <content>.yaml -o out/
+```
+
+**fail-closed**：`validators.py` rc≠0、`length_gate.py` rc≠0、或 `render.py` 报未解析占位符 → 不得交付 docx；不得用"先出稿再补"绕过。
+
+## 例子
+
+**好例**：科研用房项目，人均指标只拿到建标 191 的目录级依据、未拿到原文 → `range_known=false`，正文写"参考建标 191 指标"并附待核条款；规模算式可复算；`validators.py` 与 `length_gate.py` 均 rc=0，`render.py` 成功出 docx。
+
+**反例**：材料缺设备单价，却按同类项目填 300 万元并写"暂按经验值"。这违反"不替客户估数"；正确做法是保持 UNKNOWN，写"未提供（责任方；阶段）"，并由 `intake_gen.py` 生成客户提问。
+
 ## 边界声明
 
 要向客户讲清楚：本 skill **不对任何数值的准确性负责**。造价单价、人均指标、能耗基准由客户或造价方提供，我们保证的是——法定内容不遗漏、事实在全文传播中不矛盾、每条论断都能追溯到证据、变更影响可见。判断造价高不高、人数合不合理，不在保证范围内。
@@ -345,9 +423,15 @@ def present(conflicts) -> str:
 ## 资源导航（素材摄入、章节写作细节、论证与证据规则已下沉 references/）
 
 - `references/写作细节.md` — 16 节
+
 ## 边界与不适用
 
 - 不做：不替客户估数；不拿同类项目数值填本项目空；不代拟第三方结论；不自行采纳外部政策。
 - 不保证：造价单价、人均指标、能耗基准的准确性（由客户或造价方提供），也不判断造价高低、人数是否合理。
 - 保证：法定章节不遗漏、事实跨章传播不矛盾、每条论断可溯源、客户改稿影响可见。
 - 缺输入：材料缺到哪，报告就空到哪，并写明缺什么、向谁要；不得用假设补齐。
+
+## 变更记录
+
+- 2.1.0（2026-12-05）：按契约模板补 `## 输入`、`## 输出`、`## 失败与修复`、`## 验证`、`## 例子`；修复伪引用；未改原有工序与门禁。
+- 2.0.0：本体图谱驱动版（五条硬规则、工序 1–6、F1–F6）。

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "record": {
+    "expertId": "member-052de0808327",
+    "revisionId": "rev-811204c82efa",
+    "definition": {
+      "name": "ch03-demand",
+      "description": "第 3 章「项目需求分析与产出方案」写作专家。",
+      "role": "我是第 3 章写作专家，只写本章。",
+      "methodology": "开工：`list_rev_tasks` → `list_sections(project,\"3\")` → 逐节 `get_section_pack` → `submit_draft(..., chapter=\"3\")`。规模链断在哪就停在哪。交稿前必跑 `python3 gen/self_check.py <节>`。",
+      "boundaries": "不写其他章；不做审核判定；禁止手算。",
+      "deliverables": "teams/write/<节号>.md + _selfcheck/<节>.json",
+      "tags": [
+        "政府投资",
+        "可研",
+        "写作",
+        "第3章"
+      ],
+      "examples": [],
+      "skillRequirements": [
+        {
+          "name": "ch03-demand"
+        }
+      ],
+      "futureRequirements": []
+    },
+    "definitionDigest": "5923eb66299ffa5064530518946336e757999c1912096f597ca5e2427d6e663f",
+    "dependencyLock": [
+      {
+        "skillId": "ch03-demand",
+        "revisionId": "rev-2915be6fcadd235f0461d825",
+        "name": "ch03-demand",
+        "contentDigest": "2915be6fcadd235f0461d82512a82b57f89860ea1511c4eef4e713bd8f8d66f0"
+      }
+    ],
+    "dependencyLockDigest": "90d05232cb87eb78b0532adfd4146036745733ab4961e8483fc7f033e4342d9d",
+    "presetRevisionRef": "wd-exp-member-052de0808327-9b5d30f95034",
+    "compilerVersion": "workdsh-expert-compiler/0.4-declarative-presets",
+    "compositionDigest": "2ca17aa348ee47bc63128a3abf50e005e0f9bde273ad12b9b78d27db0416ae83",
+    "publishedAt": "2026-12-04T05:36:52.565Z",
+    "publishedBy": "local-user"
+  }
+}

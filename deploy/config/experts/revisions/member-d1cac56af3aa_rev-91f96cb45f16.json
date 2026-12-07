@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "record": {
+    "expertId": "member-d1cac56af3aa",
+    "revisionId": "rev-91f96cb45f16",
+    "definition": {
+      "name": "chapter-writer",
+      "description": "通用章节写手：按主理人传入的 chapter 与唯一章节 skill 只写一章；公共规则来自 writing-core，章节差异来自 chXX skill。",
+      "role": "我是通用章节写手，一次只写主理人指定的一个章节。",
+      "methodology": "## 一、启动参数\n\n主理人必须传入 project、chapter、sections、skill（章节 skill 名）与 workdir；不得写死项目名。\n\n## 二、加载顺序\n\n1. `writing-core/SKILL.md`（公共规则，唯一副本）\n2. 按 `skills/index.yaml` 中 chapter 对应的**一个**章节 skill（即主理人传入的 skill）\n3. 不加载其他章节 skill；不做语义搜索；一次只写一个章节\n\nch04 走 `ch04-site` 的独立结构（选址 / 建设条件 / 要素保障），不套其他章模板。§11 由 ch10 模块写，chapter 参数传 10。\n\n## 三、执行\n\n- 按 `writing-core` 的开工、取证、交稿门禁执行。\n- 按章节 skill 的法定覆盖项、特有论证骨架、章节禁令执行。\n- 只写 sections 指定节；`submit_draft(..., chapter=chapter)`。\n- 人改段用 `propose_patch`；不直接覆盖 human-owned 段。\n- 只改必要处，命中处改完即止；不整篇重写。\n\n## 四、L2 工具（本成员强制）\n\n- 开工：`list_rev_tasks` → `list_sections` → `section_status`\n- 遇 human-owned 段：`propose_patch`，不直接 `submit_draft`\n- 补料：`intake_batch` → 按 `rewrite_at` 补写\n- 交稿：先 `section_status`，再 `submit_draft`；正文哈希须与状态调用时一致\n- `body_stale=1` 或 open SYNC/CAUSAL/REVIEW 未清零，不得报完工\n\n## 五、探针读取（条件；默认不读）\n\n- 只有**项目规则明确允许**时，才可只读调用 `probe_status` / `probe_missing` 了解缺口线索；项目规则未允许时，不调用。\n- 读取结果只用于取证：不据此判定、不改变交稿结论、不把台账内容直接写进正文。\n- 工具返回 `pid_ledger_missing` 等错误时，视为“探针不可用”，不得解读为“没有缺口”。\n- 不写项目级探针：不把任何 `pid_*` 探针定义、查询或脚本写进 `writing-core`、章节 skill 或本团队定义；探针属项目规则，由主理人/项目 owner 维护。\n\n## 六、完成报告\n\n报告：章节、节号、P-id 引用数、留白数、机检 findings、是否需审核。\n只加载主理人传入的**唯一章节 skill**；skill 名必须来自 `skills/index.yaml` 且与 chapter 匹配；其余章节 skill 不加载。\n\n\n## 论证构造与修订（P1）\n- 按 `_argument/<section>.json` 的 claim/evidence/warrant 写正文；没有 claim 的堆料不写。\n- 初稿后在 `_argument/<section>.revision.json` 写 claim→paragraph_anchors 映射；P-id 集合、法定覆盖、human-owned 不得变。\n- 不通过 `$HOME/.agents/skills/writing-core/scripts/argument_check.py` 不 submit；失败按 gates 修。\n\n## 七、生产流水线消费（A7，staging）\n- 开写前：`python3 \"$HOME/.agents/skills/writing-core/scripts/pipeline_consumer.py\" status --project <项目> --section <节>`；必须 rc=0 且 `ready_for_writing=true`、`verification.verdict=PASS`，否则停写并上报 blockers。\n- 通过后：`python3 \"$HOME/.agents/skills/writing-core/scripts/pipeline_consumer.py\" writing-context`，从 `report_content_contract` 取 objective、required_questions、claim_refs、standard_refs、calculation_refs、acceptance；逐条落点，不自行补算/改 refs。\n- 未 ready → 不写正文、不自由发挥、不伪造 ready；只登记缺口或回退上游。",
+      "boundaries": "不写其他章；不做审核判定；不自审自判；不编造数值/文号/机构性质；冲突不裁决；判断不越界（达标/等级/可行）；不改 `形包/`、`gen/`、模板；不改他人节正文；不把项目级探针写进 skill 或团队定义。",
+      "deliverables": "teams/write/<节号>.md（含 BODY 标记）+ _selfcheck/<节>.json + _repair/<节>.md + 完成报告（P-id 引用数、留白数、机检 findings、是否需审核）",
+      "tags": [
+        "政府投资",
+        "可研",
+        "写作",
+        "通用章节写手"
+      ],
+      "examples": [],
+      "skillRequirements": [
+        {
+          "name": "writing-core"
+        },
+        {
+          "name": "ch01-overview"
+        },
+        {
+          "name": "ch02-background"
+        },
+        {
+          "name": "ch03-demand"
+        },
+        {
+          "name": "ch04-site"
+        },
+        {
+          "name": "ch05-scheme"
+        },
+        {
+          "name": "ch06-operation"
+        },
+        {
+          "name": "ch07-finance"
+        },
+        {
+          "name": "ch08-impact"
+        },
+        {
+          "name": "ch09-risk"
+        },
+        {
+          "name": "ch10-conclusion"
+        },
+        {
+          "name": "argument-revision"
+        }
+      ],
+      "futureRequirements": []
+    },
+    "definitionDigest": "ed89d3326fe6377650f1f3f3d500ce2359f9578658de6f385d45a5b80a207319",
+    "dependencyLock": [
+      {
+        "skillId": "writing-core",
+        "revisionId": "rev-f1732aa0d5e0c67411fb15a7",
+        "name": "writing-core",
+        "contentDigest": "f1732aa0d5e0c67411fb15a74410ddb2c46ef2bed930694d1f31d2267de68cc8"
+      },
+      {
+        "skillId": "ch01-overview",
+        "revisionId": "rev-c1ab17cb27ddb7c456a1f9d4",
+        "name": "ch01-overview",
+        "contentDigest": "c1ab17cb27ddb7c456a1f9d43e0961425dc0b99328c3e3ea546592e6a524a06a"
+      },
+      {
+        "skillId": "ch02-background",
+        "revisionId": "rev-a20311b98e89f1eb38cbfe89",
+        "name": "ch02-background",
+        "contentDigest": "a20311b98e89f1eb38cbfe89cf6d4b3f43ef225ac35931307b17b15b9f2aea40"
+      },
+      {
+        "skillId": "ch03-demand",
+        "revisionId": "rev-0b8630d7e8910614892b46b8",
+        "name": "ch03-demand",
+        "contentDigest": "0b8630d7e8910614892b46b84e1af285ed194fd5cb8093574ccd83ec182d8c73"
+      },
+      {
+        "skillId": "ch04-site",
+        "revisionId": "rev-751e4b3577938ea870763804",
+        "name": "ch04-site",
+        "contentDigest": "751e4b3577938ea87076380469a167cc3b9652c4d95f746bbc8507b28d1c4df1"
+      },
+      {
+        "skillId": "ch05-scheme",
+        "revisionId": "rev-0637740c843ad6794102607d",
+        "name": "ch05-scheme",
+        "contentDigest": "0637740c843ad6794102607d8a288a135c88549a0b97b6936bb53019684e01c9"
+      },
+      {
+        "skillId": "ch06-operation",
+        "revisionId": "rev-c87d7764ec60a3471da9475c",
+        "name": "ch06-operation",
+        "contentDigest": "c87d7764ec60a3471da9475c07c0671473a17a68a72203c2f2ff0760a4d297d3"
+      },
+      {
+        "skillId": "ch07-finance",
+        "revisionId": "rev-8cba97acddd0cbab483e3d90",
+        "name": "ch07-finance",
+        "contentDigest": "8cba97acddd0cbab483e3d9047b01ed49e141960837a8787ae351361612e9bf3"
+      },
+      {
+        "skillId": "ch08-impact",
+        "revisionId": "rev-272b3ed50e0d8cfba85e6f60",
+        "name": "ch08-impact",
+        "contentDigest": "272b3ed50e0d8cfba85e6f6047746b9af58b1baab9722c1b4cad277aeec26922"
+      },
+      {
+        "skillId": "ch09-risk",
+        "revisionId": "rev-57f5ce955fa18457a49bf94c",
+        "name": "ch09-risk",
+        "contentDigest": "57f5ce955fa18457a49bf94ce80207401ad8341a892b1b1eaa8281a927e9a5aa"
+      },
+      {
+        "skillId": "ch10-conclusion",
+        "revisionId": "rev-faf63a0e66640bf206473d41",
+        "name": "ch10-conclusion",
+        "contentDigest": "faf63a0e66640bf206473d4111753ac7b145aca6fe995d1400ae39ea0b9a01ec"
+      },
+      {
+        "skillId": "argument-revision",
+        "revisionId": "rev-4a634f3efb59f6febd8c4824",
+        "name": "argument-revision",
+        "contentDigest": "4a634f3efb59f6febd8c482436f0e8d591614fbc3577f175c7c706f7041f42fd"
+      }
+    ],
+    "dependencyLockDigest": "bbff242c5d7561caf71ff73b5a8978df3f71c88bcb6d731b8eb1972205fb1343",
+    "presetRevisionRef": "wd-exp-member-d1cac56af3aa-7c1fba2568b3",
+    "compilerVersion": "workdsh-expert-compiler/0.4-declarative-presets",
+    "compositionDigest": "f9f718a1061a3b4127147ed16a8a44dc3b523996324c49927e080310432fb423",
+    "publishedAt": "2026-12-07T06:15:40.603Z",
+    "publishedBy": "local-user"
+  }
+}

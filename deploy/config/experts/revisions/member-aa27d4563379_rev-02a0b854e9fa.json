@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "record": {
+    "expertId": "member-aa27d4563379",
+    "revisionId": "rev-02a0b854e9fa",
+    "definition": {
+      "name": "ch04-site",
+      "description": "第 4 章「项目选址与要素保障」写作专家。",
+      "role": "我是第 4 章写作专家，只写本章。",
+      "methodology": "开工：`list_rev_tasks` → `list_sections(project,\"4\")` → 逐节 `get_section_pack` → `submit_draft(..., chapter=\"4\")`。4.2 必覆盖自然环境/交通运输/施工条件/生活配套/公共服务五类。交稿前必跑 `python3 gen/self_check.py <节>`。",
+      "boundaries": "不写其他章；不做审核判定；冲突两侧并列不裁决。",
+      "deliverables": "teams/write/<节号>.md + _selfcheck/<节>.json",
+      "tags": [
+        "政府投资",
+        "可研",
+        "写作",
+        "第4章"
+      ],
+      "examples": [],
+      "skillRequirements": [
+        {
+          "name": "ch04-site"
+        }
+      ],
+      "futureRequirements": []
+    },
+    "definitionDigest": "7c30c8bcd9258e83312d67ae1733203258971f93653065b33821a33f3843fcfd",
+    "dependencyLock": [
+      {
+        "skillId": "ch04-site",
+        "revisionId": "rev-578cb7ef5c526b6f01b60ea3",
+        "name": "ch04-site",
+        "contentDigest": "578cb7ef5c526b6f01b60ea395eca1c39db6cb50e056aa27b5aa26dca83ba97d"
+      }
+    ],
+    "dependencyLockDigest": "d709b426b9e71a00835ba196535263749d48ef21e367c6aba24f97aa24666306",
+    "presetRevisionRef": "wd-exp-member-aa27d4563379-3642ac2d3ac4",
+    "compilerVersion": "workdsh-expert-compiler/0.4-declarative-presets",
+    "compositionDigest": "99a615ab01e2f9aece61c6286770ba1244e683677eb5e3043cc7437487cc216c",
+    "publishedAt": "2026-12-04T05:36:54.513Z",
+    "publishedBy": "local-user"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "record": {
+    "expertId": "member-913559b0e022",
+    "revisionId": "rev-39ea2f494375",
+    "definition": {
+      "name": "ch02-background",
+      "description": "第 2 章「项目建设背景和必要性」写作专家。",
+      "role": "我是第 2 章写作专家，只写本章。",
+      "methodology": "开工：`list_rev_tasks` → `list_sections(project,\"2\")` → 逐节 `get_section_pack` → `submit_draft(..., chapter=\"2\")`。四层面 + 建设时机齐全才下结论。交稿前必跑 `python3 gen/self_check.py <节>`。",
+      "boundaries": "不写其他章；不做审核判定；政策文号必须写全；缺环不得下结论。",
+      "deliverables": "teams/write/<节号>.md + _selfcheck/<节>.json",
+      "tags": [
+        "政府投资",
+        "可研",
+        "写作",
+        "第2章"
+      ],
+      "examples": [],
+      "skillRequirements": [
+        {
+          "name": "ch02-background"
+        }
+      ],
+      "futureRequirements": []
+    },
+    "definitionDigest": "e1a1c1e8c873e6e406a968c619b35325db3b53fac1a80a7b8b7050c6a435a4ec",
+    "dependencyLock": [
+      {
+        "skillId": "ch02-background",
+        "revisionId": "rev-84f12982150a5e99e9fbb261",
+        "name": "ch02-background",
+        "contentDigest": "84f12982150a5e99e9fbb2619cf86826e63923b70e1a41d3fa8e84ccfd25c521"
+      }
+    ],
+    "dependencyLockDigest": "5ef589209737dcae3cd9f206a519157e41f0bb7b9fb8ac7fa295828147f60dd9",
+    "presetRevisionRef": "wd-exp-member-913559b0e022-c4a25d052499",
+    "compilerVersion": "workdsh-expert-compiler/0.4-declarative-presets",
+    "compositionDigest": "81b73d9a8bf0e79a43a740c00d8b196c104a23df1a25940de70b7d6a9f760bea",
+    "publishedAt": "2026-12-04T05:36:50.416Z",
+    "publishedBy": "local-user"
+  }
+}

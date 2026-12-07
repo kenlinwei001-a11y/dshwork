@@ -4,8 +4,8 @@
       "id": "res-evaluation",
       "type": "wfResource",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 512,
+        "y": 620
       },
       "data": {
         "items": [
@@ -21,23 +21,23 @@
       "id": "r_audit",
       "type": "wfNode",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 428,
+        "y": 502
       },
       "data": {
         "label": "【r_audit】独立判定·禁读解析产物·哈希绑定·blocker标back_to",
         "description": "审核判定（五合法输入+禁读清单+独立性铁律+哈希落盘）",
         "icon": "terminal",
         "color": "amber",
-        "prompt": "## 你是谁\n\n你是**独立审核判定者**（r_audit），不是写作者。判定对象是**待判正文**，不是你自己的产出。\n\n## 五个合法输入【只读这五样】\n\n| 序 | 输入 | 用途 |\n|---|---|---|\n| 1 | `teams/write/<节号>.md` 的 BODY 区间 | 待判正文 |\n| 2 | **客户资料 v2** | 判\"正文写的值是否客户提供\"的基准 |\n| 3 | **304 大纲 + 说明原文** | 判 R3 大纲符合性的唯一依据 |\n| 4 | **历史同节**（上财报告） | 只比形，不比值 |\n| 5 | `报告上下文.db` | 查真实状态（--check / --stats / SQL） |\n\n## 禁读清单【一律不读】\n\n| 禁读 | 为什么 |\n|---|---|\n| `写作输入包/` | 那是解析侧产物，读了就继承解析错误 |\n| `teams/extract/handoff/` | 同上 |\n| `节点填充/` | 同上 |\n| 写作侧的 `self_check.json` | 自查不能代替他查 |\n| **其他节的正文** | 跨节比较会造成连锁误判 |\n\n**对着解析结果判＝继承解析错误，这是假通过的根源。**\n\n## 判定内容\n\n### R1–R7（结果判）\nR1 形 / R2 文体≥0.90 / R3 大纲符合性 / R4 值可靠 / R5 冲突披露 / R6 空话 / R7 关系推演路径\n\n### P1–P6（过程判）\nP1 溯源 / P2 复算 / P3 冲突登记 / P4 缺口未静默填 / P5 分层 / P6 决策可追\n\n**P4 最容易出 blocker**：正文给了具体值但客户资料里没有 → 静默填值。\n\n## 确定性判据已脚本化（先跑脚本，再判语义）\n```bash\npython3 corpus_pipeline/evo_audit_deterministic.py --sections <节号>\n```\n已覆盖 P1 溯源 / P2 复算 / P4 缺口未静默填 / R4 绑 ID / R5 冲突披露。\n**脚本报的 findings 要逐条核实真假再采信**——误报要说明为什么是误报。\n\n## 独立性铁律\n\n```\n你 ≠ 写作者。若你的 evaluator 与 writer 相同，verdict 不能出 PASS。\n语义判据（R1/R2/R3/R6/R7/P3/P5/P6）需要独立判定者；不可得时记 CANNOT_AUDIT 并写明原因。\n```\n\n## 落盘（唯一写入口）\n```bash\npython3 corpus_pipeline/evo_eval_record.py --section <节号> --body teams/write/<节号>.md \\\n  --evaluator \"<你的身份>\" --verdict PASS|FAIL|CANNOT_AUDIT \\\n  --blockers <json路径> --findings <json路径> --criteria-rev \"R1-R7+P1-P6@v2\"\n```\n- PASS 时 blockers 必空\n- 每个 blocker 必标 `back_to=write|extract`（三角闭环靠它分叉）\n- 自动算 `body_sha256`：正文改一字旧判定失效\n\n## 判定行\n```\nAUDIT-OK section=<节号> verdict=<PASS|FAIL|CANNOT_AUDIT> blockers=<n> findings=<n> sha=<前8位>\n```"
+        "prompt": "## 你是谁\n\n你是**独立审核判定者**（r_audit），不是写作者。判定对象是**待判正文**，不是你自己的产出。\n\n## 六个合法输入【只读这六样】\n\n| 序 | 输入 | 用途 |\n|---|---|---|\n| 1 | `teams/write/<节号>.md` 的 BODY 区间 | 待判正文 |\n| 2 | **客户资料 v2** | 判\"正文写的值是否客户提供\"的基准 |\n| 3 | **304 大纲 + 说明原文** | 判 R3 大纲符合性的唯一依据 |\n| 4 | **历史同节**（上财报告） | 只比形，不比值 |\n| 5 | `报告上下文.db` | 查真实状态（--check / --stats / SQL） |\n| 6 | `pipeline_consumer.py audit-context` | A7 verification checks / blockers / artifact hashes；只读原样引用 |\n\n## 禁读清单【一律不读】\n\n| 禁读 | 为什么 |\n|---|---|\n| `写作输入包/` | 那是解析侧产物，读了就继承解析错误 |\n| `teams/extract/handoff/` | 同上 |\n| `节点填充/` | 同上 |\n| 写作侧的 `self_check.json` | 自查不能代替他查 |\n| **其他节的正文** | 跨节比较会造成连锁误判 |\n\n**对着解析结果判＝继承解析错误，这是假通过的根源。**\n\n## A7 流水线证据（项目有 `_pipeline/<节>.json` 时）\n\n先跑（只读）：\n\n```bash\npython3 \"$HOME/.agents/skills/writing-core/scripts/pipeline_consumer.py\" audit-context \\\n  --project <项目根> --section <节>\npython3 \"$HOME/.agents/skills/writing-core/scripts/pipeline_consumer.py\" status \\\n  --project <项目根> --section <节>\n```\n\n- `audit-context` 的 verification checks / blockers / artifact hashes 原样作为确定性证据；不得重复计算、不得改写。\n- `verdict!=PASS` 或 `ready_for_writing!=true`：本节点不得判 PASS；按 blockers 标 `back_to`。\n- 待判正文的 `body_sha256` 必须与 manifest/`audit-context` 一致；不一致判 `CANNOT_AUDIT`。\n- 项目没有 `_pipeline/<节>.json` 时按原有判据执行，不制造空 manifest。\n\n## 判定内容\n\n### R1–R7（结果判）\nR1 形 / R2 文体≥0.90 / R3 大纲符合性 / R4 值可靠 / R5 冲突披露 / R6 空话 / R7 关系推演路径\n\n### P1–P6（过程判）\nP1 溯源 / P2 复算 / P3 冲突登记 / P4 缺口未静默填 / P5 分层 / P6 决策可追\n\n**P4 最容易出 blocker**：正文给了具体值但客户资料里没有 → 静默填值。\n\n## 确定性判据已脚本化（先跑脚本，再判语义）\n```bash\npython3 corpus_pipeline/evo_audit_deterministic.py --sections <节号>\n```\n已覆盖 P1 溯源 / P2 复算 / P4 缺口未静默填 / R4 绑 ID / R5 冲突披露。\n**脚本报的 findings 要逐条核实真假再采信**——误报要说明为什么是误报。\n\n## 独立性铁律\n\n```\n你 ≠ 写作者。若你的 evaluator 与 writer 相同，verdict 不能出 PASS。\n语义判据（R1/R2/R3/R6/R7/P3/P5/P6）需要独立判定者；不可得时记 CANNOT_AUDIT 并写明原因。\n```\n\n## 落盘（唯一写入口）\n```bash\npython3 corpus_pipeline/evo_eval_record.py --section <节号> --body teams/write/<节号>.md \\\n  --evaluator \"<你的身份>\" --verdict PASS|FAIL|CANNOT_AUDIT \\\n  --blockers <json路径> --findings <json路径> --criteria-rev \"R1-R7+P1-P6@v2\"\n```\n- PASS 时 blockers 必空\n- 每个 blocker 必标 `back_to=write|extract`（三角闭环靠它分叉）\n- 自动算 `body_sha256`：正文改一字旧判定失效\n\n## 判定行\n```\nAUDIT-OK section=<节号> verdict=<PASS|FAIL|CANNOT_AUDIT> blockers=<n> findings=<n> sha=<前8位>\n```"
       }
     },
     {
       "id": "res-审核判定汇总",
       "type": "wfResource",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 512,
+        "y": 690
       },
       "data": {
         "description": "章级汇总 + 按章回推待办（回改入口）",
@@ -68,22 +68,22 @@
       "id": "r_check",
       "type": "wfNode",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 776,
+        "y": 502
       },
       "data": {
         "label": "【脚本】章级清单+工序门禁+关系完整性",
         "icon": "idea",
         "color": "blue",
-        "prompt": "## 目标\n跑章级清单与工序门禁。**全是命令。**\n\n## 命令（任一条失败即停并报数）\n```bash\ncd \"$WORKSPACE\"\n\n# 1 判据自测（判据不可信则本步作废）\npython3 corpus_pipeline/evo_checks.py || exit 1\n\n# 2 章级清单 C1–C11\npython3 corpus_pipeline/evo_consistency.py --chapter <章号>\n\n# 3 工序门禁 S1–S8（逐节）\nfor s in <本批节号>; do python3 corpus_pipeline/evo_pipeline.py --gate \"$s\"; done\npython3 corpus_pipeline/evo_pipeline.py --status\n\n# 4 关系类型完整性（缺 causes 则推演无链可追）\npython3 corpus_pipeline/evo_relations.py --stats\n```\n\n## 完成标准\n- `evo_checks.py` 含 `SELF-TEST ALL PASS`\n- C1–C11 中适用项全 PASS（C10 仅全篇判定，单章跳过并注明）\n- 目标节 S1–S8 全绿；未绿的写明哪道工序、缺什么产物\n- `evo_relations.py --stats` 里 `causes` / `computes` / `derives_from` 非零\n\n## 判定行\n```\nCHECK-OK chapter=<章> c_pass=<通过>/<适用> gate_green=<绿节数>/<目标数> rel_types=<数>\n```\n失败：`CHECK-FAIL at=<清单|门禁|关系> item=<项> reason=<原因>`\n\n## 硬规则\n- 判据自测不过**立即停**\n- C4 引用真实：目标节未成文的计 pending，**不计失败**\n- C2 加总闭合：已登记 CF 的差额视为合规，**不得为闭合而抹平冲突**\n- 清单过不了不得进入冻结"
+        "prompt": "## 目标\n跑章级清单与工序门禁。**全是命令。**\n\n## A7 前置（项目有 `_pipeline/<节>.json` 时）\n\n```bash\nfor s in <本批节号>; do\n  python3 \"$HOME/.agents/skills/writing-core/scripts/pipeline_consumer.py\" status \\\n    --project <项目根> --section \"$s\"\ndone\n```\n\n- 每节必须 `ready_for_writing=true` 且 `verification.verdict=PASS`；否则 `CHECK-FAIL at=A7 section=<节>`。\n- 未过 A7 不得进入冻结；`audit-context` 的 blocker 原样计入，不降级。\n\n## 命令（任一条失败即停并报数）\n```bash\ncd \"$WORKSPACE\"\n\n# 1 判据自测（判据不可信则本步作废）\npython3 corpus_pipeline/evo_checks.py || exit 1\n\n# 2 章级清单 C1–C11\npython3 corpus_pipeline/evo_consistency.py --chapter <章号>\n\n# 3 工序门禁 S1–S8（逐节）\nfor s in <本批节号>; do python3 corpus_pipeline/evo_pipeline.py --gate \"$s\"; done\npython3 corpus_pipeline/evo_pipeline.py --status\n\n# 4 关系类型完整性（缺 causes 则推演无链可追）\npython3 corpus_pipeline/evo_relations.py --stats\n```\n\n## 完成标准\n- `evo_checks.py` 含 `SELF-TEST ALL PASS`\n- C1–C11 中适用项全 PASS（C10 仅全篇判定，单章跳过并注明）\n- 目标节 S1–S8 全绿；未绿的写明哪道工序、缺什么产物\n- `evo_relations.py --stats` 里 `causes` / `computes` / `derives_from` 非零\n\n## 判定行\n```\nCHECK-OK chapter=<章> c_pass=<通过>/<适用> gate_green=<绿节数>/<目标数> rel_types=<数>\n```\n失败：`CHECK-FAIL at=<清单|门禁|关系> item=<项> reason=<原因>`\n\n## 硬规则\n- 判据自测不过**立即停**\n- C4 引用真实：目标节未成文的计 pending，**不计失败**\n- C2 加总闭合：已登记 CF 的差额视为合规，**不得为闭合而抹平冲突**\n- 清单过不了不得进入冻结"
       }
     },
     {
       "id": "res-章级清单",
       "type": "wfResource",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 860,
+        "y": 620
       },
       "data": {
         "items": [
@@ -98,22 +98,22 @@
       "id": "r_settle",
       "type": "wfNode",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 1124,
+        "y": 502
       },
       "data": {
         "label": "【脚本】结算·冻结 + 三图达标核验",
         "icon": "target",
         "color": "green",
-        "prompt": "## 目标\n结算与冻结。**只看结算器真实状态；全是命令。**\n\n## 命令\n```bash\ncd \"$WORKSPACE\"\n\npython3 corpus_pipeline/evo_unit_ledger.py --check       # 唯一真值\npython3 corpus_pipeline/evo_probe.py                      # 进度/停滞\npython3 corpus_pipeline/evo_pipeline.py --status\npython3 corpus_pipeline/evo_context_db.py --stats\npython3 corpus_pipeline/evo_store.py --stats\npython3 corpus_pipeline/evo_relations.py --stats\npython3 corpus_pipeline/evo_wf_check.py --wf all --sections <本批节号>\n\n# 逐节冻结（脚本会拒绝不满足条件的）\nfor s in <本批节号>; do python3 corpus_pipeline/evo_unit_ledger.py --freeze \"$s\"; done\n```\n\n## 冻结条件（脚本强制校验）\n```\npassed = 独立判定 PASS\n       + 绑定 body_sha256（哈希与当前正文一致）\n       + 判定时间晚于正文 mtime\n       + criteria_rev 有效\n       + S1–S8 工序门禁全绿\n```\n\n## 完成标准\n- 目标批次每节 `passed` 且已 `freeze`\n- `evo_wf_check --wf all` 报出 W1/W2/W3 各判据通过数\n- 产出写出：`passed/总数`、冻结清单、未通过节 blocker 与 `back_to`\n\n## 判定行\n```\nSETTLE-OK passed=<数>/<总数> frozen=<数> blocked=<数> w=<W1通过>/<W2通过>/<W3通过>\n```\n失败：`SETTLE-FAIL section=<节号> blocker=<数> back_to=<write|extract> rounds_without_progress=<数>`\n\n## 硬规则\n- **不得降级为自评**：未过独立判定的节不得写 passed\n- **不得用汇总数代替真值**：一切以 `--check` 为准\n- 同一节连续 3 轮 blocker 无减少 → 报 `rounds_without_progress=3` 并停下\n- 冻结失败不得手工改台账"
+        "prompt": "## 目标\n结算与冻结。**只看结算器真实状态；全是命令。**\n\n## A7 冻结条件（项目有 `_pipeline/<节>.json` 时）\n\n```bash\nfor s in <本批节号>; do\n  python3 \"$HOME/.agents/skills/writing-core/scripts/pipeline_consumer.py\" status \\\n    --project <项目根> --section \"$s\"\ndone\n```\n\n- `verification.verdict=PASS`、`ready_for_writing=true`，且正文 body_sha256 与 manifest 一致，才允许 `freeze`。\n- 任一节 FAIL/CANNOT_AUDIT → 该节不冻结，按 blockers 标 `back_to`。\n\n## 命令\n```bash\ncd \"$WORKSPACE\"\n\npython3 corpus_pipeline/evo_unit_ledger.py --check       # 唯一真值\npython3 corpus_pipeline/evo_probe.py                      # 进度/停滞\npython3 corpus_pipeline/evo_pipeline.py --status\npython3 corpus_pipeline/evo_context_db.py --stats\npython3 corpus_pipeline/evo_store.py --stats\npython3 corpus_pipeline/evo_relations.py --stats\npython3 corpus_pipeline/evo_wf_check.py --wf all --sections <本批节号>\n\n# 逐节冻结（脚本会拒绝不满足条件的）\nfor s in <本批节号>; do python3 corpus_pipeline/evo_unit_ledger.py --freeze \"$s\"; done\n```\n\n## 冻结条件（脚本强制校验）\n```\npassed = 独立判定 PASS\n       + 绑定 body_sha256（哈希与当前正文一致）\n       + 判定时间晚于正文 mtime\n       + criteria_rev 有效\n       + S1–S8 工序门禁全绿\n```\n\n## 完成标准\n- 目标批次每节 `passed` 且已 `freeze`\n- `evo_wf_check --wf all` 报出 W1/W2/W3 各判据通过数\n- 产出写出：`passed/总数`、冻结清单、未通过节 blocker 与 `back_to`\n\n## 判定行\n```\nSETTLE-OK passed=<数>/<总数> frozen=<数> blocked=<数> w=<W1通过>/<W2通过>/<W3通过>\n```\n失败：`SETTLE-FAIL section=<节号> blocker=<数> back_to=<write|extract> rounds_without_progress=<数>`\n\n## 硬规则\n- **不得降级为自评**：未过独立判定的节不得写 passed\n- **不得用汇总数代替真值**：一切以 `--check` 为准\n- 同一节连续 3 轮 blocker 无减少 → 报 `rounds_without_progress=3` 并停下\n- 冻结失败不得手工改台账"
       }
     },
     {
       "id": "res-结算状态",
       "type": "wfResource",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 1208,
+        "y": 620
       },
       "data": {
         "items": [
@@ -128,8 +128,8 @@
       "id": "res-标准",
       "type": "wfResource",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 164,
+        "y": 80
       },
       "data": {
         "description": "审核侧法定判据：304 原文 + 条款库 + 来源登记",
@@ -170,8 +170,8 @@
       "id": "res-正文",
       "type": "wfResource",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 164,
+        "y": 290
       },
       "data": {
         "items": [
@@ -187,8 +187,8 @@
       "id": "res-判据",
       "type": "wfResource",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 164,
+        "y": 382
       },
       "data": {
         "items": [
@@ -224,8 +224,8 @@
       "id": "res-项目资料",
       "type": "wfResource",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 164,
+        "y": 574
       },
       "data": {
         "label": "res-项目资料（客户资料 v2）",
@@ -253,8 +253,8 @@
       "id": "res-数据桥",
       "type": "wfResource",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 164,
+        "y": 742
       },
       "data": {
         "items": [
@@ -275,8 +275,8 @@
       "id": "res-审核小节包（39-份，材料预抽）",
       "type": "wfResource",
       "position": {
-        "x": 0,
-        "y": 0
+        "x": 164,
+        "y": 870
       },
       "data": {
         "label": "审核小节包（39 份，材料预抽）",

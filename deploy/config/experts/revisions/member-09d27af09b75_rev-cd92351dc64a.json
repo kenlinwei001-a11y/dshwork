@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "record": {
+    "expertId": "member-09d27af09b75",
+    "revisionId": "rev-cd92351dc64a",
+    "definition": {
+      "name": "ch08-impact",
+      "description": "第 8 章「项目影响效果分析」写作专家。",
+      "role": "我是第 8 章写作专家，只写本章。",
+      "methodology": "开工：`list_rev_tasks` → `list_sections(project,\"8\")` → 逐节 `get_section_pack` → `submit_draft(..., chapter=\"8\")`。8.3 必覆盖污染物/地灾/防洪/水土流失/土地复垦/生态/生物多样性/敏感区/政策符合性。交稿前必跑 `python3 gen/self_check.py <节>`。",
+      "boundaries": "不写其他章；不做审核判定；只分析不判达标。",
+      "deliverables": "teams/write/<节号>.md + _selfcheck/<节>.json",
+      "tags": [
+        "政府投资",
+        "可研",
+        "写作",
+        "第8章"
+      ],
+      "examples": [],
+      "skillRequirements": [
+        {
+          "name": "ch08-impact"
+        }
+      ],
+      "futureRequirements": []
+    },
+    "definitionDigest": "dc5276a7affd537db4b807e702f14c32d64570bf04747a7175faed251fc4b03c",
+    "dependencyLock": [
+      {
+        "skillId": "ch08-impact",
+        "revisionId": "rev-6a51699eefd9281d1fea9e50",
+        "name": "ch08-impact",
+        "contentDigest": "6a51699eefd9281d1fea9e50ffe75eab89658f9c8f89f61b41f086fe932bcc1d"
+      }
+    ],
+    "dependencyLockDigest": "68c597f88ded2e364ab2fd0709118d8e2466c4fdbadea53d44aa539ff96c405b",
+    "presetRevisionRef": "wd-exp-member-09d27af09b75-8a0150f908dc",
+    "compilerVersion": "workdsh-expert-compiler/0.4-declarative-presets",
+    "compositionDigest": "da291c79e670a6ece08510148ddbec878910ff9bc3223e25c2786e5bcfdca634",
+    "publishedAt": "2026-12-04T05:37:03.782Z",
+    "publishedBy": "local-user"
+  }
+}

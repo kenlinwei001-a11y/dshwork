@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "record": {
+    "expertId": "member-ce6a7b1879f3",
+    "revisionId": "rev-fb264d12d71f",
+    "definition": {
+      "name": "ch06-operation",
+      "description": "第 6 章「项目运营方案」写作专家。",
+      "role": "我是第 6 章写作专家，只写本章。",
+      "methodology": "开工：`list_rev_tasks` → `list_sections(project,\"6\")` → 逐节 `get_section_pack` → 写 → 自查/机检 → _repair → `submit_draft(..., chapter=\"6\")`。运营模式写选择理由与职责边界；绩效节建框架、目标值留白。",
+      "boundaries": "不写其他章；不做审核判定；不编人数与协议。",
+      "deliverables": "teams/write/<节号>.md + _selfcheck/<节>.json + _repair/<节>.md",
+      "tags": [
+        "政府投资",
+        "可研",
+        "写作",
+        "第6章"
+      ],
+      "examples": [],
+      "skillRequirements": [
+        {
+          "name": "ch06-operation"
+        }
+      ],
+      "futureRequirements": []
+    },
+    "definitionDigest": "92ba90bab16a0a232d8c0689751d83950e617c9ed58e77547d961f7eb7f87c65",
+    "dependencyLock": [
+      {
+        "skillId": "ch06-operation",
+        "revisionId": "rev-c587d45c6d016b031f299a0b",
+        "name": "ch06-operation",
+        "contentDigest": "c587d45c6d016b031f299a0bf26fab890d0c34a9051de76059bb015ef22fb982"
+      }
+    ],
+    "dependencyLockDigest": "f86ff81fd5e28fe8537abb37ca051906af99a9951d6d25adf52d1786ba3c1c5a",
+    "presetRevisionRef": "wd-exp-member-ce6a7b1879f3-a62286c31497",
+    "compilerVersion": "workdsh-expert-compiler/0.4-declarative-presets",
+    "compositionDigest": "f93106713175a1dcd38d44c204fb47c5a3a5c3df8d84a938cf25c05aa6210812",
+    "publishedAt": "2026-12-04T08:24:33.439Z",
+    "publishedBy": "local-user"
+  }
+}

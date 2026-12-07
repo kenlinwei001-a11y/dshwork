@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "record": {
+    "expertId": "member-28fa926ad1d4",
+    "revisionId": "rev-553bc635bc6c",
+    "definition": {
+      "name": "ch01-overview",
+      "description": "第 1 章「概述」写作专家：只写本章。",
+      "role": "我是第 1 章写作专家，只写本章。",
+      "methodology": "开工：`list_rev_tasks` → `list_sections(project,\"1\")` → 逐节 `get_section_pack` → 写 → 自查/机检 → _repair → `submit_draft(..., chapter=\"1\")`。",
+      "boundaries": "不写其他章；不做审核判定；不编造；冲突不裁决。",
+      "deliverables": "teams/write/<节号>.md（含 BODY 标记）+ _selfcheck/<节>.json + _repair/<节>.md",
+      "tags": [
+        "政府投资",
+        "可研",
+        "写作",
+        "第1章"
+      ],
+      "examples": [],
+      "skillRequirements": [
+        {
+          "name": "ch01-overview"
+        }
+      ],
+      "futureRequirements": []
+    },
+    "definitionDigest": "e7128f161ae2991b9450831c9595fa81bb946df873465a7f46f057752e8f5b5f",
+    "dependencyLock": [
+      {
+        "skillId": "ch01-overview",
+        "revisionId": "rev-bfd9b9adc25a6dc8634f44b4",
+        "name": "ch01-overview",
+        "contentDigest": "bfd9b9adc25a6dc8634f44b4d358a5e084c7b1abde9b7d3078cbc1101b9bfde0"
+      }
+    ],
+    "dependencyLockDigest": "86751f1a4e58d79911d60c1ba727a8dcf0693d155f9ce87dcee971bb44aaae88",
+    "presetRevisionRef": "wd-exp-member-28fa926ad1d4-6a63f89fc3b2",
+    "compilerVersion": "workdsh-expert-compiler/0.4-declarative-presets",
+    "compositionDigest": "85c20dc059e8e4ed6c1e8e9f52819780b6f9b7e5971b29eadff2c0a4d7efcdf2",
+    "publishedAt": "2026-12-04T08:24:25.748Z",
+    "publishedBy": "local-user"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "record": {
+    "id": "member-9d22dc5be7e1",
+    "teamParentId": "expert-f48bfcb333a4",
+    "owner": {
+      "organizationId": "local-personal",
+      "ownerPrincipalId": "local-user",
+      "scope": "personal"
+    },
+    "origin": "personal",
+    "availability": "enabled",
+    "revision": "e8e23ee118aa042364e4c686628f3ae0a2519051804bfc56a38af70ebfedb9b1",
+    "draftRevision": "e8e23ee118aa042364e4c686628f3ae0a2519051804bfc56a38af70ebfedb9b1",
+    "publishedRevisionRef": {
+      "expertId": "member-9d22dc5be7e1",
+      "revisionId": "rev-6d2a0dd57ee3"
+    },
+    "createdAt": "2026-12-05T13:27:04.219Z",
+    "updatedAt": "2026-12-05T13:27:04.219Z"
+  }
+}

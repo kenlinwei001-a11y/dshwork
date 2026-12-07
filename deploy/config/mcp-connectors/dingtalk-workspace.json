@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "record": {
+    "id": "dingtalk-workspace",
+    "title": "钉钉工作台",
+    "description": "通讯录 / 日历 / 文档 / 待办 / OA 审批只读查询",
+    "serverName": "dingtalk-workspace",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--legacy-peer-deps",
+      "--package",
+      "dsh-mcp-connector@0.2.55",
+      "--package",
+      "dingtalk-workspace-cli@1.0.61",
+      "dsh-mcp-cli-bridge",
+      "--provider",
+      "dingtalk-dws"
+    ],
+    "enabled": true,
+    "createdAt": "2026-11-30T01:53:44.479Z",
+    "updatedAt": "2026-11-30T01:53:44.479Z"
+  }
+}

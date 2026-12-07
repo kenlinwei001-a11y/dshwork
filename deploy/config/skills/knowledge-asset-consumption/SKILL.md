@@ -1,215 +1,143 @@
 ---
 name: knowledge-asset-consumption
-description: 消费「知识资产包」（形包/语料包）的通用协议。当拿到一个打包好的知识资产（含骨架、规则、模板、门禁、索引）需要读懂它、按引用链取数、避免取错或用错时使用。提供三层索引读法、10 类引用的取数方式、形/值边界判定、悬空引用校验、8 类已知缺陷避坑。适用于建图、审计、写作、领域实例化等任何需要「借形」的场景——即需要复用历史资产的结构与规则、但绝不继承其数值。
+description: "触发：拿到打包好的知识资产（形包/语料包/本体包），需要按索引读包、沿引用链取数、区分形与值、校验悬空引用并避开已知缺陷。不适用：从原始文档建资产包（knowledge-processing）、生成新结论、把资产包里的数值当客户值使用。"
+version: "2.0.0"
 ---
 
 # 知识资产消费协议（Knowledge Asset Consumption）
 
-## 何时使用
+资产包的价值在**形**（结构、规则、模板、门禁、索引），不在**值**。本 skill 只消费：读索引 → 按引用取数 → 形/值分流 → 悬空校验 → 缺陷避坑。**不生产资产，不继承数值。**
 
-**任何「拿到一个资产包，要读懂它、按需取、别用错」的场景**：
+## 何时使用 / 不适用
 
-- 建图：拿历史形包借结构，建新项目图
-- 写作：拿形包取骨架/规则/写作提示词
-- 审计：拿形包对照门禁与缺陷清单
-- 领域实例化：拿形包套用某类报告的法定章节
+- 使用：建图时借历史形包的结构；写作时取骨架/规则/写作提示；审计时对照门禁与缺陷清单；本体消费时查术语/条款/限值。
+- 不适用：从零处理原始文档建包（走 knowledge-processing）；已编译图谱的推演写作（走 graph-deductive-writing-skill）；把资产包数值直接写进新项目。
+- 误触发防护：只有"一个文件夹/一份 PDF"而没有索引与引用图时，不是资产包；先建索引，不要假装在读包。
 
-**不适用**：从零处理原始文档（用 `knowledge-processing`）；已编译图谱的推演写作（用 `graph-deductive-writing-skill`）。
+## 输入
 
-## 核心主张
+| 输入 | 必填 | 来源/路径 | 校验 |
+|---|---|---|---|
+| 资产包根目录 | 是 | `<asset-root>/` | 至少有 `FILE-INDEX.yaml` 或 `INDEX.yaml` |
+| 文件索引 | 是 | `<asset-root>/FILE-INDEX.yaml` | 含 `files.*.primary_key/key_fields/referenced_by` 与 `reference_graph[]` |
+| 本体工作区 | 消费本体时必填 | `<workspace>`（调用方传入，**无默认值**） | 目录存在且含 `.evoontology/` 或版本文件 |
+| 项目库 | 比较值时必填 | `可研项目/<项目>/报告上下文.db` | `slots/materials` 可读 |
+| 标准库 | 视情况 | `standards_library.search_standard/get_clause/get_param` | 返回带 code/clause |
 
-> **资产包的价值在「形」，不在「值」。**
-> 读包的第一要务是分清哪些是形、哪些是值，然后**只取形、值从客户材料来**。
+**路径纪律**：workspace 与 asset-root 都由调用方显式传入；不同项目不得共用一个隐式默认路径。
 
-## 第一步：读索引，不要逐个读文件
+## 工具与命令
 
-**32 个文件的包，逐个读会淹死。先读索引。**
+| 工具/命令 | 参数 | 返回 | 失败 |
+|---|---|---|---|
+| `browse_semantics(workspace, query, kind, limit)` | workspace 必填；kind=term/mapping/relation/constraint/all；limit 1–6 | 相关术语/映射/关系/约束 | 缺 workspace → `workspace is required`；无命中返回空 |
+| `resolve_semantics(workspace, mentions)` | mentions ≤5 | `{term,mappings,relations,constraints,evidence,coverage_status}` | 端点/映射解析失败逐条报 |
+| `validate_semantics(workspace, version?)` | workspace；version 可省 | `{passed,errors}` | `passed=false` 列缺文件/坏 JSON/悬空引用 |
+| `standards_library.search_standard(q)` | 关键词/标准号 | `{hits,count}` | count=0 时改关键词 |
+| `get_clause(code, clause)` | 标准号+条款 | 条款原文 | `standard_not_found` / `clause_not_found` |
+| `get_param(name, condition)` | 参数名+条件 | 值/单位/条款 | `available=false` |
+| `shape_package.get_block(block)` / `list_blocks(chapter)` | 块 id / 章号 | 块定义/清单 | `block_not_found` |
+| `python3 -c "<悬空引用断言>"` | 读 FILE-INDEX 做引用完整性检查 | 打印 `refs ok N` | AssertionError → rc=1 |
 
-| 索引 | 回答什么 | 给谁 |
+## 执行步骤
+
+1. **读索引，不逐个读文件**：先读 `FILE-INDEX.yaml` 的 `files` 与 `reference_graph`；再读 `INDEX.yaml`。没有索引 → `E_NO_INDEX`，先建索引。
+2. **校验悬空引用**：对每条 `reference_graph[].to.file`（排除 `(无)/(全部文件)`）断言目标存在；对 `rules_required` 逐个核对规则 id。悬空 → 别名映射或剔除并记入 `_unresolved`，不得静默。
+3. **按任务取最小集**：写某节取该节模板；查规则取 `rules.<rule_id>`；查依赖取 `deps_required`；查事实归属取 `fact_source_map`；查标准依据取 `standard-registry`；查坑取 `known-defects`；查门禁取 `quality_gates`。
+4. **形/值分流**：每个事实位标五类之一：
+   - `HARD_INPUT`（客户必给）、`SOFT_INPUT`（客户可给但必须复算）、`RETRIEVABLE`（可检索，登记 source_url）、`DERIVED`（只能按规则算，缺输入阻塞）、`JUDGMENT`（须绑证据）。
+   - 二维一起看：`source_type（谁给）× role（输入/中间量/推演结果）`。
+5. **只取形**：引用只存 id/名称（rule_id、clause_id、gate_id、fact_key），不复制表达式/数值；能在别处找到的内容一律存引用。
+6. **本体消费**：术语/条款/限值/门禁用 `browse_semantics` / `resolve_semantics`；每次调用带 workspace。`validate_semantics` 只查引用完整性，不校验 relation_type 取值，扩展关系不因此判错。
+7. **数值污染检查**：任何来自资产包的值，若被写进新项目 → `E_ASSET_VALUE_LEAK`；值必须来自客户材料/标准/明确算式。
+8. **缺陷避坑**：读 `known-defects`；对 `DF9` 类数字解析（如 `0.8→8`）做量级与回放抽查。
+9. **写消费记录**：输出 `可研项目/<项目>/_extract/knowledge-assets.json`，记录读了哪些文件、取了哪些引用、悬空与未解析项。
+
+## 输出
+
+- 文件：`可研项目/<项目>/_extract/knowledge-assets.json`
+- 本体侧副作用：只读调用，不改版本；需要改本体时交 evoontology 的版本/演化工具。
+
+```json
+{
+  "asset_root": "<asset-root>",
+  "index_version": "2023.1",
+  "files_read": ["FILE-INDEX.yaml", "INDEX.yaml", "functions/derivation_templates.yaml"],
+  "references": [
+    {"no": 6, "from": "fact_source_map.facts[].cross_check_rules[]", "to": "derivation_templates.rules.R-总投资", "how": "中间量必须用规则复算校验", "resolved": true}
+  ],
+  "dangling": [
+    {"no": 9, "to": "rules.R-总建筑面积", "action": "alias→R-建筑面积构成"}
+  ],
+  "values_used": [
+    {"field": "项目总投资", "value": "11800", "provenance": "customer", "source": "批次-01/批复.docx 第14段"}
+  ],
+  "ontology": {"workspace": "<workspace>", "browsed": ["总投资"], "validated": {"passed": true, "errors": []}}
+}
+```
+
+**成功样例**：`refs ok 10`（rc=0），`validate_semantics` 返回 `{"passed":true,"errors":[]}`，`values_used` 每项 `provenance=customer/standard/calc`，无 `asset`。
+
+**失败样例**：`{"passed":false,"errors":["relation target not found: ..."]}` 或消费记录中出现 `{"provenance":"asset","value":"…"}` → 值污染，整批退回。
+
+## 失败与修复
+
+| 现象 | 错误码 | 修复动作 |
 |---|---|---|
-| **`FILE-INDEX.yaml`** | 每个文件有什么（主键/关键字段）、谁引用谁、按什么 key 取 | **agent** |
-| `INDEX.yaml` | 有哪几层、查什么去哪 | agent |
-| `形包说明.md` / `README.md` | 这个包解决什么问题、怎么用 | 人 |
+| 没有索引 | `E_NO_INDEX` | 先建 `FILE-INDEX.yaml`；不要逐文件盲读 |
+| 引用目标不存在 | `E_DANGLING_REF` | 别名映射或剔除，记入 `_unresolved`；不得静默 |
+| 主键查不到规则 | `E_UNKNOWN_RULE_ID` | 核对 `primary_key`；仍无则从 `rules_required` 移除并登记 |
+| 缺 workspace | `workspace is required` | 显式传入 `<workspace>`；不要依赖默认 store |
+| 本体校验失败 | `E_VALIDATE_FAILED` | 修缺文件/坏 JSON/悬空端点后重跑；版本不动 |
+| 从资产包抄了值 | `E_ASSET_VALUE_LEAK` | 改为客户/标准/算式来源；拿不到就标缺口 |
+| 把值当形存进模板 | `E_VALUE_IN_SHAPE` | 只存 id/引用；表达式与数值留在定义文件 |
+| 数字解析丢点/进错位 | `DF9` 类 | 量级抽查 + `provided≠recomputed` 回放登记待审 |
+| 两个包的值混算 | `E_CROSS_ASSET_MIX` | 禁止跨包混算，即使字段名相同 |
+| 悬空引用被忽略 | `E_DANGLING_IGNORED` | 悬空必须显式登记；零悬空才可宣布读完 |
 
-**读 FILE-INDEX 的三个字段**：
+## 验证
 
-```yaml
-files.
-  "<相对路径>":
-    what:         这个文件是什么
-    primary_key:  按什么查（rule_id / fact / code / gate_id / domain）
-    key_fields:   里面有哪些关键字段、什么含义
-    referenced_by: 谁引用它
-reference_graph[]: 10 条引用的 from→to、类型、取数方式
+```bash
+# ① 悬空引用零容忍（rc=0，输出 refs ok N）
+python3 -c "
+import yaml
+idx=yaml.safe_load(open('<asset-root>/FILE-INDEX.yaml'))
+files=set((idx.get('files') or {}).keys())
+bad=[]
+for r in idx.get('reference_graph') or []:
+    t=(r.get('to') or {}).get('file')
+    if t and t not in ('(无)','(全部文件)') and t not in files:
+        bad.append(r.get('no'))
+assert not bad, f'dangling: {bad}'
+print('refs ok', len(idx.get('reference_graph') or []))
+"
+
+# ② 本体引用完整性（MCP: validate_semantics(workspace=<workspace>) 返回 passed=true）
+# ③ 值污染检查（rc=0；values_used 中不得出现 provenance=asset）
+python3 -c "
+import json
+d=json.load(open('可研项目/<项目>/_extract/knowledge-assets.json'))
+leak=[x for x in d.get('values_used',[]) if x.get('provenance')=='asset']
+assert not leak, leak
+print('values ok', len(d.get('values_used',[])))
+"
 ```
 
-## 第二步：按任务取最小集
+**fail-closed**：悬空引用未登记、`validate_semantics.passed=false`、或存在 `provenance=asset` 的值 → 不允许把资产内容交给写作/审计；先修引用与值来源。
 
-**不要全读。按你要做的事取。**
+## 例子
 
-| 要做的事 | 取哪个文件 |
-|---|---|
-| 写某节 | `templates/section-writing-guide-2023.yaml` 的该节 |
-| 某条规则怎么算 | `functions/derivation_templates.yaml` 的 `rules.<rule_id>` |
-| 规则的依赖 | 同上 `rules[].deps_required` |
-| 某事实谁负责给 | `ontology/fact_source_map.yaml` 的 `source_type` |
-| 某事实是输入还是算出来的 | `ontology/input_vs_derived.yaml` 的 `role` |
-| 规则依据哪个标准 | `lineage/standard-registry.yaml` 的 `rule_to_standard` |
-| 有哪些坑 | `ontology/known-defects.yaml` |
-| 发布前要过什么关 | `gates/quality_gates.yaml` |
+**好例**：读 `FILE-INDEX.yaml` 发现 `reference_graph #6` 指向 `derivation_templates.rules.R-总投资`；按 id 取规则，用 `deps_required` 取上游两条事实；新项目值从客户材料取，规则只提供算式；`validate_semantics` 通过；消费记录零悬空。
 
-
-## 本体层 MCP：`evoontology` v1.1.1（本机调整版）
-
-**每次调用必须传 `workspace`** —— 1.1.1 不再用 `--store` 默认值。当前工作区：
-
-```
-/Users/apple/Desktop/项目/中咨国际/上财大数据研究中心-可研本体/.evoontology
-```
-
-**v1.1.1 相对官方版的扩展**：关系类型从 5 种扩到 **11 种** ——
-受控 5：`association` / `hierarchy` / `composition` / `equivalence` / `derivation`
-扩展 6：`reasoning`（claim←guard/gate）、`reuse`（claim←规则/指标/限值）、`citation`（clause←标准）、
-`has_limit`（metric←限值）、`tests`（gate←计算函数）、`guards`（guard←gate）
-
-**分工**：查术语/门禁/限值/证据 → `evoontology`；查项目实体/事实/Claim → `graph.json`；查条款/限值/门禁的**可复用形** → 形包。
-
-```python
-browse_semantics(workspace="<ws>", query="总投资", kind="term", limit=5)
-resolve_semantics(workspace="<ws>", mentions=["总投资","gate_xxx","limit_xxx"])  # ≤5
-```
-
-`validate_semantics` **不校验 relation_type 取值**，只查引用完整性 —— 所以 264 条扩展关系合法。
-详见 `references/evoontology-mcp.md`。
-## 第三步：沿引用链取数，遵守三铁律
-
-### 铁律① 只引用 ID / 名称，不复制内容
-
-```
-✗ 在写作指引里存 expr        → 改公式时不跟，两份定义漂移
-✓ 只存 rule_id，按 id 去定义文件取
-```
-
-**判据**：如果一个字段的内容**能在别处找到**，它应该存引用而不是内容。
-
-### 铁律② 每条引用必须写明取数方式
-
-```yaml
-#6 from: fact_source_map.facts[].cross_check_rules[]
-   to:   derivation_templates.rules.<rule_id>
-   how:  "中间量（CUSTOMER_PRIMARY）必须用这些规则复算校验"
-   #   ↑ 不写这个，下游不知道该拿它干什么
-```
-
-### 铁律③ 引用目标必须存在（悬空 = 0）
-
-**每次读包先校验**：
-
-```python
-# 悬空引用检查
-for r in index["reference_graph"]:
-    if r["to"]["file"] not in ("(无)", "(全部文件)"):
-        assert r["to"]["file"] in index["files"], f"悬空: {r['no']}"
-
-# 主键可查性检查
-tpl_ids = set(derivation_templates["rules"])
-for sec in writing_guide["sections"].values():
-    for rid in sec.get("rules_required", []):
-        assert rid in tpl_ids, f"悬空 rule_id: {rid}"
-```
-
-**实例**：某次建索引时抓出 **8 个悬空 rule_id** —— 2 个是名称不同（`R-总建筑面积` 实为 `R-建筑面积构成`），6 个是源包完全没有的规则名。前者做别名映射，后者从 `rules_required` 剔除并记入 `_unresolved_rules`。
-
-## 形 / 值边界：五类标签
-
-**资产的每个事实位都要能回答「这是形还是值」**。
-
-| 标签 | 含义 | 处置 |
-|---|---|---|
-| **HARD_INPUT** | 客户必给，无可替代 | 缺 → **问客户**，不得用行业惯例/同类项目值代替 |
-| **SOFT_INPUT** | 客户可给，也可由分项加总 | 客户给了也**必须复算校验**；不一致登记待审 |
-| **RETRIEVABLE** | 可从标准/web 检索 | 缺 → 自己去查，按获取流程登记 `source_url` |
-| **DERIVED** | 只能由规则算出 | **不得问客户要**；缺输入则阻塞，输出 UNDEFINED |
-| **JUDGMENT** | 需专业判断 | 必须绑证据才能下结论 |
-
-**二维必须一起看**：
-
-```
-source_type（谁给）  ×  role（输入 / 中间量 / 推演结果）
-```
-
-只看来源会漏「客户给的也得复算」，只看角色会漏「这个值能不能搜」。
-
-**新项目的标签怎么来**：源包的标签表只覆盖源项目的 116 个事实位，新项目要重算：
-
-```python
-from corpus_pipeline.label_enrichment import enrich
-enrich("<项目目录>")   # 结构性判据，零 LLM
-```
-
-## 8 类已知缺陷必须避开
-
-| ID | 缺陷 | 状态 |
-|---|---|---|
-| DF1 | 公式缺修正系数（结果偏大数倍）| fixed |
-| DF2 | 引用字段是拼接串而非 ID | flagged |
-| DF3 | 字段填错位置（标准号填进条款号）| flagged |
-| DF4 | 同一事实两套节点（正文+表格）| flagged |
-| DF5 | 规则缺 label | excluded |
-| DF6 | 客户分项与加总不一致 | flagged（登记待审）|
-| DF7 | 汇总量两口径 | flagged（登记待审）|
-| **DF9** | **数字解析误伤**（`0.8`→`8`）| fixed |
-
-**DF9 最危险**：不报错、不告警，只有回放冲突才暴露，且暴露时像「客户口径问题」。
-
-**自检三条**（每批抽检）：
-
-```
-① 量级合理性：系数应落在有限区间（如 0.1~2.0），抽出 >10 即可疑
-② 回放：provided ≠ recomputed 时登记待审
-③ 专项：形如 0.x / 1.x 的单元格逐条核对是否丢点
-```
-
-**注意**：不要把它做成「系数 >10 报警」的门禁 —— 百分数、千分数会误报，最后只能靠放宽阈值消除告警。
-
-## 消费后的自检清单
-
-读完包、取完数，过一遍：
-
-```
-□ 我取到的每个值，能说出它来自哪个文件的哪个字段吗？
-□ 有没有哪个值是从资产包抄来的（而不是客户材料）？→ 有就是污染
-□ 引用链上有没有悬空（to.file / rule_id / standard code）？
-□ 缺值项是否已分类（HARD_INPUT / RETRIEVABLE / DERIVED / JUDGMENT）？
-□ 待审冲突是否登记且未被裁决？
-□ 我用的规则是否在 known-defects 里有对应的坑要避开？
-```
+**反例**：看到资产包案例里"总投资 15000 万元"顺眼，直接写进新项目。正确做法是 `E_ASSET_VALUE_LEAK`：资产包只借结构，数值必须来自本项目客户材料；拿不到就标 blocked/缺口。
 
 ## 详细协议（已下沉）
 
 | 文件 | 讲什么 | 何时读 |
 |---|---|---|
-| `references/标准引用链.md` | 三层库（L1标准/L2函数/L3因果）+ 四类引用 | 要引用标准或查限值时 |
-| `references/分片检索.md` | 三种分片键 + 倒排 + 依赖闭包（不依赖章节） | 读包要按需取数时 |
-| `references/口径冲突判定.md` | caliber_check 三级置信度与正文写法 | 遇到两个数不等时 |
+| `references/标准引用链.md` | 三层库（L1 标准/L2 函数/L3 因果）+ 四类引用 | 引用标准或查限值时 |
+| `references/分片检索.md` | 分片键 + 倒排 + 依赖闭包；不可分片时必须显式降级 | 按需取数时 |
+| `references/口径冲突判定.md` | 口径差异 vs 计算错误；三级置信度 | 两个数不等时 |
+| `references/evoontology-mcp.md` | evoontology 工具、扩展关系、已知坑 | 消费本体时 |
 
-## 与既有 skill 的分工
-
-| skill | 管什么 |
-|---|---|
-| **本 skill** | **读包协议**：索引读法、引用取数、形/值边界、缺陷避坑 |
-| `knowledge-processing` | 从原始文档建完整语料包（七道工序）|
-| `graph-deductive-writing-skill` | 消费已编译图谱推演写报告 |
-| `standard-regulation-extraction` | 建公共标准库（条款级）|
-
-**本 skill 是「横切关注点」**——建图、审计、写作都要用，但不属于其中任何一个。
-
-## 边界与禁忌
-
-- **不生产资产**：本 skill 只消费，不建包（建包用 `knowledge-processing`）。
-- **不推断业务结论**：读到什么是什么，不替客户判断。
-- **不忽略缺陷清单**：跳过 `known-defects.yaml` 直接使用，等于重复踩坑。
-- **不跨包混用数值**：两个包的值永远不可混算，即使字段名相同。
-
-
-
+> 注：`references/分片检索.md`、`references/口径冲突判定.md` 中提到的 `corpus_pipeline.*` 是资产包自带模块；**当前工作区未部署时不得声称已执行**，降级为文件读取并登记 `data_mode=full_fallback`。

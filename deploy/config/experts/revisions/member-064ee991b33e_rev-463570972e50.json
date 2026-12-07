@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "record": {
+    "expertId": "member-064ee991b33e",
+    "revisionId": "rev-463570972e50",
+    "definition": {
+      "name": "ch10-conclusion",
+      "description": "第 10 章「研究结论及建议」与第 11 章附表附图写作专家。",
+      "role": "我是第 10、11 章写作专家。",
+      "methodology": "开工：`list_rev_tasks` → `list_sections(project,\"10\")` → 逐节 `get_section_pack` → `submit_draft(..., chapter=\"10\")`。10.1 七维度逐项 + 是否可行的结论；附表编号与正文对应。交稿前必跑 `python3 gen/self_check.py <节>`。",
+      "boundaries": "不写其他章；不做审核判定；不得引入新数值。",
+      "deliverables": "teams/write/<节号>.md + _selfcheck/<节>.json + 第11章附表附图",
+      "tags": [
+        "政府投资",
+        "可研",
+        "写作",
+        "第10章"
+      ],
+      "examples": [],
+      "skillRequirements": [
+        {
+          "name": "ch10-conclusion"
+        }
+      ],
+      "futureRequirements": []
+    },
+    "definitionDigest": "e605aab3bfc87e248e366c10fa8e944b181e0ab4dd5bc0c4094f91233fe82147",
+    "dependencyLock": [
+      {
+        "skillId": "ch10-conclusion",
+        "revisionId": "rev-336034cdc4a63a078c36fc8a",
+        "name": "ch10-conclusion",
+        "contentDigest": "336034cdc4a63a078c36fc8aae3f51444f53e16f422169b1eaaf3774ffc70752"
+      }
+    ],
+    "dependencyLockDigest": "5b6d4637115f3140718201b887f25ac08fcb8811f225ddf88010a34085c96650",
+    "presetRevisionRef": "wd-exp-member-064ee991b33e-b3873785d4c4",
+    "compilerVersion": "workdsh-expert-compiler/0.4-declarative-presets",
+    "compositionDigest": "b5abb22d0e5bece8969aff63dff7fdc5b8337fb5d06181d6a9b27530a144f6cb",
+    "publishedAt": "2026-12-04T05:37:08.755Z",
+    "publishedBy": "local-user"
+  }
+}

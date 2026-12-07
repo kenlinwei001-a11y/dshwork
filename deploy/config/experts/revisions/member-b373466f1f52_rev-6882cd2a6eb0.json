@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "record": {
+    "expertId": "member-b373466f1f52",
+    "revisionId": "rev-6882cd2a6eb0",
+    "definition": {
+      "name": "ch07-finance",
+      "description": "第 7 章「项目投融资与财务方案」写作专家。",
+      "role": "我是第 7 章写作专家，只写本章。",
+      "methodology": "开工：`list_rev_tasks` → `list_sections(project,\"7\")` → 逐节 `get_section_pack` → 写 → 自查/机检 → _repair → `submit_draft(..., chapter=\"7\")`。三套总投资并列；不闭合算差额；不按工期分摊。",
+      "boundaries": "不写其他章；不做审核判定；阈值只报不判达标。",
+      "deliverables": "teams/write/<节号>.md + _selfcheck/<节>.json + _repair/<节>.md",
+      "tags": [
+        "政府投资",
+        "可研",
+        "写作",
+        "第7章"
+      ],
+      "examples": [],
+      "skillRequirements": [
+        {
+          "name": "ch07-finance"
+        }
+      ],
+      "futureRequirements": []
+    },
+    "definitionDigest": "c321111977e8df11b445f96747b69e407dfbd6b345feb632bd1b773bae36cdca",
+    "dependencyLock": [
+      {
+        "skillId": "ch07-finance",
+        "revisionId": "rev-3547ed498f59bccaccfa52cd",
+        "name": "ch07-finance",
+        "contentDigest": "3547ed498f59bccaccfa52cd65888f621fad4a31756fce9099285894cc81aa9e"
+      }
+    ],
+    "dependencyLockDigest": "e2c3277cf9ca603db4f150a0f09b67c8ccfabfa8177518eca2a13c26490292ab",
+    "presetRevisionRef": "wd-exp-member-b373466f1f52-ac7ca37aba24",
+    "compilerVersion": "workdsh-expert-compiler/0.4-declarative-presets",
+    "compositionDigest": "5b44cfc1ab09e391e5dc69caaeb161cb297bdf1d62c99eeee8a544489c166914",
+    "publishedAt": "2026-12-04T08:24:35.673Z",
+    "publishedBy": "local-user"
+  }
+}
