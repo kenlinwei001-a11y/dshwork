@@ -3,9 +3,24 @@
 """写作侧自查（只出 findings，不出 verdict）。运动员交稿前必须跑，产物落 _selfcheck/<节>.json。
 用法：python3 gen/self_check.py <节> [项目]
 """
-import json, pathlib, re, sqlite3, sys, yaml
+import json, os, pathlib, re, sqlite3, sys, yaml
 
 from check_helpers import conflict_hit_count, gate_severity
+
+def _shape_root():
+    """Locate the shape package in project, env, or sibling expert-runtime."""
+    env = os.environ.get("SHAPE_PKG_ROOT")
+    if env:
+        p = pathlib.Path(env)
+        if (p / "mcp").is_dir():
+            return p
+        if (p / "形包" / "mcp").is_dir():
+            return p / "形包"
+    for p in (ROOT / "形包", ROOT / "expert-runtime" / "形包",
+              ROOT.parent.parent / "expert-runtime" / "形包"):
+        if (p / "mcp").is_dir():
+            return p
+    return ROOT / "形包"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sec = sys.argv[1]
@@ -76,7 +91,10 @@ for wh in re.findall(r"京[\w一-龥]{0,6}〔\d{4}〕\d+号", body):
         f.append({"check": "C3引用真值", "level": "major", "detail": f"文号无原文：{wh}"})
 
 # C4 形态（字数/表行/待补比例）
-case = (yaml.safe_load(open(ROOT/"基准/案例节字数.yaml", encoding="utf-8")) or {}).get("字数", {}).get(sec, 0)
+try:
+    case = (yaml.safe_load(open(ROOT/"基准/案例节字数.yaml", encoding="utf-8")) or {}).get("字数", {}).get(sec, 0)
+except Exception:
+    case = 0
 chars = len(re.sub(r"\s", "", body))
 if case >= 500 and not (0.6*case <= chars <= 1.6*case):
     f.append({"check": "C4形态", "level": "minor", "detail": f"字数 {chars} vs 案例 {case}"})
@@ -98,12 +116,12 @@ elif paras and marks / max(paras, 1) > 0.5:
 
 # —— 以下由 判据注册表 的 submit 级判据接管（唯一实现处：形包/mcp/_gates.py）——
 import sys as _sys
-_sys.path.insert(0, str(ROOT / "形包" / "mcp"))
+_sys.path.insert(0, str(_shape_root() / "mcp"))
 CODE_VERSION = "?"
 try:
     import _gates, _core, yaml as _yaml
     CODE_VERSION = getattr(_core, "CODE_VERSION", "?")
-    _reg = _yaml.safe_load((ROOT / "形包" / "判据注册表.yaml").read_text(encoding="utf-8")) or {}
+    _reg = _yaml.safe_load((_shape_root() / "判据注册表.yaml").read_text(encoding="utf-8")) or {}
     _known = {r[0] for r in db.execute("select pid from slots where pid is not null")}
     _ctx = {"known_pids": _known, "blank_count": None,
             "scan_unsourced": lambda: _core.scan_unsourced_numbers(proj, txt)}

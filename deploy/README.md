@@ -33,14 +33,15 @@ Web 预览的 `preview:install` 会随安装一并启用 `dshmarket`、`@cocofhu
 | `scripts/install-mcp-servers.sh` | 装 MCP 服务端程序包（playwright / filesystem / sequential-thinking） | 新机器（不跑则这两条 MCP 连不上） |
 | `scripts/install-semantica-mcp.sh` | 建 venv + 装 semantica + 打补丁 + 生成连接器定义 | 新机器 / 升级 semantica |
 | `scripts/install-local-config.sh` | 把 `config/` 装进部署（技能/专家/MCP/预设/workflow-lite），并改写写死的路径 | 新机器、配置有更新后 |
-| `scripts/install-project-gen.sh` | 把一个可研项目的 `gen/` 工具（self_check / audit_precheck / check_helpers）装进项目根 | 新建/导入项目后 |
+| `scripts/install-project-gen.sh` | 把工作区根的 `gen/` 工具（self_check / audit_precheck / check_helpers）装到工作区 | 新建/导入工作区后 |
+| `scripts/install-expert-runtime.sh` | 装 shape_package / standards_library MCP、空白项目模板、report-runtime 插件 | 新机器（通常由 install-local-config.sh 自动调用） |
 | `scripts/export-session.sh` / `import-session.sh` | 会话（含产出文档）的导出与导入 | 交接会话时 |
 | `scripts/check-expert-presets.mjs` | 巡检专家预设与冻结修订是否逐字符/逐字节一致（防 `experts/package-drift`） | 发布/迁移/恢复专家后 |
 | `scripts/archive-audit-events.py` | 按时间归档审计事件（默认保留 30 天，旧事件按月打包） | 审计文件数增长时 / 每日自动 |
 | `scripts/restart-preview.sh` | 稳妥重启预览，等待端口并打印本次启动的访问 URL | 更新、重建或重启后 |
 | `scripts/doctor.sh` | 一键巡检服务、文件句柄、数据量、专家预设和最近启动错误 | 启动前 / 定期 / 异常时 |
 | `scripts/reapply-local-patches.sh` | 重打"会被升级冲掉"的补丁（dsh-mcp-connector 侧栏、workflow-lite 导航/面板/rule 宽容；可重复执行） | `dsh plugin add/update` 或重装 profile 后 |
-| `config/` | 技能 / 专家 / MCP 连接器 / Agent 预设 / workflow-lite 工作流 / 项目 gen 脚本的**存档** | 由 `install-local-config.sh`（项目 gen 用 `install-project-gen.sh`）安装 |
+| `config/` | 技能 / 专家 / MCP 连接器 / Agent 预设 / workflow-lite 工作流 / 项目 gen / 专家运行时（形包 MCP、空白项目、report-runtime）的**存档** | 由 `install-local-config.sh`（项目 gen 可用 `install-project-gen.sh`）安装 |
 | `mcp-servers/` | MCP 服务端程序包的 `package.json` + `package-lock.json` | 由 `install-mcp-servers.sh` 使用 |
 | `connectors/*.json` | MCP 连接器定义（部署里登记用） | 重建部署时 |
 | `launchd/com.workdsh.preview.plist.template` | launchd 服务模板（含 `KeepAlive`，进程挂了会自动拉起） | 新机器 |
@@ -102,7 +103,7 @@ bash deploy/scripts/reapply-local-patches.sh
   对方要配自己的 key，否则 LLM 不通（界面上会弹「添加一个 API Key」）。这是**故意的**。
 - **只带了 3 条会话**：本机共有 90+ 条，仓库里只导出了可研相关那几条。
 - **项目正文/DB 不在 deploy/config**：`可研项目/<项目>/teams/write/`、`报告上下文.db`、`project_profile.json`、`_pipeline/` 是项目数据，不随配置存档走；需要时用 `export-session.sh`/项目拷贝交接。
-- **项目 gen 脚本要单独装**：每个项目根需要有 `gen/self_check.py`、`gen/audit_precheck.py`、`gen/check_helpers.py`；跑 `bash deploy/scripts/install-project-gen.sh <项目根>`。没装时写作团的 qa/audit 会报文件不存在。
+- **项目 gen 脚本在工作区根**：`gen/self_check.py`、`gen/audit_precheck.py`、`gen/check_helpers.py` 要放在工作区根（其下有 `可研项目/`），不是项目目录；跑 `bash deploy/scripts/install-project-gen.sh <工作区根>`。没装时写作团的 qa/audit 会报文件不存在。
 - **install-local-config.sh 报「命令不存在」时**，就是对应 MCP 的依赖没装——按上面的 2/3 步补。
 
 ## 关于 deploy/config/

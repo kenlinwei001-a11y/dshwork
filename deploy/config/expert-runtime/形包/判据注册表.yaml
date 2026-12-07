@@ -1,0 +1,185 @@
+# 判据注册表（2026-12-04）· 质量判据的唯一登记处
+# 规则：每条判据必须在此登记，写清 挂载点 / 级别 / 实现 / 版本
+#   挂载点 submit = 在 submit_draft 内强制执行（不可绕过）
+#   挂载点 audit  = 审核侧参考（不阻断交稿）
+#   挂载点 report = 只进评分报告
+# 新增判据：先登记再实现，禁止只在脚本里改（否则又会退化成旁路）
+version: "2026-12-05.1"
+# 交付纪律：任何"完成"表述须满足 评估/交付铁律.md 的三项必答（精度实例/边界清单/挂载点）
+gates:
+  - id: G-UNSOURCED
+    name: 无源数字
+    mount: submit
+    level: blocker
+    impl: _gates.check_unsourced
+    version: "1"
+    since: 2026-12-04
+    note: 带单位数字须挂库内 pid / 标准号 / 算式 / 材料定位
+  - id: G-BODY
+    name: BODY 标记缺失
+    mount: submit
+    level: blocker
+    impl: _gates.check_body_markers
+    version: "1"
+    since: 2026-12-04
+    note: 正文须有 <!-- BODY:START --> 与 <!-- BODY:END -->
+  - id: G-INTERNAL-ID
+    name: 正文含内部编号
+    mount: submit
+    level: blocker
+    impl: _gates.check_internal_ids
+    version: "1"
+    since: 2026-12-04
+    note: 禁 GAP-/S-x.x-x/W-x.x-xx/B-x.x-Tx/AP-/C-x.x-x
+  - id: G-PID-EXISTS
+    name: 引用 pid 不在库
+    mount: submit
+    level: blocker
+    impl: _gates.check_pid_exists
+    version: "1"
+    since: 2026-12-04
+    note: 正文引用的每个 pid 必须存在于 slots
+  - id: G-BLANK-REG
+    name: 待补标记与留白登记不一致
+    mount: submit
+    level: advisory
+    impl: _gates.check_blank_sync
+    version: "1"
+    since: 2026-12-04
+    note: 〔待补〕数量与 blanks 表登记数应一致（submit 内会自动登记，此项只在异常时提示）
+  - id: G-TABLE-INDEXED
+    name: 表格未建值索引
+    mount: submit
+    level: blocker
+    impl: _gates.check_table_indexed
+    version: "2"
+    since: 2026-12-04
+    note: 有表格的节必须在 table_cell_locations 有记录；L2 起升为 blocker（原先 advisory 会静默放过）
+  - id: G-L2-PREFLIGHT
+    name: 未调用 section_status 或正文已变
+    mount: submit
+    level: blocker
+    impl: _gates.check_l2_preflight
+    version: "1"
+    since: 2026-12-04
+    note: 交稿前必须调用 section_status；提交正文哈希须与状态调用时文件正文一致，超过 1 小时需重查
+  - id: G-WORDCOUNT
+    name: 字数超出 90%-110%
+    mount: submit
+    level: advisory
+    impl: _gates.check_wordcount
+    version: "2"
+    since: 2026-12-04
+    note: PRD v0.3 §7.2 规定 G-WORDCOUNT 先 advisory 起步；缺料/法定补齐豁免。advisory 只提示，不阻断交稿
+  - id: G-PROBE-CONSULT
+    name: 交稿前未咨询 PID 探针
+    mount: submit
+    level: blocker
+    impl: _gates.check_probe_consult
+    version: "1"
+    since: 2026-12-04
+    note: 交稿前 1 小时内必须调用 pid_status(project, section)；成功调用写入 probe_consults，缺失或超时拦截；检查器故障 fail-closed 并写 probe_gate_failures
+  - id: G-PROBE-CHECKPOINT
+    name: 值变更未打检查点
+    mount: submit
+    level: advisory
+    impl: _gates.check_probe_checkpoint
+    version: "1"
+    since: 2026-12-04
+    note: 本节自上次 checkpoint 以来有 value_changed 事件却未打检查点时提示；advisory 不阻断，结果写 probe_gate_failures 并在 pid_status.gate_failures 可见
+  - id: A-CONFLICT-DISCLOSURE
+    name: 冲突披露充分性
+    mount: audit
+    level: major
+    impl: gen/audit_precheck.py::R5
+    version: "2026-12-04.1420"
+    note: 只检数值型冲突；定性冲突交人工
+  - id: A-FORMAL-DIM
+    name: 章级法定维度到场
+    mount: audit
+    level: major
+    impl: gen/self_check.py::C9
+    version: "1"
+    note: 按 304 大纲逐节维度清单
+  - id: G-VALUE-STATED
+    name: 库内有值但正文未写出该数值
+    mount: submit
+    level: blocker
+    impl: _gates.check_value_stated
+    version: "1"
+    since: 2026-12-04
+    note: 数值型槽位的主数值必须出现在正文；确不属本节须在 _repair/<节>.md 写明"不适用"
+  - id: G-CONTRADICTION
+    name: 正文称"未提供"但库内已有值（语义匹配，advisory）
+    mount: submit
+    level: advisory
+    impl: _gates.check_contradiction
+    version: "1"
+    since: 2026-12-04
+    note: 语义匹配误报高（槽名共享"需求/设计总说明"等词），仅做提示；真正约束在节包 filled_items + 写作 skill
+  # ---- 论证产物判据（2026-12-05，P3）：先 advisory，不改变历史 blocker ----
+  # 启用条件：项目存在对应目录（_argument/ 或 _readiness/）；旧项目自动跳过。
+  # 升级路径：测试全绿后仅把 level 改为 blocker，不改 impl / mount。
+  - id: G-ARG-PLAN
+    name: Argument Brief 缺失或 validator 未通过
+    mount: submit
+    level: advisory
+    impl: _gates.check_arg_plan
+    version: "1"
+    since: 2026-12-05
+    note: 项目存在 _argument/ 时生效；brief 必须存在且通过 argument_check 结构校验（法定项有 mapped claim）
+  - id: G-ARG-MAP
+    name: revision 缺少 claim→paragraph 映射
+    mount: submit
+    level: advisory
+    impl: _gates.check_arg_map
+    version: "1"
+    since: 2026-12-05
+    note: 项目存在 _argument/ 时生效；supported/partial claim 必须有非空 paragraph_anchors，claim_id 唯一
+  - id: G-ARG-REVISION
+    name: Argument Revision validator 未通过
+    mount: submit
+    level: advisory
+    impl: _gates.check_arg_revision
+    version: "1"
+    since: 2026-12-05
+    note: 项目存在 _argument/ 时生效；校验 revision 结构、P-id 不变、法定覆盖保留、body hash 对齐
+  - id: G-READINESS
+    name: Readiness 缺失或 pre_audit 不可交
+    mount: submit
+    level: advisory
+    impl: _gates.check_readiness
+    version: "1"
+    since: 2026-12-05
+    note: 项目存在 _readiness/ 时生效；要求 mode=pre_audit、verdict=READY_FOR_AUDIT、checks/body hash 合法
+  - id: A-PROVENANCE-TRACEABLE
+    name: 可追的定义（不得以缺 pid 判 blocker）
+    mount: audit
+    level: rule
+    impl: 评估/口径说明-冻结.md 第七节
+    version: "1"
+    since: 2026-12-04
+    note: P-id / 批次-NN#M / 检索·来源 / 标准条款号 / 算式 任一存在即可追；五者皆无才算无出处
+  - id: A-PID-RECONCILE
+    name: PID 四账对账（跨角色横向一致性）
+    mount: audit
+    level: major
+    impl: gen/pid_reconcile.py
+    version: "1"
+    since: 2026-12-04
+    note: 应有(模板块)/实有(带pid槽)/被引用(正文)/悬空 四账必须对得上；悬空引用=blocker，缺口与未被引用需逐节登记
+  - id: A-EFFECTIVE-VERDICT
+    name: 判定有效性与正文绑定（同口径）
+    mount: audit
+    level: major
+    impl: _core.effective_verdict_summary
+    version: "1"
+    since: 2026-12-04
+    note: v0.3 §7.2 新增；PASS 判定只有在自身 hash_scope 内与当前正文一致才有效（v0.6 修复跨口径比较），过期节进入 can_deliver.stale_verdict_sections
+  - id: R-WORDCOUNT
+    name: 字数比例
+    mount: report
+    level: info
+    impl: gen/score_restore.py
+    version: "1"
+    note: 只作报告，不作门禁（法定补齐会合理超长）

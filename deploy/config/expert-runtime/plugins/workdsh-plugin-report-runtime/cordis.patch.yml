@@ -1,0 +1,3 @@
+- insert:
+    - id: workdsh-report-runtime
+      name: "workdsh-plugin-report-runtime"

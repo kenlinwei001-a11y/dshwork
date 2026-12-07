@@ -160,6 +160,12 @@ else
   echo "  跳过（没有 workflow-lite 存档）"
 fi
 
+if [ "${SKIP_EXPERT_RUNTIME:-0}" != "1" ] && [ -d "$SRC/expert-runtime" ]; then
+  echo
+  echo "== 专家运行时（shape_package / 项目模板 / report-runtime） =="
+  bash "$HERE/scripts/install-expert-runtime.sh" "$DSH_HOME" "$AGENTS_HOME"
+fi
+
 cat <<EOF
 
 装完了。剩下两件要人工：

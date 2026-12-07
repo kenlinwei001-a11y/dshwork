@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "project_id": "P-请填写",
+  "name": "请填写项目名称",
+  "project_type": "school",
+  "region": "请填写省市区",
+  "stage": "feasibility",
+  "report_type": "gov-304",
+  "investment_type": "government",
+  "as_of": "2026-12-07",
+  "key_attributes": {
+    "school_type": "请填写",
+    "construction_nature": "新建",
+    "site": "请填写",
+    "basement": false,
+    "major_technical_issues": [],
+    "phasing": "not_confirmed_no_phasing_requirement",
+    "green_targets": []
+  },
+  "source_refs": [
+    "standards/README.md#304"
+  ],
+  "standards": [
+    {
+      "id": "发改投资规〔2023〕304号",
+      "version": "2023年版",
+      "title": "政府投资项目可行性研究报告编写通用大纲（2023年版）",
+      "role": "outline",
+      "path": "standards/大纲-304.parsed.json",
+      "id_kind": "document_number",
+      "id_source": {
+        "path": "standards/README.md",
+        "locator": "第1条",
+        "contains": "发改投资规〔2023〕304号"
+      }
+    },
+    {
+      "id": "关于投资项目可行性研究报告编写大纲的说明（2023年版）",
+      "version": "2023年版",
+      "title": "关于投资项目可行性研究报告编写大纲的说明（2023年版）",
+      "role": "explanation",
+      "path": "standards/说明.json",
+      "id_kind": "document_title",
+      "id_source": {
+        "path": "standards/README.md",
+        "locator": "第2条",
+        "contains": "关于投资项目可行性研究报告编写大纲的说明"
+      }
+    }
+  ],
+  "evidence": []
+}

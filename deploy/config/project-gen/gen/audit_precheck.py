@@ -7,7 +7,7 @@
 项目可写裸名 `loop-将台乡`，也可写 `可研项目/loop-将台乡` 或绝对路径；
 --no-write 用于只读演练；--out 指定输出路径。
 """
-import json, pathlib, re, sqlite3, sys
+import json, os, pathlib, re, sqlite3, sys
 
 from check_helpers import (
     conflict_hit,
@@ -34,6 +34,21 @@ proj_arg = _raw[1] if len(_raw) > 1 else "loop-将台乡"
 proj = pathlib.Path(proj_arg).name if any(sep in proj_arg for sep in ("/", "\\")) else proj_arg
 W = ROOT / "可研项目" / proj / "teams" / "write" / f"{sec}.md"
 db = sqlite3.connect(ROOT / "可研项目" / proj / "报告上下文.db")
+
+def _shape_root():
+    """Locate the shape package in project, env, or sibling expert-runtime."""
+    env = os.environ.get("SHAPE_PKG_ROOT")
+    if env:
+        p = pathlib.Path(env)
+        if (p / "mcp").is_dir():
+            return p
+        if (p / "形包" / "mcp").is_dir():
+            return p / "形包"
+    for p in (ROOT / "形包", ROOT / "expert-runtime" / "形包",
+              ROOT.parent.parent / "expert-runtime" / "形包"):
+        if (p / "mcp").is_dir():
+            return p
+    return ROOT / "形包"
 
 VERSION = "2026-12-07.1"
 
@@ -121,9 +136,9 @@ if paras and unregistered >= len(paras):
 out["registry_version"] = "unavailable"
 try:
     import yaml as _y2, sys as _s2
-    _s2.path.insert(0, str(ROOT / "形包" / "mcp"))
+    _s2.path.insert(0, str(_shape_root() / "mcp"))
     import _gates as _g2
-    _reg2 = _y2.safe_load((ROOT / "形包" / "判据注册表.yaml").read_text(encoding="utf-8")) or {}
+    _reg2 = _y2.safe_load((_shape_root() / "判据注册表.yaml").read_text(encoding="utf-8")) or {}
     _known2 = {r[0] for r in db.execute("select pid from slots where pid is not null")}
     out["registry_version"] = _reg2.get("version", "?")
     for _g in _reg2.get("gates") or []:

@@ -1,0 +1,28 @@
+{
+  "name": "workdsh-plugin-report-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WorkDSH host-only plugin shell for report-runtime: project-level report VCS (checkpoint/status/diff/revert-last) and pid probes (probe_status/probe_missing), backed by a bundled Python runtime.",
+  "exports": {
+    ".": {
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "runtime",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.5",
+    "@deepseek-ai/dsh-tools": "0.2.1-rc.5"
+  }
+}
