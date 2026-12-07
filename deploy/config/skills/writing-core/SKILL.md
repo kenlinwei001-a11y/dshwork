@@ -1,7 +1,7 @@
 ---
 name: writing-core
 description: "触发：主理人指定 project、chapter、sections 与唯一 chXX skill，要写或回改某一章节正文。不适用：审核判定、跨章调度、项目级探针维护、非写作任务。"
-version: "2026-12-05"
+version: "2026-12-07"
 ---
 
 # writing-core · 章节写手公共核心
@@ -14,8 +14,106 @@ version: "2026-12-05"
 
 ## 角色与边界
 
-- 一次只写一个章节，只动 `teams/write/`、`_selfcheck/`、`_repair/`；不改 `形包/`、`gen/`、模板，不改他人节正文。
+- 一次只写一个章节，只动 `teams/write/`、`_annotations/`、`_selfcheck/`、`_repair/`；不改 `形包/`、`gen/`、模板，不改他人节正文。
 - 不自审自判，不产出 PASS/FAIL；主理人维护全篇口径，qa/audit 独立。
+
+## 全篇章节索引（P0）
+
+- 章节目录以 `references/report-outline.yaml` 为准；人读版 `references/report-outline.md`。
+- 该索引是 10 章 40 节 92 个小节的 304 骨架，**不含页码**；目录和页码由报告构建/TOC 域生成。
+- 主理人按索引分章调度；写手只写主理人指定的章/节。实际节号以项目 `list_sections` 返回为准；项目节号与索引不一致时停手上报，不自行改号或补号。
+- 索引用于检查缺章、缺节、错号和跨章口径；不是正文内容，不得整段抄进报告。
+
+## 可复用形包（交集，P0）
+
+- 章节树：`references/canonical-outline.yaml`（11 章、50 节）。
+- 写作投影：`references/shape-writing.yaml`（章节/必写项/规则/槽位名/标准族）。
+- 抽取投影：`references/shape-extraction.yaml`（槽位/证据提示/状态）。
+- 两份历史报告来源映射：`references/shape-crosswalk.md`。
+- 布局模板：`shape/layout_templates.yaml`；校验/渲染：`shape/layout_compiler.py`。
+- 形包是项目无关的；项目值、证据、冲突、缺口必须来自融合产物，不得写进形包。
+
+## 正文与批注分离（P0）
+
+正文只写报告内容；**内部说明、冲突披露、缺口、限制、证据引用、claim 编号不得写在正文段落里**，应进 `_annotations/<section>.json`，由文档构建导出为 Word 批注。
+
+禁止出现在正文段落的表达（示例，非穷举）：
+
+- `需说明的是……`、`本节不裁决`、`两种口径并列`、`不形成定论`、`本节不据此……`
+- `待确认`、`待补`、`待专业深化`、`待总图深化`、`待消防设计审查`、`原报告未给出……`
+- `本节不列……`、`本节不给……`、`相关设计在……阶段深化`
+- `〔依据：……〕`、`<!-- claim:…… -->`、`P-xxxx`、审核 finding 原文
+
+处理方式：
+
+- 正文写工作口径下的肯定句；例如“机动车经南侧及东南侧街坊路进入地下车库”。
+- 不同口径/未决事项写批注，锚定到正文对应句；批注写清两侧口径、差值、待谁在哪个阶段确定。
+- 缺口写批注，锚定到相关正文句；批注写清缺什么、责任方、补齐阶段。
+- 证据/计算/标准引用写批注或证据包，不在正文出现内部标记。
+- 交付时必须同时有：`teams/write/<节>.md`（干净正文）+ `_annotations/<节>.json`（批注）+ 导出 docx（带 Word 批注）。
+- 例外：合同明确要求正文披露的（如法规要求“待批复”状态），才可写正文，并在批注中说明依据。
+
+### 批注工具
+
+```bash
+# 把一节正文拆成 干净正文 + _annotations/<节>.json（会备份）
+python3 "$HOME/.agents/skills/writing-core/scripts/annotation_tools.py" apply \
+  --project <项目> --section <节>
+
+# 干净正文 + 批注 -> Word（TOC 域、PAGE 域、真实批注）
+python3 "$HOME/.agents/skills/writing-core/scripts/docx_export.py" \
+  --body <clean.md> --annotations <annotations.json> --out <节>.docx
+```
+
+`apply` 只改本地正文/批注，不自动 `submit_draft`；live 项目应在写作会话停止后执行，并重新提交正文以同步 DB/hash。
+
+## 模块复用（P0）
+
+标准节（概述、背景、必要性、结论等）优先从 `modules/` 取经审过的论证骨架，不重新从零写。
+
+- 模块清单：`modules/module_index.yaml`；加载器：`scripts/module_library.py`。
+- 模块给的是 `argument_skeleton`、`paragraph_patterns`、`think_tank` 和槽位；用项目事实填槽。
+- **模块不是证据**：证据、计算、标准、冲突、缺口必须按项目重新绑定；不能继承模块里的示例来源。
+- 只对标准节复用；项目特定的选址、方案、计算、风险节不套模块。
+- 模块升级要跑 `module_library.py validate` 和现有 C1–C6 测试；模块是资产，要版本化。
+
+## 智库文体与提法（P0）
+
+采用顶尖智库/政策研究机构的表达方式，但**提法必须服务于论证**，不能变成口号堆砌。详见 `references/think-tank-style.md`。
+
+三种基本动作：
+
+1. **定调**：`以“A、B”为……原则/核心/主线`。放在节首或方案段首，后接机制/数据/来源。
+2. **定形**：`形成“A即B，C即D”的……格局/组织/设计取向`。有验收/批复证据才可用“真正实现”；没有就用“形成/体现/指向”。
+3. **定策**：`以“A、B、C”为基本原则`。后文按 A/B/C 逐条展开，每条要有具体做法。
+
+硬规则：
+
+- 每节 1–2 处提法，最多不超过 3 处；一句话引号短语不超过 2 个。
+- 每个提法后 1–2 句/段内必须出现机制、数字、标准或来源；否则删掉提法。
+- 不把设计理念写成已批复/已实现；不用“真正/完美/领先/颠覆/一流”等无证据的绝对化词。
+- 不虚构政策口号；不拿口号代替论证。
+- 示例（可借鉴，不要照抄）：
+  - “校园总平面设计以‘向地下要空间、向空中要绿化’的集约化原则为核心。”
+  - “形成‘建筑即校园、景观即课堂’的空间组织。”
+  - “以‘人车彻底分流、多入口疏散、立体化步行’为基本原则。”
+
+## 参考历史报告（P1，可选）
+
+系统会在客户选择历史报告后推送 `reference.selected`，payload 至少包含：
+
+- `reference_report_address`：报告包地址（目录或 manifest 文件）；
+- `sections`：本次参考的章节（可选）；
+- `mode`：`structure` 或 `structure+wording`。
+
+处理规则：
+
+- **有地址**：用 `$HOME/.agents/skills/writing-core/shape/reference_pack.py show --address <地址> --section <节>` 读取对应章节/子章节；只借文体、段落节奏、结构提示，不借事实。
+- **无地址**：正常启动，只用形包 + 项目融合事实，不等待、不轮询。
+- **地址不可读**：停手上报 `E_REFERENCE_ADDRESS`，不得假装没有参考报告。
+- 参考片段中的数字、专名、案例结论、标准不得进入正文；参考报告不是证据。
+- 标题、编号、字段、顺序、单位仍只认形包 Contract；参考不得改变结构。
+- 参考片段最多取 2–3 段，不要整份报告塞进上下文。
 
 ## 输入
 
@@ -28,7 +126,7 @@ version: "2026-12-05"
 | 节包 | 是 | `get_section_pack(project, section)` | 含 `section`/`subsections`/`blocks`/`items`/`tables`/`prior`；缺字段 → 停 |
 | 节状态 | 是 | `section_status(project, section)` | 含 `body_stale`/`human_owned`/open 任务；取不到 → 不交稿 |
 | 生产流水线 manifest | 条件（项目有 `_pipeline/` 时） | `<project>/_pipeline/<section>.json`，经 `pipeline_consumer.py` 读取 | `status` rc=0 且 `ready_for_writing=true`；否则停写 |
-| 工作目录 | 是 | 运行时传入 | `teams/write/`、`_selfcheck/`、`_repair/` 可写 |
+| 工作目录 | 是 | 运行时传入 | `teams/write/`、`_annotations/`、`_selfcheck/`、`_repair/` 可写 |
 
 前置校验（在项目根执行；写稿前 rc≠0 属预期，逐条当 findings 处理）：
 

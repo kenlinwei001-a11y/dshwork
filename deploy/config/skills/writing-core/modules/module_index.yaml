@@ -1,0 +1,23 @@
+schema_version: "1.0"
+updated_at: "2026-12-07"
+modules:
+  - id: overview
+    file: overview.yaml
+    chapter: "1"
+    title: "概述"
+    tags: ["standard", "boilerplate", "high-reuse"]
+  - id: background
+    file: background.yaml
+    chapter: "2"
+    title: "项目背景和建设必要性"
+    tags: ["standard", "policy", "high-reuse"]
+  - id: necessity
+    file: necessity.yaml
+    chapter: "2.3"
+    title: "项目建设必要性"
+    tags: ["standard", "argument-pattern", "high-reuse"]
+  - id: conclusion
+    file: conclusion.yaml
+    chapter: "10"
+    title: "研究结论及建议"
+    tags: ["standard", "boilerplate", "high-reuse"]

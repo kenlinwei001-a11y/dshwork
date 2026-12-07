@@ -1,0 +1,34 @@
+schema_version: "1.0"
+version: "2026-12-07"
+purpose: "系统把客户选择的历史报告推送给推演写作专家团时使用的地址契约。"
+trigger:
+  event: "reference.selected"
+  payload:
+    reference_report_address: "string; 必填"
+    report_id: "string"
+    sections: "array; 可选，限定本次参考的章节"
+    mode: "structure | structure+wording"
+    selected_by: "string; 可选"
+rules:
+  - "没有地址：正常启动，只用形包 + 项目融合事实。"
+  - "有地址：写作团按 canonical_section 读取对应章节/子章节，只借文体与结构，不借事实。"
+  - "地址不可读：停手上报 E_REFERENCE_ADDRESS，不得假装没有参考报告。"
+  - "参考报告不是证据：数字、专名、结论、标准不得继承。"
+layout:
+  type: "reference_pack"
+  manifest:
+    schema_version: "1.0"
+    report_id: "report-..."
+    title: "..."
+    sections:
+      "5.2.1":
+        canonical_section: "5.1"
+        title: "设计总说明"
+        path: "sections/5.2.1.md"
+      "5.2.2":
+        canonical_section: "5.2"
+        title: "总平面设计"
+        path: "sections/5.2.2.md"
+  section_file:
+    type: "markdown"
+    note: "只放该章节正文/表格；不要放项目事实数据库或证据链。"

@@ -1,0 +1,2375 @@
+schema_version: '1.0'
+version: '2026-12-07'
+description: 可复用写作形包（交集）：只含章节树、必写项、规则、槽位名与标准族。
+sections:
+- id: '1.1'
+  chapter: 1
+  title: 项目概况
+  aliases:
+  - 项目概况
+  - 工程概况
+  required: true
+  required_points:
+  - 项目名称
+  - 建设单位
+  - 建设地点
+  - 建设内容
+  - 建设规模
+  - 建设工期
+  - 投资规模与资金来源
+  - 建设模式
+  - 主要技术经济指标
+  source_map:
+    jiangtai: 1.1 项目概况
+    shufe: 1.1 项目概况
+- id: '1.2'
+  chapter: 1
+  title: 项目单位概况
+  aliases:
+  - 项目单位概况
+  - 学校简介
+  required: true
+  required_points:
+  - 单位性质
+  - 历史沿革
+  - 组织架构
+  - 人员规模
+  - 校区/资产
+  source_map:
+    jiangtai: 1.2 项目单位概况
+    shufe: 2 学校简介
+- id: '1.3'
+  chapter: 1
+  title: 编制依据
+  aliases:
+  - 编制依据
+  - 研究内容和编制依据
+  required: true
+  required_points:
+  - 法律法规
+  - 标准规范
+  - 技术条件
+  - 基础资料
+  - 技术评价
+  source_map:
+    jiangtai: 1.3 编制依据
+    shufe: 1.2 研究内容和编制依据
+- id: '1.4'
+  chapter: 1
+  title: 研究过程
+  aliases:
+  - 研究过程
+  required: false
+  required_points:
+  - 任务由来
+  - 研究过程
+  source_map:
+    jiangtai: 1.4 研究过程
+    shufe: —
+- id: '1.5'
+  chapter: 1
+  title: 主要技术经济指标
+  aliases:
+  - 主要技术经济指标
+  - 技术经济指标
+  required: true
+  required_points:
+  - 用地面积
+  - 总建筑面积
+  - 地上/地下
+  - 建筑高度
+  - 容积率
+  - 建筑密度
+  - 绿地率
+  - 停车位
+  - 投资
+  - 工期
+  source_map:
+    jiangtai: 1.1.9 主要技术经济指标
+    shufe: 1.3 技术经济指标
+- id: '1.6'
+  chapter: 1
+  title: 结论与建议
+  aliases:
+  - 结论和建议
+  - 结论及建议
+  required: true
+  required_points:
+  - 主要结论
+  - 建议
+  source_map:
+    jiangtai: 1.5 结论和建议
+    shufe: 1.4 结论及建议
+- id: '2.1'
+  chapter: 2
+  title: 建设背景
+  aliases:
+  - 项目建设背景
+  - 项目提出的背景
+  required: true
+  required_points:
+  - 政策背景
+  - 区域背景
+  - 项目由来
+  source_map:
+    jiangtai: 2.1 项目建设背景
+    shufe: 3.1 项目提出的背景
+- id: '2.2'
+  chapter: 2
+  title: 规划政策符合性
+  aliases:
+  - 规划政策符合性
+  required: false
+  required_points:
+  - 政策清单
+  - 规划符合性
+  - 空间符合性
+  source_map:
+    jiangtai: 2.2 规划政策符合性
+    shufe: —
+- id: '2.3'
+  chapter: 2
+  title: 建设必要性
+  aliases:
+  - 项目建设必要性
+  - 项目建设的必要性
+  required: true
+  required_points:
+  - 政策要求
+  - 现实缺口
+  - 项目响应
+  - 不建设后果
+  source_map:
+    jiangtai: 2.3 项目建设必要性
+    shufe: 3.2 项目建设的必要性
+- id: '3.1'
+  chapter: 3
+  title: 建设目标与服务范围
+  aliases:
+  - 建设目标与服务范围
+  required: true
+  required_points:
+  - 总体目标
+  - 服务范围
+  - 服务对象
+  source_map:
+    jiangtai: 3.1 建设目标与服务范围
+    shufe: —
+- id: '3.2'
+  chapter: 3
+  title: 需求分析
+  aliases:
+  - 办学规模需求分析
+  - 规模分析
+  - 需求分析
+  required: true
+  required_points:
+  - 现状
+  - 需求预测
+  - 缺口
+  - 建设标准
+  source_map:
+    jiangtai: 3.2 办学规模需求分析
+    shufe: 5 建设内容及规模
+- id: '3.3'
+  chapter: 3
+  title: 建设内容
+  aliases:
+  - 建设内容和规模
+  - 项目建设内容
+  required: true
+  required_points:
+  - 主要单体
+  - 配套工程
+  - 室外工程
+  source_map:
+    jiangtai: 3.3 建设内容和规模
+    shufe: 5 建设内容及规模
+- id: '3.4'
+  chapter: 3
+  title: 建设规模
+  aliases:
+  - 项目建设规模
+  - 规模分析小结
+  required: true
+  required_points:
+  - 规模指标
+  - 单体明细
+  - 需求对比
+  source_map:
+    jiangtai: 3.3.2 项目建设规模
+    shufe: 5.6 规模分析小结
+- id: '3.5'
+  chapter: 3
+  title: 产出方案
+  aliases:
+  - 项目产出方案
+  required: false
+  required_points:
+  - 产出内容
+  - 服务能力
+  source_map:
+    jiangtai: 3.4 项目产出方案
+    shufe: —
+- id: '4.1'
+  chapter: 4
+  title: 选址
+  aliases:
+  - 建设选址
+  - 项目选址
+  required: true
+  required_points:
+  - 选址原则
+  - 选址结论
+  - 用地性质
+  - 用地规模
+  source_map:
+    jiangtai: 4.1 建设选址
+    shufe: 4.1 项目选址
+- id: '4.2'
+  chapter: 4
+  title: 建设条件
+  aliases:
+  - 场址条件
+  - 建设条件分析
+  required: true
+  required_points:
+  - 地形地貌
+  - 工程地质
+  - 地震
+  - 气象
+  - 水文
+  - 文物
+  source_map:
+    jiangtai: 4.2 场址条件
+    shufe: 4.2 建设条件分析
+- id: '4.3'
+  chapter: 4
+  title: 市政配套条件
+  aliases:
+  - 市政配套条件
+  - 外部配套条件
+  required: false
+  required_points:
+  - 给水
+  - 排水
+  - 电力
+  - 燃气
+  - 通信
+  source_map:
+    jiangtai: 4.3 市政配套条件
+    shufe: 4.2 外部配套条件
+- id: '4.4'
+  chapter: 4
+  title: 要素保障分析
+  aliases:
+  - 要素保障分析
+  required: false
+  required_points:
+  - 土地
+  - 环境
+  - 公用设施
+  - 制约因素
+  source_map:
+    jiangtai: 4.4 要素保障分析
+    shufe: —
+- id: '5.1'
+  chapter: 5
+  title: 设计总说明
+  aliases:
+  - 设计总说明
+  required: true
+  required_points:
+  - 设计依据
+  - 工程概况
+  - 总体布局
+  - 流线
+  - 造型
+  source_map:
+    jiangtai: 5.2.1 设计总说明
+    shufe: 6.1 设计总说明
+- id: '5.2'
+  chapter: 5
+  title: 总平面与总体设计
+  aliases:
+  - 总平面设计
+  - 总体设计
+  required: true
+  required_points:
+  - 功能分区
+  - 交通组织
+  - 道路
+  - 绿化
+  - 管线
+  source_map:
+    jiangtai: 5.2.2 总平面设计
+    shufe: 6.2 总体设计/交通组织
+- id: '5.3'
+  chapter: 5
+  title: 建筑设计
+  aliases:
+  - 建筑设计
+  required: true
+  required_points:
+  - 设计依据
+  - 防火
+  - 无障碍
+  - 立面
+  - 材料装修
+  - 绿色
+  source_map:
+    jiangtai: 5.2.3 建筑设计
+    shufe: 6.2 建筑设计
+- id: '5.4'
+  chapter: 5
+  title: 结构设计
+  aliases:
+  - 结构设计
+  required: true
+  required_points:
+  - 结构体系
+  - 基础
+  - 抗震
+  - 材料
+  - 装配式
+  source_map:
+    jiangtai: 5.2.4 结构设计
+    shufe: 6.3 结构设计
+- id: '5.5'
+  chapter: 5
+  title: 给排水设计
+  aliases:
+  - 给排水设计
+  required: true
+  required_points:
+  - 给水
+  - 排水
+  - 雨水
+  - 热水
+  - 消防给水
+  source_map:
+    jiangtai: 5.2.5 给排水设计
+    shufe: 6.4 给排水设计
+- id: '5.6'
+  chapter: 5
+  title: 暖通设计
+  aliases:
+  - 暖通设计
+  required: true
+  required_points:
+  - 冷热源
+  - 通风
+  - 防排烟
+  - 设备
+  source_map:
+    jiangtai: 5.2.6 暖通设计
+    shufe: 6.7 暖通设计
+- id: '5.7'
+  chapter: 5
+  title: 电气设计
+  aliases:
+  - 强电设计
+  - 电气设计
+  required: true
+  required_points:
+  - 负荷
+  - 变配电
+  - 照明
+  - 火灾报警
+  - 防雷接地
+  source_map:
+    jiangtai: 5.2.8 电气设计
+    shufe: 6.5 强电设计
+- id: '5.8'
+  chapter: 5
+  title: 弱电与智能化设计
+  aliases:
+  - 弱电设计
+  - 智能化设计
+  required: false
+  required_points:
+  - 通信与布线
+  - 安防
+  - 广播
+  - 会议
+  - 信息设施
+  source_map:
+    jiangtai: —
+    shufe: 6.6 弱电设计
+- id: '5.9'
+  chapter: 5
+  title: 室外工程与景观
+  aliases:
+  - 室外工程
+  - 景观系统设计
+  required: false
+  required_points:
+  - 道路
+  - 景观
+  - 室外管线
+  - 场地工程
+  source_map:
+    jiangtai: 5.2.9 室外工程
+    shufe: 6.2 景观系统设计
+- id: '5.10'
+  chapter: 5
+  title: 节能与绿色设计
+  aliases:
+  - 节能设计
+  - 绿色设计
+  required: true
+  required_points:
+  - 节能目标
+  - 围护结构
+  - 暖通
+  - 照明
+  - 可再生能源
+  - 绿色建材
+  - 节水
+  source_map:
+    jiangtai: 5.2.3.6 绿色设计
+    shufe: 7 节能设计
+- id: '5.11'
+  chapter: 5
+  title: 数字化方案
+  aliases:
+  - 数字化方案
+  required: false
+  required_points:
+  - 设计阶段
+  - 施工阶段
+  - 运维阶段
+  - 数据交付
+  source_map:
+    jiangtai: 5.4 数字化方案
+    shufe: —
+- id: '6.1'
+  chapter: 6
+  title: 运营模式
+  aliases:
+  - 运营模式选择
+  required: true
+  required_points:
+  - 运营模式
+  - 服务模式
+  source_map:
+    jiangtai: 6.1 运营模式选择
+    shufe: —
+- id: '6.2'
+  chapter: 6
+  title: 组织机构
+  aliases:
+  - 项目组织机构
+  - 项目组织管理框架
+  required: true
+  required_points:
+  - 组织架构
+  - 岗位职责
+  - 人员配置
+  source_map:
+    jiangtai: 5.5.1 项目组织机构
+    shufe: 10.1 项目组织管理框架
+- id: '6.3'
+  chapter: 6
+  title: 人力资源
+  aliases:
+  - 人力资源配置
+  - 教职工情况
+  required: false
+  required_points:
+  - 人员编制
+  - 培训
+  - 人工成本
+  source_map:
+    jiangtai: 6.2.1 人力资源配置
+    shufe: 2.5 教职工情况
+- id: '6.4'
+  chapter: 6
+  title: 安全保障
+  aliases:
+  - 安全保障方案
+  required: false
+  required_points:
+  - 消防安全
+  - 劳动安全
+  - 应急管理
+  source_map:
+    jiangtai: 6.3 安全保障方案
+    shufe: 9 卫生防疫与劳动安全
+- id: '7.1'
+  chapter: 7
+  title: 建设管理
+  aliases:
+  - 建设管理方案
+  - 项目实施过程管理
+  required: true
+  required_points:
+  - 管理模式
+  - 质量安全
+  - 验收
+  source_map:
+    jiangtai: 5.5 建设管理方案
+    shufe: 10.2 项目实施过程管理
+- id: '7.2'
+  chapter: 7
+  title: 实施进度
+  aliases:
+  - 项目建设工期
+  - 实施进度
+  required: true
+  required_points:
+  - 总工期
+  - 里程碑
+  - 关键路径
+  source_map:
+    jiangtai: 5.5.2 项目建设工期
+    shufe: 10.4 实施进度
+- id: '7.3'
+  chapter: 7
+  title: 招标方案
+  aliases:
+  - 招标范围
+  - 招标原则
+  - 项目招投标方案
+  required: false
+  required_points:
+  - 招标范围
+  - 组织形式
+  - 招标方式
+  - 资质要求
+  source_map:
+    jiangtai: 5.6–5.9 招标
+    shufe: 11 项目招投标方案
+- id: '8.1'
+  chapter: 8
+  title: 投资估算
+  aliases:
+  - 投资估算
+  required: true
+  required_points:
+  - 编制依据
+  - 编制范围
+  - 估算说明
+  - 估算表
+  source_map:
+    jiangtai: 7.1 投资估算
+    shufe: 12.1–12.3 投资估算
+- id: '8.2'
+  chapter: 8
+  title: 资金筹措
+  aliases:
+  - 资金筹措
+  required: true
+  required_points:
+  - 资金来源
+  - 资金结构
+  - 到位条件
+  source_map:
+    jiangtai: 7.2 资金筹措
+    shufe: 12.4 资金筹措
+- id: '8.3'
+  chapter: 8
+  title: 财务与经济评价
+  aliases:
+  - 财务评价
+  - 经济评价
+  required: false
+  required_points:
+  - 收入
+  - 成本
+  - 指标
+  - 可负担性
+  source_map:
+    jiangtai: 7 财务方案
+    shufe: —
+- id: '9.1'
+  chapter: 9
+  title: 社会影响与效益
+  aliases:
+  - 社会影响分析
+  - 社会效益
+  required: true
+  required_points:
+  - 社会效益
+  - 就业
+  - 公共服务
+  - 公平可及
+  source_map:
+    jiangtai: 8.1 社会影响分析
+    shufe: 13 社会效益
+- id: '9.2'
+  chapter: 9
+  title: 生态环境影响
+  aliases:
+  - 生态环境影响分析
+  - 环境影响评价
+  required: true
+  required_points:
+  - 评价标准
+  - 环境现状
+  - 影响
+  - 措施
+  - 结论
+  source_map:
+    jiangtai: 8.2 生态环境影响分析
+    shufe: 8 环境影响评价
+- id: '9.3'
+  chapter: 9
+  title: 节能与资源利用
+  aliases:
+  - 资源和能源利用效果分析
+  - 节能设计
+  required: true
+  required_points:
+  - 能源供应
+  - 能耗
+  - 节能措施
+  - 节水
+  source_map:
+    jiangtai: 8.3 资源和能源利用效果分析
+    shufe: 7 节能设计
+- id: '9.4'
+  chapter: 9
+  title: 卫生防疫与劳动安全
+  aliases:
+  - 卫生防疫与劳动安全
+  required: false
+  required_points:
+  - 职业健康
+  - 卫生防疫
+  - 劳动安全
+  source_map:
+    jiangtai: —
+    shufe: 9 卫生防疫与劳动安全
+- id: '10.1'
+  chapter: 10
+  title: 风险识别
+  aliases:
+  - 风险识别与评价
+  - 风险调查
+  required: true
+  required_points:
+  - 风险清单
+  - 风险来源
+  source_map:
+    jiangtai: 9.1 风险识别与评价
+    shufe: 10.3 风险识别和估计
+- id: '10.2'
+  chapter: 10
+  title: 风险分析
+  aliases:
+  - 风险分析
+  - 风险识别和估计
+  required: true
+  required_points:
+  - 可能性
+  - 影响
+  - 分析
+  source_map:
+    jiangtai: 9.2 风险分析
+    shufe: 10.3 风险识别和估计
+- id: '10.3'
+  chapter: 10
+  title: 风险评价
+  aliases:
+  - 风险评价
+  - 项目风险等级评判
+  required: true
+  required_points:
+  - 评价矩阵
+  - 风险等级
+  source_map:
+    jiangtai: 9.3 风险评价
+    shufe: 10.5 项目风险等级评判
+- id: '10.4'
+  chapter: 10
+  title: 风险管控
+  aliases:
+  - 风险管控方案
+  - 风险防范和化解措施
+  required: true
+  required_points:
+  - 措施
+  - 责任
+  - 触发条件
+  source_map:
+    jiangtai: 9.4 风险管控方案
+    shufe: 10.4 风险防范和化解措施
+- id: '10.5'
+  chapter: 10
+  title: 风险结论
+  aliases:
+  - 风险分析结论
+  required: true
+  required_points:
+  - 结论
+  - 残余风险
+  source_map:
+    jiangtai: 9.5 风险分析结论
+    shufe: 10.6 风险分析结论
+- id: '11.1'
+  chapter: 11
+  title: 结论
+  aliases:
+  - 结论
+  - 主要结论
+  required: true
+  required_points:
+  - 总体结论
+  source_map:
+    jiangtai: 10.1 结论
+    shufe: 14 结论与建议
+- id: '11.2'
+  chapter: 11
+  title: 建议
+  aliases:
+  - 建议
+  required: true
+  required_points:
+  - 实施建议
+  source_map:
+    jiangtai: 10.2 建议
+    shufe: 14 结论与建议
+clauses:
+- id: C-1.1-01
+  section: '1.1'
+  name: 项目名称
+  text: 项目名称
+  coverage: covered
+- id: C-1.1-02
+  section: '1.1'
+  name: 建设单位
+  text: 建设单位
+  coverage: covered
+- id: C-1.1-03
+  section: '1.1'
+  name: 建设地点
+  text: 建设地点
+  coverage: covered
+- id: C-1.1-04
+  section: '1.1'
+  name: 建设内容
+  text: 建设内容
+  coverage: covered
+- id: C-1.1-05
+  section: '1.1'
+  name: 建设规模
+  text: 建设规模
+  coverage: covered
+- id: C-1.1-06
+  section: '1.1'
+  name: 建设工期
+  text: 建设工期
+  coverage: covered
+- id: C-1.1-07
+  section: '1.1'
+  name: 投资规模与资金来源
+  text: 投资规模与资金来源
+  coverage: covered
+- id: C-1.1-08
+  section: '1.1'
+  name: 建设模式
+  text: 建设模式
+  coverage: covered
+- id: C-1.1-09
+  section: '1.1'
+  name: 主要技术经济指标
+  text: 主要技术经济指标
+  coverage: covered
+- id: C-1.2-01
+  section: '1.2'
+  name: 单位性质
+  text: 单位性质
+  coverage: covered
+- id: C-1.2-02
+  section: '1.2'
+  name: 历史沿革
+  text: 历史沿革
+  coverage: covered
+- id: C-1.2-03
+  section: '1.2'
+  name: 组织架构
+  text: 组织架构
+  coverage: covered
+- id: C-1.2-04
+  section: '1.2'
+  name: 人员规模
+  text: 人员规模
+  coverage: covered
+- id: C-1.2-05
+  section: '1.2'
+  name: 校区/资产
+  text: 校区/资产
+  coverage: covered
+- id: C-1.3-01
+  section: '1.3'
+  name: 法律法规
+  text: 法律法规
+  coverage: covered
+- id: C-1.3-02
+  section: '1.3'
+  name: 标准规范
+  text: 标准规范
+  coverage: covered
+- id: C-1.3-03
+  section: '1.3'
+  name: 技术条件
+  text: 技术条件
+  coverage: covered
+- id: C-1.3-04
+  section: '1.3'
+  name: 基础资料
+  text: 基础资料
+  coverage: covered
+- id: C-1.3-05
+  section: '1.3'
+  name: 技术评价
+  text: 技术评价
+  coverage: covered
+- id: C-1.4-01
+  section: '1.4'
+  name: 任务由来
+  text: 任务由来
+  coverage: covered
+- id: C-1.4-02
+  section: '1.4'
+  name: 研究过程
+  text: 研究过程
+  coverage: covered
+- id: C-1.5-01
+  section: '1.5'
+  name: 用地面积
+  text: 用地面积
+  coverage: covered
+- id: C-1.5-02
+  section: '1.5'
+  name: 总建筑面积
+  text: 总建筑面积
+  coverage: covered
+- id: C-1.5-03
+  section: '1.5'
+  name: 地上/地下
+  text: 地上/地下
+  coverage: covered
+- id: C-1.5-04
+  section: '1.5'
+  name: 建筑高度
+  text: 建筑高度
+  coverage: covered
+- id: C-1.5-05
+  section: '1.5'
+  name: 容积率
+  text: 容积率
+  coverage: covered
+- id: C-1.5-06
+  section: '1.5'
+  name: 建筑密度
+  text: 建筑密度
+  coverage: covered
+- id: C-1.5-07
+  section: '1.5'
+  name: 绿地率
+  text: 绿地率
+  coverage: covered
+- id: C-1.5-08
+  section: '1.5'
+  name: 停车位
+  text: 停车位
+  coverage: covered
+- id: C-1.5-09
+  section: '1.5'
+  name: 投资
+  text: 投资
+  coverage: covered
+- id: C-1.5-10
+  section: '1.5'
+  name: 工期
+  text: 工期
+  coverage: covered
+- id: C-1.6-01
+  section: '1.6'
+  name: 主要结论
+  text: 主要结论
+  coverage: covered
+- id: C-1.6-02
+  section: '1.6'
+  name: 建议
+  text: 建议
+  coverage: covered
+- id: C-2.1-01
+  section: '2.1'
+  name: 政策背景
+  text: 政策背景
+  coverage: covered
+- id: C-2.1-02
+  section: '2.1'
+  name: 区域背景
+  text: 区域背景
+  coverage: covered
+- id: C-2.1-03
+  section: '2.1'
+  name: 项目由来
+  text: 项目由来
+  coverage: covered
+- id: C-2.2-01
+  section: '2.2'
+  name: 政策清单
+  text: 政策清单
+  coverage: covered
+- id: C-2.2-02
+  section: '2.2'
+  name: 规划符合性
+  text: 规划符合性
+  coverage: covered
+- id: C-2.2-03
+  section: '2.2'
+  name: 空间符合性
+  text: 空间符合性
+  coverage: covered
+- id: C-2.3-01
+  section: '2.3'
+  name: 政策要求
+  text: 政策要求
+  coverage: covered
+- id: C-2.3-02
+  section: '2.3'
+  name: 现实缺口
+  text: 现实缺口
+  coverage: covered
+- id: C-2.3-03
+  section: '2.3'
+  name: 项目响应
+  text: 项目响应
+  coverage: covered
+- id: C-2.3-04
+  section: '2.3'
+  name: 不建设后果
+  text: 不建设后果
+  coverage: covered
+- id: C-3.1-01
+  section: '3.1'
+  name: 总体目标
+  text: 总体目标
+  coverage: covered
+- id: C-3.1-02
+  section: '3.1'
+  name: 服务范围
+  text: 服务范围
+  coverage: covered
+- id: C-3.1-03
+  section: '3.1'
+  name: 服务对象
+  text: 服务对象
+  coverage: covered
+- id: C-3.2-01
+  section: '3.2'
+  name: 现状
+  text: 现状
+  coverage: covered
+- id: C-3.2-02
+  section: '3.2'
+  name: 需求预测
+  text: 需求预测
+  coverage: covered
+- id: C-3.2-03
+  section: '3.2'
+  name: 缺口
+  text: 缺口
+  coverage: covered
+- id: C-3.2-04
+  section: '3.2'
+  name: 建设标准
+  text: 建设标准
+  coverage: covered
+- id: C-3.3-01
+  section: '3.3'
+  name: 主要单体
+  text: 主要单体
+  coverage: covered
+- id: C-3.3-02
+  section: '3.3'
+  name: 配套工程
+  text: 配套工程
+  coverage: covered
+- id: C-3.3-03
+  section: '3.3'
+  name: 室外工程
+  text: 室外工程
+  coverage: covered
+- id: C-3.4-01
+  section: '3.4'
+  name: 规模指标
+  text: 规模指标
+  coverage: covered
+- id: C-3.4-02
+  section: '3.4'
+  name: 单体明细
+  text: 单体明细
+  coverage: covered
+- id: C-3.4-03
+  section: '3.4'
+  name: 需求对比
+  text: 需求对比
+  coverage: covered
+- id: C-3.5-01
+  section: '3.5'
+  name: 产出内容
+  text: 产出内容
+  coverage: covered
+- id: C-3.5-02
+  section: '3.5'
+  name: 服务能力
+  text: 服务能力
+  coverage: covered
+- id: C-4.1-01
+  section: '4.1'
+  name: 选址原则
+  text: 选址原则
+  coverage: covered
+- id: C-4.1-02
+  section: '4.1'
+  name: 选址结论
+  text: 选址结论
+  coverage: covered
+- id: C-4.1-03
+  section: '4.1'
+  name: 用地性质
+  text: 用地性质
+  coverage: covered
+- id: C-4.1-04
+  section: '4.1'
+  name: 用地规模
+  text: 用地规模
+  coverage: covered
+- id: C-4.2-01
+  section: '4.2'
+  name: 地形地貌
+  text: 地形地貌
+  coverage: covered
+- id: C-4.2-02
+  section: '4.2'
+  name: 工程地质
+  text: 工程地质
+  coverage: covered
+- id: C-4.2-03
+  section: '4.2'
+  name: 地震
+  text: 地震
+  coverage: covered
+- id: C-4.2-04
+  section: '4.2'
+  name: 气象
+  text: 气象
+  coverage: covered
+- id: C-4.2-05
+  section: '4.2'
+  name: 水文
+  text: 水文
+  coverage: covered
+- id: C-4.2-06
+  section: '4.2'
+  name: 文物
+  text: 文物
+  coverage: covered
+- id: C-4.3-01
+  section: '4.3'
+  name: 给水
+  text: 给水
+  coverage: covered
+- id: C-4.3-02
+  section: '4.3'
+  name: 排水
+  text: 排水
+  coverage: covered
+- id: C-4.3-03
+  section: '4.3'
+  name: 电力
+  text: 电力
+  coverage: covered
+- id: C-4.3-04
+  section: '4.3'
+  name: 燃气
+  text: 燃气
+  coverage: covered
+- id: C-4.3-05
+  section: '4.3'
+  name: 通信
+  text: 通信
+  coverage: covered
+- id: C-4.4-01
+  section: '4.4'
+  name: 土地
+  text: 土地
+  coverage: covered
+- id: C-4.4-02
+  section: '4.4'
+  name: 环境
+  text: 环境
+  coverage: covered
+- id: C-4.4-03
+  section: '4.4'
+  name: 公用设施
+  text: 公用设施
+  coverage: covered
+- id: C-4.4-04
+  section: '4.4'
+  name: 制约因素
+  text: 制约因素
+  coverage: covered
+- id: C-5.1-01
+  section: '5.1'
+  name: 设计依据
+  text: 设计依据
+  coverage: covered
+- id: C-5.1-02
+  section: '5.1'
+  name: 工程概况
+  text: 工程概况
+  coverage: covered
+- id: C-5.1-03
+  section: '5.1'
+  name: 总体布局
+  text: 总体布局
+  coverage: covered
+- id: C-5.1-04
+  section: '5.1'
+  name: 流线
+  text: 流线
+  coverage: covered
+- id: C-5.1-05
+  section: '5.1'
+  name: 造型
+  text: 造型
+  coverage: covered
+- id: C-5.2-01
+  section: '5.2'
+  name: 功能分区
+  text: 功能分区
+  coverage: covered
+- id: C-5.2-02
+  section: '5.2'
+  name: 交通组织
+  text: 交通组织
+  coverage: covered
+- id: C-5.2-03
+  section: '5.2'
+  name: 道路
+  text: 道路
+  coverage: covered
+- id: C-5.2-04
+  section: '5.2'
+  name: 绿化
+  text: 绿化
+  coverage: covered
+- id: C-5.2-05
+  section: '5.2'
+  name: 管线
+  text: 管线
+  coverage: covered
+- id: C-5.3-01
+  section: '5.3'
+  name: 设计依据
+  text: 设计依据
+  coverage: covered
+- id: C-5.3-02
+  section: '5.3'
+  name: 防火
+  text: 防火
+  coverage: covered
+- id: C-5.3-03
+  section: '5.3'
+  name: 无障碍
+  text: 无障碍
+  coverage: covered
+- id: C-5.3-04
+  section: '5.3'
+  name: 立面
+  text: 立面
+  coverage: covered
+- id: C-5.3-05
+  section: '5.3'
+  name: 材料装修
+  text: 材料装修
+  coverage: covered
+- id: C-5.3-06
+  section: '5.3'
+  name: 绿色
+  text: 绿色
+  coverage: covered
+- id: C-5.4-01
+  section: '5.4'
+  name: 结构体系
+  text: 结构体系
+  coverage: covered
+- id: C-5.4-02
+  section: '5.4'
+  name: 基础
+  text: 基础
+  coverage: covered
+- id: C-5.4-03
+  section: '5.4'
+  name: 抗震
+  text: 抗震
+  coverage: covered
+- id: C-5.4-04
+  section: '5.4'
+  name: 材料
+  text: 材料
+  coverage: covered
+- id: C-5.4-05
+  section: '5.4'
+  name: 装配式
+  text: 装配式
+  coverage: covered
+- id: C-5.5-01
+  section: '5.5'
+  name: 给水
+  text: 给水
+  coverage: covered
+- id: C-5.5-02
+  section: '5.5'
+  name: 排水
+  text: 排水
+  coverage: covered
+- id: C-5.5-03
+  section: '5.5'
+  name: 雨水
+  text: 雨水
+  coverage: covered
+- id: C-5.5-04
+  section: '5.5'
+  name: 热水
+  text: 热水
+  coverage: covered
+- id: C-5.5-05
+  section: '5.5'
+  name: 消防给水
+  text: 消防给水
+  coverage: covered
+- id: C-5.6-01
+  section: '5.6'
+  name: 冷热源
+  text: 冷热源
+  coverage: covered
+- id: C-5.6-02
+  section: '5.6'
+  name: 通风
+  text: 通风
+  coverage: covered
+- id: C-5.6-03
+  section: '5.6'
+  name: 防排烟
+  text: 防排烟
+  coverage: covered
+- id: C-5.6-04
+  section: '5.6'
+  name: 设备
+  text: 设备
+  coverage: covered
+- id: C-5.7-01
+  section: '5.7'
+  name: 负荷
+  text: 负荷
+  coverage: covered
+- id: C-5.7-02
+  section: '5.7'
+  name: 变配电
+  text: 变配电
+  coverage: covered
+- id: C-5.7-03
+  section: '5.7'
+  name: 照明
+  text: 照明
+  coverage: covered
+- id: C-5.7-04
+  section: '5.7'
+  name: 火灾报警
+  text: 火灾报警
+  coverage: covered
+- id: C-5.7-05
+  section: '5.7'
+  name: 防雷接地
+  text: 防雷接地
+  coverage: covered
+- id: C-5.8-01
+  section: '5.8'
+  name: 通信与布线
+  text: 通信与布线
+  coverage: covered
+- id: C-5.8-02
+  section: '5.8'
+  name: 安防
+  text: 安防
+  coverage: covered
+- id: C-5.8-03
+  section: '5.8'
+  name: 广播
+  text: 广播
+  coverage: covered
+- id: C-5.8-04
+  section: '5.8'
+  name: 会议
+  text: 会议
+  coverage: covered
+- id: C-5.8-05
+  section: '5.8'
+  name: 信息设施
+  text: 信息设施
+  coverage: covered
+- id: C-5.9-01
+  section: '5.9'
+  name: 道路
+  text: 道路
+  coverage: covered
+- id: C-5.9-02
+  section: '5.9'
+  name: 景观
+  text: 景观
+  coverage: covered
+- id: C-5.9-03
+  section: '5.9'
+  name: 室外管线
+  text: 室外管线
+  coverage: covered
+- id: C-5.9-04
+  section: '5.9'
+  name: 场地工程
+  text: 场地工程
+  coverage: covered
+- id: C-5.10-01
+  section: '5.10'
+  name: 节能目标
+  text: 节能目标
+  coverage: covered
+- id: C-5.10-02
+  section: '5.10'
+  name: 围护结构
+  text: 围护结构
+  coverage: covered
+- id: C-5.10-03
+  section: '5.10'
+  name: 暖通
+  text: 暖通
+  coverage: covered
+- id: C-5.10-04
+  section: '5.10'
+  name: 照明
+  text: 照明
+  coverage: covered
+- id: C-5.10-05
+  section: '5.10'
+  name: 可再生能源
+  text: 可再生能源
+  coverage: covered
+- id: C-5.10-06
+  section: '5.10'
+  name: 绿色建材
+  text: 绿色建材
+  coverage: covered
+- id: C-5.10-07
+  section: '5.10'
+  name: 节水
+  text: 节水
+  coverage: covered
+- id: C-5.11-01
+  section: '5.11'
+  name: 设计阶段
+  text: 设计阶段
+  coverage: covered
+- id: C-5.11-02
+  section: '5.11'
+  name: 施工阶段
+  text: 施工阶段
+  coverage: covered
+- id: C-5.11-03
+  section: '5.11'
+  name: 运维阶段
+  text: 运维阶段
+  coverage: covered
+- id: C-5.11-04
+  section: '5.11'
+  name: 数据交付
+  text: 数据交付
+  coverage: covered
+- id: C-6.1-01
+  section: '6.1'
+  name: 运营模式
+  text: 运营模式
+  coverage: covered
+- id: C-6.1-02
+  section: '6.1'
+  name: 服务模式
+  text: 服务模式
+  coverage: covered
+- id: C-6.2-01
+  section: '6.2'
+  name: 组织架构
+  text: 组织架构
+  coverage: covered
+- id: C-6.2-02
+  section: '6.2'
+  name: 岗位职责
+  text: 岗位职责
+  coverage: covered
+- id: C-6.2-03
+  section: '6.2'
+  name: 人员配置
+  text: 人员配置
+  coverage: covered
+- id: C-6.3-01
+  section: '6.3'
+  name: 人员编制
+  text: 人员编制
+  coverage: covered
+- id: C-6.3-02
+  section: '6.3'
+  name: 培训
+  text: 培训
+  coverage: covered
+- id: C-6.3-03
+  section: '6.3'
+  name: 人工成本
+  text: 人工成本
+  coverage: covered
+- id: C-6.4-01
+  section: '6.4'
+  name: 消防安全
+  text: 消防安全
+  coverage: covered
+- id: C-6.4-02
+  section: '6.4'
+  name: 劳动安全
+  text: 劳动安全
+  coverage: covered
+- id: C-6.4-03
+  section: '6.4'
+  name: 应急管理
+  text: 应急管理
+  coverage: covered
+- id: C-7.1-01
+  section: '7.1'
+  name: 管理模式
+  text: 管理模式
+  coverage: covered
+- id: C-7.1-02
+  section: '7.1'
+  name: 质量安全
+  text: 质量安全
+  coverage: covered
+- id: C-7.1-03
+  section: '7.1'
+  name: 验收
+  text: 验收
+  coverage: covered
+- id: C-7.2-01
+  section: '7.2'
+  name: 总工期
+  text: 总工期
+  coverage: covered
+- id: C-7.2-02
+  section: '7.2'
+  name: 里程碑
+  text: 里程碑
+  coverage: covered
+- id: C-7.2-03
+  section: '7.2'
+  name: 关键路径
+  text: 关键路径
+  coverage: covered
+- id: C-7.3-01
+  section: '7.3'
+  name: 招标范围
+  text: 招标范围
+  coverage: covered
+- id: C-7.3-02
+  section: '7.3'
+  name: 组织形式
+  text: 组织形式
+  coverage: covered
+- id: C-7.3-03
+  section: '7.3'
+  name: 招标方式
+  text: 招标方式
+  coverage: covered
+- id: C-7.3-04
+  section: '7.3'
+  name: 资质要求
+  text: 资质要求
+  coverage: covered
+- id: C-8.1-01
+  section: '8.1'
+  name: 编制依据
+  text: 编制依据
+  coverage: covered
+- id: C-8.1-02
+  section: '8.1'
+  name: 编制范围
+  text: 编制范围
+  coverage: covered
+- id: C-8.1-03
+  section: '8.1'
+  name: 估算说明
+  text: 估算说明
+  coverage: covered
+- id: C-8.1-04
+  section: '8.1'
+  name: 估算表
+  text: 估算表
+  coverage: covered
+- id: C-8.2-01
+  section: '8.2'
+  name: 资金来源
+  text: 资金来源
+  coverage: covered
+- id: C-8.2-02
+  section: '8.2'
+  name: 资金结构
+  text: 资金结构
+  coverage: covered
+- id: C-8.2-03
+  section: '8.2'
+  name: 到位条件
+  text: 到位条件
+  coverage: covered
+- id: C-8.3-01
+  section: '8.3'
+  name: 收入
+  text: 收入
+  coverage: covered
+- id: C-8.3-02
+  section: '8.3'
+  name: 成本
+  text: 成本
+  coverage: covered
+- id: C-8.3-03
+  section: '8.3'
+  name: 指标
+  text: 指标
+  coverage: covered
+- id: C-8.3-04
+  section: '8.3'
+  name: 可负担性
+  text: 可负担性
+  coverage: covered
+- id: C-9.1-01
+  section: '9.1'
+  name: 社会效益
+  text: 社会效益
+  coverage: covered
+- id: C-9.1-02
+  section: '9.1'
+  name: 就业
+  text: 就业
+  coverage: covered
+- id: C-9.1-03
+  section: '9.1'
+  name: 公共服务
+  text: 公共服务
+  coverage: covered
+- id: C-9.1-04
+  section: '9.1'
+  name: 公平可及
+  text: 公平可及
+  coverage: covered
+- id: C-9.2-01
+  section: '9.2'
+  name: 评价标准
+  text: 评价标准
+  coverage: covered
+- id: C-9.2-02
+  section: '9.2'
+  name: 环境现状
+  text: 环境现状
+  coverage: covered
+- id: C-9.2-03
+  section: '9.2'
+  name: 影响
+  text: 影响
+  coverage: covered
+- id: C-9.2-04
+  section: '9.2'
+  name: 措施
+  text: 措施
+  coverage: covered
+- id: C-9.2-05
+  section: '9.2'
+  name: 结论
+  text: 结论
+  coverage: covered
+- id: C-9.3-01
+  section: '9.3'
+  name: 能源供应
+  text: 能源供应
+  coverage: covered
+- id: C-9.3-02
+  section: '9.3'
+  name: 能耗
+  text: 能耗
+  coverage: covered
+- id: C-9.3-03
+  section: '9.3'
+  name: 节能措施
+  text: 节能措施
+  coverage: covered
+- id: C-9.3-04
+  section: '9.3'
+  name: 节水
+  text: 节水
+  coverage: covered
+- id: C-9.4-01
+  section: '9.4'
+  name: 职业健康
+  text: 职业健康
+  coverage: covered
+- id: C-9.4-02
+  section: '9.4'
+  name: 卫生防疫
+  text: 卫生防疫
+  coverage: covered
+- id: C-9.4-03
+  section: '9.4'
+  name: 劳动安全
+  text: 劳动安全
+  coverage: covered
+- id: C-10.1-01
+  section: '10.1'
+  name: 风险清单
+  text: 风险清单
+  coverage: covered
+- id: C-10.1-02
+  section: '10.1'
+  name: 风险来源
+  text: 风险来源
+  coverage: covered
+- id: C-10.2-01
+  section: '10.2'
+  name: 可能性
+  text: 可能性
+  coverage: covered
+- id: C-10.2-02
+  section: '10.2'
+  name: 影响
+  text: 影响
+  coverage: covered
+- id: C-10.2-03
+  section: '10.2'
+  name: 分析
+  text: 分析
+  coverage: covered
+- id: C-10.3-01
+  section: '10.3'
+  name: 评价矩阵
+  text: 评价矩阵
+  coverage: covered
+- id: C-10.3-02
+  section: '10.3'
+  name: 风险等级
+  text: 风险等级
+  coverage: covered
+- id: C-10.4-01
+  section: '10.4'
+  name: 措施
+  text: 措施
+  coverage: covered
+- id: C-10.4-02
+  section: '10.4'
+  name: 责任
+  text: 责任
+  coverage: covered
+- id: C-10.4-03
+  section: '10.4'
+  name: 触发条件
+  text: 触发条件
+  coverage: covered
+- id: C-10.5-01
+  section: '10.5'
+  name: 结论
+  text: 结论
+  coverage: covered
+- id: C-10.5-02
+  section: '10.5'
+  name: 残余风险
+  text: 残余风险
+  coverage: covered
+- id: C-11.1-01
+  section: '11.1'
+  name: 总体结论
+  text: 总体结论
+  coverage: covered
+- id: C-11.2-01
+  section: '11.2'
+  name: 实施建议
+  text: 实施建议
+  coverage: covered
+rules:
+- id: R-01
+  title: 不编造事实
+  severity: blocker
+  condition: 客户资料/标准/计算均无依据
+  action: 登记 gap，不得写确定值
+- id: R-02
+  title: 证据可追溯
+  severity: blocker
+  condition: 数字、标准、事实性断言
+  action: 必须带 P-id/源包/标准条款/算式
+- id: R-03
+  title: 冲突不裁决
+  severity: blocker
+  condition: 多来源互斥
+  action: 并列两侧口径与差值，进批注，不裁决
+- id: R-04
+  title: 缺口三要素
+  severity: blocker
+  condition: 资料缺失
+  action: 写清缺什么、责任方、补齐阶段
+- id: R-05
+  title: 标准有效性
+  severity: blocker
+  condition: 引用标准
+  action: 核对编号、名称、版本；不确定标待核
+- id: R-06
+  title: 阈值不越权
+  severity: blocker
+  condition: 规范未给合格值
+  action: 只写是否计算/是否披露，不写达标
+- id: R-07
+  title: 不涉及须声明
+  severity: must_state
+  condition: 项目不涉及某法定内容
+  action: 写“本项目不涉及 X，理由是 Y”
+- id: R-08
+  title: 案例只借形
+  severity: blocker
+  condition: 参考案例
+  action: 不得继承案例数值、专名和事实
+- id: R-09
+  title: 布局不改写
+  severity: blocker
+  condition: 形包声明 layout
+  action: 按编号、标签、顺序、单位渲染，不合并/增删
+- id: R-10
+  title: 正文与批注分离
+  severity: blocker
+  condition: 冲突/缺口/限制/证据引用
+  action: 进批注，正文只写肯定句
+slots:
+- name: 项目名称
+  kind: L2
+  unit: null
+- name: 建设单位
+  kind: L2
+  unit: null
+- name: 建设地点
+  kind: L2
+  unit: null
+- name: 建设内容
+  kind: L2
+  unit: null
+- name: 建设规模
+  kind: L2
+  unit: ㎡
+- name: 建设工期
+  kind: L2
+  unit: 月
+- name: 投资规模与资金来源
+  kind: L2
+  unit: null
+- name: 建设模式
+  kind: L2
+  unit: null
+- name: 主要技术经济指标
+  kind: L2
+  unit: null
+- name: 单位名称
+  kind: L2
+  unit: null
+- name: 单位性质
+  kind: L2
+  unit: null
+- name: 历史沿革
+  kind: L2
+  unit: null
+- name: 组织架构
+  kind: L2
+  unit: null
+- name: 人员规模
+  kind: L2
+  unit: 人
+- name: 校区/资产
+  kind: L2
+  unit: null
+- name: 法律法规
+  kind: L2
+  unit: null
+- name: 标准规范
+  kind: L2
+  unit: null
+- name: 主管部门技术条件
+  kind: L2
+  unit: null
+- name: 基础资料
+  kind: L2
+  unit: null
+- name: 技术评价论证
+  kind: L2
+  unit: null
+- name: 任务由来
+  kind: L2
+  unit: null
+- name: 研究过程
+  kind: L2
+  unit: null
+- name: 用地面积
+  kind: L2
+  unit: ㎡
+- name: 总建筑面积
+  kind: L2
+  unit: ㎡
+- name: 地上建筑面积
+  kind: L2
+  unit: ㎡
+- name: 地下建筑面积
+  kind: L2
+  unit: ㎡
+- name: 建筑高度
+  kind: L2
+  unit: m
+- name: 容积率
+  kind: L2
+  unit: null
+- name: 建筑密度
+  kind: L2
+  unit: '%'
+- name: 绿地率
+  kind: L2
+  unit: '%'
+- name: 停车位
+  kind: L2
+  unit: 个
+- name: 总投资
+  kind: L2
+  unit: 万元
+- name: 建设工期
+  kind: L2
+  unit: 月
+- name: 主要结论
+  kind: L2
+  unit: null
+- name: 建议
+  kind: L2
+  unit: null
+- name: 政策背景
+  kind: L2
+  unit: null
+- name: 区域背景
+  kind: L2
+  unit: null
+- name: 项目由来
+  kind: L2
+  unit: null
+- name: 政策清单
+  kind: L2
+  unit: null
+- name: 规划符合性
+  kind: L2
+  unit: null
+- name: 空间符合性
+  kind: L2
+  unit: null
+- name: 政策要求
+  kind: L2
+  unit: null
+- name: 现实缺口
+  kind: L2
+  unit: null
+- name: 项目响应
+  kind: L2
+  unit: null
+- name: 不建设后果
+  kind: L2
+  unit: null
+- name: 总体目标
+  kind: L2
+  unit: null
+- name: 服务范围
+  kind: L2
+  unit: null
+- name: 服务对象
+  kind: L2
+  unit: null
+- name: 现状
+  kind: L2
+  unit: null
+- name: 需求预测
+  kind: L2
+  unit: null
+- name: 需求缺口
+  kind: L2
+  unit: null
+- name: 建设标准
+  kind: L2
+  unit: null
+- name: 主要单体
+  kind: L2
+  unit: null
+- name: 配套工程
+  kind: L2
+  unit: null
+- name: 室外工程
+  kind: L2
+  unit: null
+- name: 规模指标
+  kind: L2
+  unit: null
+- name: 单体明细
+  kind: L2
+  unit: null
+- name: 需求对比
+  kind: L2
+  unit: null
+- name: 产出内容
+  kind: L2
+  unit: null
+- name: 服务能力
+  kind: L2
+  unit: null
+- name: 选址原则
+  kind: L2
+  unit: null
+- name: 选址结论
+  kind: L2
+  unit: null
+- name: 用地性质
+  kind: L2
+  unit: null
+- name: 用地规模
+  kind: L2
+  unit: ㎡
+- name: 地形地貌
+  kind: L2
+  unit: null
+- name: 工程地质
+  kind: L2
+  unit: null
+- name: 地震
+  kind: L2
+  unit: null
+- name: 气象
+  kind: L2
+  unit: null
+- name: 水文
+  kind: L2
+  unit: null
+- name: 文物
+  kind: L2
+  unit: null
+- name: 给水
+  kind: L2
+  unit: null
+- name: 排水
+  kind: L2
+  unit: null
+- name: 电力
+  kind: L2
+  unit: null
+- name: 燃气
+  kind: L2
+  unit: null
+- name: 通信
+  kind: L2
+  unit: null
+- name: 土地
+  kind: L2
+  unit: null
+- name: 环境
+  kind: L2
+  unit: null
+- name: 公用设施
+  kind: L2
+  unit: null
+- name: 制约因素
+  kind: L2
+  unit: null
+- name: 设计依据
+  kind: L2
+  unit: null
+- name: 工程概况
+  kind: L2
+  unit: null
+- name: 总体布局
+  kind: L2
+  unit: null
+- name: 流线
+  kind: L2
+  unit: null
+- name: 造型
+  kind: L2
+  unit: null
+- name: 功能分区
+  kind: L2
+  unit: null
+- name: 交通组织
+  kind: L2
+  unit: null
+- name: 道路
+  kind: L2
+  unit: null
+- name: 绿化
+  kind: L2
+  unit: null
+- name: 管线
+  kind: L2
+  unit: null
+- name: 设计依据
+  kind: L2
+  unit: null
+- name: 防火
+  kind: L2
+  unit: null
+- name: 无障碍
+  kind: L2
+  unit: null
+- name: 立面
+  kind: L2
+  unit: null
+- name: 材料装修
+  kind: L2
+  unit: null
+- name: 绿色设计
+  kind: L2
+  unit: null
+- name: 结构体系
+  kind: L2
+  unit: null
+- name: 基础
+  kind: L2
+  unit: null
+- name: 抗震
+  kind: L2
+  unit: null
+- name: 材料
+  kind: L2
+  unit: null
+- name: 装配式
+  kind: L2
+  unit: null
+- name: 给水
+  kind: L2
+  unit: null
+- name: 排水
+  kind: L2
+  unit: null
+- name: 雨水
+  kind: L2
+  unit: null
+- name: 热水
+  kind: L2
+  unit: null
+- name: 消防给水
+  kind: L2
+  unit: null
+- name: 冷热源
+  kind: L2
+  unit: null
+- name: 通风
+  kind: L2
+  unit: null
+- name: 防排烟
+  kind: L2
+  unit: null
+- name: 设备
+  kind: L2
+  unit: null
+- name: 负荷
+  kind: L2
+  unit: null
+- name: 变配电
+  kind: L2
+  unit: null
+- name: 照明
+  kind: L2
+  unit: null
+- name: 火灾报警
+  kind: L2
+  unit: null
+- name: 防雷接地
+  kind: L2
+  unit: null
+- name: 通信与布线
+  kind: L2
+  unit: null
+- name: 安防
+  kind: L2
+  unit: null
+- name: 广播
+  kind: L2
+  unit: null
+- name: 会议
+  kind: L2
+  unit: null
+- name: 信息设施
+  kind: L2
+  unit: null
+- name: 道路
+  kind: L2
+  unit: null
+- name: 景观
+  kind: L2
+  unit: null
+- name: 室外管线
+  kind: L2
+  unit: null
+- name: 场地工程
+  kind: L2
+  unit: null
+- name: 节能目标
+  kind: L2
+  unit: null
+- name: 围护结构
+  kind: L2
+  unit: null
+- name: 暖通
+  kind: L2
+  unit: null
+- name: 照明
+  kind: L2
+  unit: null
+- name: 可再生能源
+  kind: L2
+  unit: null
+- name: 绿色建材
+  kind: L2
+  unit: null
+- name: 节水
+  kind: L2
+  unit: null
+- name: 设计阶段
+  kind: L2
+  unit: null
+- name: 施工阶段
+  kind: L2
+  unit: null
+- name: 运维阶段
+  kind: L2
+  unit: null
+- name: 数据交付
+  kind: L2
+  unit: null
+- name: 运营模式
+  kind: L2
+  unit: null
+- name: 服务模式
+  kind: L2
+  unit: null
+- name: 组织架构
+  kind: L2
+  unit: null
+- name: 岗位职责
+  kind: L2
+  unit: null
+- name: 人员配置
+  kind: L2
+  unit: null
+- name: 人员编制
+  kind: L2
+  unit: null
+- name: 培训
+  kind: L2
+  unit: null
+- name: 人工成本
+  kind: L2
+  unit: null
+- name: 消防安全
+  kind: L2
+  unit: null
+- name: 劳动安全
+  kind: L2
+  unit: null
+- name: 应急管理
+  kind: L2
+  unit: null
+- name: 管理模式
+  kind: L2
+  unit: null
+- name: 质量安全
+  kind: L2
+  unit: null
+- name: 验收
+  kind: L2
+  unit: null
+- name: 总工期
+  kind: L2
+  unit: 月
+- name: 里程碑
+  kind: L2
+  unit: null
+- name: 关键路径
+  kind: L2
+  unit: null
+- name: 招标范围
+  kind: L2
+  unit: null
+- name: 组织形式
+  kind: L2
+  unit: null
+- name: 招标方式
+  kind: L2
+  unit: null
+- name: 资质要求
+  kind: L2
+  unit: null
+- name: 编制依据
+  kind: L2
+  unit: null
+- name: 编制范围
+  kind: L2
+  unit: null
+- name: 估算说明
+  kind: L2
+  unit: null
+- name: 估算表
+  kind: L2
+  unit: null
+- name: 资金来源
+  kind: L2
+  unit: null
+- name: 资金结构
+  kind: L2
+  unit: null
+- name: 到位条件
+  kind: L2
+  unit: null
+- name: 收入
+  kind: L2
+  unit: null
+- name: 成本
+  kind: L2
+  unit: null
+- name: 指标
+  kind: L2
+  unit: null
+- name: 可负担性
+  kind: L2
+  unit: null
+- name: 社会效益
+  kind: L2
+  unit: null
+- name: 就业
+  kind: L2
+  unit: null
+- name: 公共服务
+  kind: L2
+  unit: null
+- name: 公平可及
+  kind: L2
+  unit: null
+- name: 评价标准
+  kind: L2
+  unit: null
+- name: 环境现状
+  kind: L2
+  unit: null
+- name: 影响
+  kind: L2
+  unit: null
+- name: 措施
+  kind: L2
+  unit: null
+- name: 结论
+  kind: L2
+  unit: null
+- name: 能源供应
+  kind: L2
+  unit: null
+- name: 能耗
+  kind: L2
+  unit: null
+- name: 节能措施
+  kind: L2
+  unit: null
+- name: 节水
+  kind: L2
+  unit: null
+- name: 职业健康
+  kind: L2
+  unit: null
+- name: 卫生防疫
+  kind: L2
+  unit: null
+- name: 劳动安全
+  kind: L2
+  unit: null
+- name: 风险清单
+  kind: L2
+  unit: null
+- name: 风险来源
+  kind: L2
+  unit: null
+- name: 可能性
+  kind: L2
+  unit: null
+- name: 影响
+  kind: L2
+  unit: null
+- name: 分析
+  kind: L2
+  unit: null
+- name: 评价矩阵
+  kind: L2
+  unit: null
+- name: 风险等级
+  kind: L2
+  unit: null
+- name: 措施
+  kind: L2
+  unit: null
+- name: 责任
+  kind: L2
+  unit: null
+- name: 触发条件
+  kind: L2
+  unit: null
+- name: 结论
+  kind: L2
+  unit: null
+- name: 残余风险
+  kind: L2
+  unit: null
+- name: 总体结论
+  kind: L2
+  unit: null
+- name: 实施建议
+  kind: L2
+  unit: null
+standards:
+  families:
+  - 建筑设计
+  - 防火
+  - 无障碍
+  - 绿色建筑
+  - 节能
+  - 结构
+  - 给排水
+  - 暖通
+  - 电气
+  - 智能化
+  - 人防
+  - 投资估算
+  rule: 只列项目实际适用标准；版本以现行有效版本为准；不确定的标“待核”。
+layouts_ref: layout_templates.yaml
+reference_policy:
+  optional: true
+  trigger: reference.selected
+  address_field: reference_report_address
+  use:
+  - style
+  - structure_hint
+  forbid:
+  - facts
+  - numbers
+  - proper_nouns
+  - conclusions
+  - evidence
+  retrieve_by: canonical_section
+  max_snippets: 3
+  if_absent: start_without_reference

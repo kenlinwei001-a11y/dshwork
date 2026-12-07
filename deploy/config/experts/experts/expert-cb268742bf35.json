@@ -9,13 +9,13 @@
     },
     "origin": "personal",
     "availability": "enabled",
-    "revision": "r-5f81aa0c-7483-4732-b207-e6bb2c7cbdd5",
-    "draftRevision": "04c3cc30dae3",
+    "revision": "r-1b0c09c9-7273-4203-9dd1-f517f08332f4",
+    "draftRevision": "736a63ae1e0b",
     "publishedRevisionRef": {
       "expertId": "expert-cb268742bf35",
-      "revisionId": "rev-97f4b31bfad9"
+      "revisionId": "rev-6c9e1152bd8b"
     },
     "createdAt": "2026-11-20T11:09:59.585Z",
-    "updatedAt": "2026-12-04T16:39:08.484Z"
+    "updatedAt": "2026-12-07T12:12:50.965Z"
   }
 }

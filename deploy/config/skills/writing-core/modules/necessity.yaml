@@ -1,0 +1,37 @@
+schema_version: "1.0"
+id: necessity
+chapter: "2.3"
+title: "项目建设必要性"
+purpose: "用“政策要求—现实缺口—项目不可替代性”的三段式论证必要性，避免空泛表态。"
+applies_to:
+  - "政府投资类可行性研究报告"
+slots:
+  policy: "政策要求"
+  gap: "现实缺口"
+  counterfactual: "不建设的后果"
+  project_name: "项目名称"
+  unique_role: "项目不可替代的作用"
+argument_skeleton:
+  - claim_id: M-NE-1
+    role: policy
+    claim: "{policy}要求……，为项目建设提供了政策依据。"
+    support: ["policy_source"]
+  - claim_id: M-NE-2
+    role: gap
+    claim: "{gap}仍然存在，若不建设，{counterfactual}。"
+    support: ["statistics", "project_profile"]
+  - claim_id: M-NE-3
+    role: unique
+    claim: "{project_name}通过{unique_role}补齐上述缺口，是现有资源条件下不可替代的方案。"
+    support: ["claim_graph", "audit"]
+paragraph_patterns:
+  - "政策要求。{policy}……"
+  - "现实缺口。{gap}……"
+  - "不建设的后果。{counterfactual}……"
+  - "项目作用。{project_name}……"
+think_tank:
+  - "以“政策要求—现实缺口—项目不可替代”为必要性论证主线。"
+anti_patterns:
+  - "不把“必要性”写成口号堆砌。"
+  - "不虚构缺口数据。"
+  - "不把“不可替代”写成无证据的绝对化结论。"

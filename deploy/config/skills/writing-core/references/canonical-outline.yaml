@@ -1,0 +1,518 @@
+schema_version: '1.0'
+version: '2026-12-07'
+scope: 政府投资类可行性研究报告（教育/科研建筑）
+project_agnostic: true
+sources:
+- id: jiangtai
+  name: 朝阳区将台乡 1016-031 地块完全中学
+  type: 304-style
+- id: shufe
+  name: 上海财经大学中山北一路校区大数据研究中心
+  type: research-building
+- id: '304'
+  name: 发改投资规〔2023〕304号通用大纲
+  type: legal
+chapters:
+- id: '1'
+  title: 总论
+  aliases:
+  - 概述
+  sections:
+  - id: '1.1'
+    title: 项目概况
+    aliases:
+    - 项目概况
+    - 工程概况
+    required: true
+    source_map:
+      jiangtai: 1.1 项目概况
+      shufe: 1.1 项目概况
+  - id: '1.2'
+    title: 项目单位概况
+    aliases:
+    - 项目单位概况
+    - 学校简介
+    required: true
+    source_map:
+      jiangtai: 1.2 项目单位概况
+      shufe: 2 学校简介
+  - id: '1.3'
+    title: 编制依据
+    aliases:
+    - 编制依据
+    - 研究内容和编制依据
+    required: true
+    source_map:
+      jiangtai: 1.3 编制依据
+      shufe: 1.2 研究内容和编制依据
+  - id: '1.4'
+    title: 研究过程
+    aliases:
+    - 研究过程
+    required: false
+    source_map:
+      jiangtai: 1.4 研究过程
+      shufe: —
+  - id: '1.5'
+    title: 主要技术经济指标
+    aliases:
+    - 主要技术经济指标
+    - 技术经济指标
+    required: true
+    source_map:
+      jiangtai: 1.1.9 主要技术经济指标
+      shufe: 1.3 技术经济指标
+  - id: '1.6'
+    title: 结论与建议
+    aliases:
+    - 结论和建议
+    - 结论及建议
+    required: true
+    source_map:
+      jiangtai: 1.5 结论和建议
+      shufe: 1.4 结论及建议
+- id: '2'
+  title: 项目背景与建设必要性
+  aliases:
+  - 项目背景和建设必要性
+  - 项目建设背景及必要性分析
+  sections:
+  - id: '2.1'
+    title: 建设背景
+    aliases:
+    - 项目建设背景
+    - 项目提出的背景
+    required: true
+    source_map:
+      jiangtai: 2.1 项目建设背景
+      shufe: 3.1 项目提出的背景
+  - id: '2.2'
+    title: 规划政策符合性
+    aliases:
+    - 规划政策符合性
+    required: false
+    source_map:
+      jiangtai: 2.2 规划政策符合性
+      shufe: —
+  - id: '2.3'
+    title: 建设必要性
+    aliases:
+    - 项目建设必要性
+    - 项目建设的必要性
+    required: true
+    source_map:
+      jiangtai: 2.3 项目建设必要性
+      shufe: 3.2 项目建设的必要性
+- id: '3'
+  title: 需求分析与建设内容规模
+  aliases:
+  - 项目需求分析与产出方案
+  - 项目建设内容及规模
+  sections:
+  - id: '3.1'
+    title: 建设目标与服务范围
+    aliases:
+    - 建设目标与服务范围
+    required: true
+    source_map:
+      jiangtai: 3.1 建设目标与服务范围
+      shufe: —
+  - id: '3.2'
+    title: 需求分析
+    aliases:
+    - 办学规模需求分析
+    - 规模分析
+    - 需求分析
+    required: true
+    source_map:
+      jiangtai: 3.2 办学规模需求分析
+      shufe: 5 建设内容及规模
+  - id: '3.3'
+    title: 建设内容
+    aliases:
+    - 建设内容和规模
+    - 项目建设内容
+    required: true
+    source_map:
+      jiangtai: 3.3 建设内容和规模
+      shufe: 5 建设内容及规模
+  - id: '3.4'
+    title: 建设规模
+    aliases:
+    - 项目建设规模
+    - 规模分析小结
+    required: true
+    source_map:
+      jiangtai: 3.3.2 项目建设规模
+      shufe: 5.6 规模分析小结
+  - id: '3.5'
+    title: 产出方案
+    aliases:
+    - 项目产出方案
+    required: false
+    source_map:
+      jiangtai: 3.4 项目产出方案
+      shufe: —
+- id: '4'
+  title: 选址与建设条件
+  aliases:
+  - 项目选址与要素保障
+  - 项目选址及建设条件
+  sections:
+  - id: '4.1'
+    title: 选址
+    aliases:
+    - 建设选址
+    - 项目选址
+    required: true
+    source_map:
+      jiangtai: 4.1 建设选址
+      shufe: 4.1 项目选址
+  - id: '4.2'
+    title: 建设条件
+    aliases:
+    - 场址条件
+    - 建设条件分析
+    required: true
+    source_map:
+      jiangtai: 4.2 场址条件
+      shufe: 4.2 建设条件分析
+  - id: '4.3'
+    title: 市政配套条件
+    aliases:
+    - 市政配套条件
+    - 外部配套条件
+    required: false
+    source_map:
+      jiangtai: 4.3 市政配套条件
+      shufe: 4.2 外部配套条件
+  - id: '4.4'
+    title: 要素保障分析
+    aliases:
+    - 要素保障分析
+    required: false
+    source_map:
+      jiangtai: 4.4 要素保障分析
+      shufe: —
+- id: '5'
+  title: 建设方案与规划设计
+  aliases:
+  - 项目建设方案
+  - 项目规划设计方案
+  sections:
+  - id: '5.1'
+    title: 设计总说明
+    aliases:
+    - 设计总说明
+    required: true
+    source_map:
+      jiangtai: 5.2.1 设计总说明
+      shufe: 6.1 设计总说明
+  - id: '5.2'
+    title: 总平面与总体设计
+    aliases:
+    - 总平面设计
+    - 总体设计
+    required: true
+    source_map:
+      jiangtai: 5.2.2 总平面设计
+      shufe: 6.2 总体设计/交通组织
+  - id: '5.3'
+    title: 建筑设计
+    aliases:
+    - 建筑设计
+    required: true
+    source_map:
+      jiangtai: 5.2.3 建筑设计
+      shufe: 6.2 建筑设计
+  - id: '5.4'
+    title: 结构设计
+    aliases:
+    - 结构设计
+    required: true
+    source_map:
+      jiangtai: 5.2.4 结构设计
+      shufe: 6.3 结构设计
+  - id: '5.5'
+    title: 给排水设计
+    aliases:
+    - 给排水设计
+    required: true
+    source_map:
+      jiangtai: 5.2.5 给排水设计
+      shufe: 6.4 给排水设计
+  - id: '5.6'
+    title: 暖通设计
+    aliases:
+    - 暖通设计
+    required: true
+    source_map:
+      jiangtai: 5.2.6 暖通设计
+      shufe: 6.7 暖通设计
+  - id: '5.7'
+    title: 电气设计
+    aliases:
+    - 强电设计
+    - 电气设计
+    required: true
+    source_map:
+      jiangtai: 5.2.8 电气设计
+      shufe: 6.5 强电设计
+  - id: '5.8'
+    title: 弱电与智能化设计
+    aliases:
+    - 弱电设计
+    - 智能化设计
+    required: false
+    source_map:
+      jiangtai: —
+      shufe: 6.6 弱电设计
+  - id: '5.9'
+    title: 室外工程与景观
+    aliases:
+    - 室外工程
+    - 景观系统设计
+    required: false
+    source_map:
+      jiangtai: 5.2.9 室外工程
+      shufe: 6.2 景观系统设计
+  - id: '5.10'
+    title: 节能与绿色设计
+    aliases:
+    - 节能设计
+    - 绿色设计
+    required: true
+    source_map:
+      jiangtai: 5.2.3.6 绿色设计
+      shufe: 7 节能设计
+  - id: '5.11'
+    title: 数字化方案
+    aliases:
+    - 数字化方案
+    required: false
+    source_map:
+      jiangtai: 5.4 数字化方案
+      shufe: —
+- id: '6'
+  title: 运营与组织机构
+  aliases:
+  - 项目运营方案
+  - 项目组织机构与人力资源
+  sections:
+  - id: '6.1'
+    title: 运营模式
+    aliases:
+    - 运营模式选择
+    required: true
+    source_map:
+      jiangtai: 6.1 运营模式选择
+      shufe: —
+  - id: '6.2'
+    title: 组织机构
+    aliases:
+    - 项目组织机构
+    - 项目组织管理框架
+    required: true
+    source_map:
+      jiangtai: 5.5.1 项目组织机构
+      shufe: 10.1 项目组织管理框架
+  - id: '6.3'
+    title: 人力资源
+    aliases:
+    - 人力资源配置
+    - 教职工情况
+    required: false
+    source_map:
+      jiangtai: 6.2.1 人力资源配置
+      shufe: 2.5 教职工情况
+  - id: '6.4'
+    title: 安全保障
+    aliases:
+    - 安全保障方案
+    required: false
+    source_map:
+      jiangtai: 6.3 安全保障方案
+      shufe: 9 卫生防疫与劳动安全
+- id: '7'
+  title: 建设管理与实施进度
+  aliases:
+  - 建设管理方案
+  - 项目管理及实施进度
+  - 项目招投标方案
+  sections:
+  - id: '7.1'
+    title: 建设管理
+    aliases:
+    - 建设管理方案
+    - 项目实施过程管理
+    required: true
+    source_map:
+      jiangtai: 5.5 建设管理方案
+      shufe: 10.2 项目实施过程管理
+  - id: '7.2'
+    title: 实施进度
+    aliases:
+    - 项目建设工期
+    - 实施进度
+    required: true
+    source_map:
+      jiangtai: 5.5.2 项目建设工期
+      shufe: 10.4 实施进度
+  - id: '7.3'
+    title: 招标方案
+    aliases:
+    - 招标范围
+    - 招标原则
+    - 项目招投标方案
+    required: false
+    source_map:
+      jiangtai: 5.6–5.9 招标
+      shufe: 11 项目招投标方案
+- id: '8'
+  title: 投资估算与资金筹措
+  aliases:
+  - 项目投融资与财务方案
+  - 投资估算及资金筹措
+  sections:
+  - id: '8.1'
+    title: 投资估算
+    aliases:
+    - 投资估算
+    required: true
+    source_map:
+      jiangtai: 7.1 投资估算
+      shufe: 12.1–12.3 投资估算
+  - id: '8.2'
+    title: 资金筹措
+    aliases:
+    - 资金筹措
+    required: true
+    source_map:
+      jiangtai: 7.2 资金筹措
+      shufe: 12.4 资金筹措
+  - id: '8.3'
+    title: 财务与经济评价
+    aliases:
+    - 财务评价
+    - 经济评价
+    required: false
+    source_map:
+      jiangtai: 7 财务方案
+      shufe: —
+- id: '9'
+  title: 影响效果与节能环保
+  aliases:
+  - 影响效果分析
+  - 节能设计
+  - 环境影响评价
+  - 社会效益
+  - 卫生防疫与劳动安全
+  sections:
+  - id: '9.1'
+    title: 社会影响与效益
+    aliases:
+    - 社会影响分析
+    - 社会效益
+    required: true
+    source_map:
+      jiangtai: 8.1 社会影响分析
+      shufe: 13 社会效益
+  - id: '9.2'
+    title: 生态环境影响
+    aliases:
+    - 生态环境影响分析
+    - 环境影响评价
+    required: true
+    source_map:
+      jiangtai: 8.2 生态环境影响分析
+      shufe: 8 环境影响评价
+  - id: '9.3'
+    title: 节能与资源利用
+    aliases:
+    - 资源和能源利用效果分析
+    - 节能设计
+    required: true
+    source_map:
+      jiangtai: 8.3 资源和能源利用效果分析
+      shufe: 7 节能设计
+  - id: '9.4'
+    title: 卫生防疫与劳动安全
+    aliases:
+    - 卫生防疫与劳动安全
+    required: false
+    source_map:
+      jiangtai: —
+      shufe: 9 卫生防疫与劳动安全
+- id: '10'
+  title: 风险管控
+  aliases:
+  - 项目风险管控方案
+  - 社会稳定风险分析
+  sections:
+  - id: '10.1'
+    title: 风险识别
+    aliases:
+    - 风险识别与评价
+    - 风险调查
+    required: true
+    source_map:
+      jiangtai: 9.1 风险识别与评价
+      shufe: 10.3 风险识别和估计
+  - id: '10.2'
+    title: 风险分析
+    aliases:
+    - 风险分析
+    - 风险识别和估计
+    required: true
+    source_map:
+      jiangtai: 9.2 风险分析
+      shufe: 10.3 风险识别和估计
+  - id: '10.3'
+    title: 风险评价
+    aliases:
+    - 风险评价
+    - 项目风险等级评判
+    required: true
+    source_map:
+      jiangtai: 9.3 风险评价
+      shufe: 10.5 项目风险等级评判
+  - id: '10.4'
+    title: 风险管控
+    aliases:
+    - 风险管控方案
+    - 风险防范和化解措施
+    required: true
+    source_map:
+      jiangtai: 9.4 风险管控方案
+      shufe: 10.4 风险防范和化解措施
+  - id: '10.5'
+    title: 风险结论
+    aliases:
+    - 风险分析结论
+    required: true
+    source_map:
+      jiangtai: 9.5 风险分析结论
+      shufe: 10.6 风险分析结论
+- id: '11'
+  title: 结论与建议
+  aliases:
+  - 研究结论及建议
+  - 结论与建议
+  sections:
+  - id: '11.1'
+    title: 结论
+    aliases:
+    - 结论
+    - 主要结论
+    required: true
+    source_map:
+      jiangtai: 10.1 结论
+      shufe: 14 结论与建议
+  - id: '11.2'
+    title: 建议
+    aliases:
+    - 建议
+    required: true
+    source_map:
+      jiangtai: 10.2 建议
+      shufe: 14 结论与建议

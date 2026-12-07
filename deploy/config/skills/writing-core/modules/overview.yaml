@@ -1,0 +1,44 @@
+schema_version: "1.0"
+id: overview
+chapter: "1"
+title: "概述"
+purpose: "用一页交代项目身份、建设内容、规模、投资、工期和主要结论。"
+applies_to:
+  - "政府投资类可行性研究报告"
+slots:
+  project_name: "项目名称"
+  owner: "建设单位"
+  location: "建设地点"
+  content: "建设内容"
+  scale: "建设规模"
+  investment: "投资规模及资金来源"
+  period: "建设工期"
+  conclusion: "主要结论"
+argument_skeleton:
+  - claim_id: M-OV-1
+    role: project-identity
+    claim: "{project_name}位于{location}，建设单位为{owner}。"
+    support: ["project_profile"]
+  - claim_id: M-OV-2
+    role: scope
+    claim: "项目主要建设内容为{content}，建设规模为{scale}。"
+    support: ["project_profile", "applicability"]
+  - claim_id: M-OV-3
+    role: investment
+    claim: "项目投资规模为{investment}，建设工期为{period}。"
+    support: ["calculation", "project_profile"]
+  - claim_id: M-OV-4
+    role: conclusion
+    claim: "研究结论为：{conclusion}。"
+    support: ["claim_graph", "audit"]
+paragraph_patterns:
+  - "项目概况。{project_name}位于{location}，由{owner}负责建设。"
+  - "建设内容与规模。项目主要建设{content}，规模为{scale}。"
+  - "投资与工期。项目投资规模为{investment}，建设工期为{period}。"
+  - "主要结论。{conclusion}。"
+think_tank:
+  - "以“{content}”为主线组织建设内容，规模与需求、用地条件相衔接。"
+anti_patterns:
+  - "不写“打造一流/领先/完美”等无证据口号。"
+  - "不把可研结论写成已批复。"
+  - "不重复后文章节的论证，只给索引。"

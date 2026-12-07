@@ -1,0 +1,40 @@
+schema_version: "1.0"
+id: conclusion
+chapter: "10"
+title: "研究结论及建议"
+purpose: "把前九章的论证收束为可执行的结论和建议，不引入新事实。"
+applies_to:
+  - "政府投资类可行性研究报告"
+slots:
+  project_name: "项目名称"
+  conclusion: "总体结论"
+  conditions: "实施条件"
+  recommendations: "建议"
+  risk: "主要风险及管控"
+argument_skeleton:
+  - claim_id: M-CO-1
+    role: conclusion
+    claim: "综合建设必要性、方案可行性、经济合理性与风险可控性，{project_name}总体结论为：{conclusion}。"
+    support: ["claim_graph", "audit"]
+  - claim_id: M-CO-2
+    role: conditions
+    claim: "项目实施的先决条件为：{conditions}。"
+    support: ["applicability", "audit"]
+  - claim_id: M-CO-3
+    role: recommendation
+    claim: "建议{recommendations}。"
+    support: ["claim_graph"]
+  - claim_id: M-CO-4
+    role: risk
+    claim: "主要风险为{risk}，应按风险管控方案落实。"
+    support: ["risk_register"]
+paragraph_patterns:
+  - "结论。{project_name}……总体结论为……"
+  - "实施条件。……"
+  - "建议。……"
+think_tank:
+  - "以“结论—条件—建议—风险”为收束结构，结论不引入前文未论证的新事实。"
+anti_patterns:
+  - "不在结论里第一次出现新数字或新标准。"
+  - "不写“原则上可行”之类无判据的模糊结论。"
+  - "不把建议写成空泛口号。"

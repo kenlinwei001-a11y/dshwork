@@ -1,0 +1,37 @@
+schema_version: "1.0"
+id: background
+chapter: "2"
+title: "项目背景和建设必要性"
+purpose: "把项目放回政策、规划、人口与公共服务供给的背景中，形成“为什么现在做”的论证。"
+applies_to:
+  - "政府投资类可行性研究报告"
+slots:
+  policy: "上位政策/规划"
+  region: "项目所在区域"
+  demand_gap: "需求缺口"
+  target_group: "服务对象"
+  project_name: "项目名称"
+  content: "建设内容"
+argument_skeleton:
+  - claim_id: M-BG-1
+    role: policy
+    claim: "{policy}对{region}提出了明确要求，项目是落实该要求的具体载体。"
+    support: ["policy_source", "applicability"]
+  - claim_id: M-BG-2
+    role: demand
+    claim: "{region}存在{demand_gap}，{target_group}的公共服务需求尚未得到充分满足。"
+    support: ["statistics", "project_profile"]
+  - claim_id: M-BG-3
+    role: response
+    claim: "{project_name}通过{content}回应上述缺口，形成政策—需求—项目的对应关系。"
+    support: ["claim_graph"]
+paragraph_patterns:
+  - "政策背景。{policy}明确要求……"
+  - "区域需求。{region}……存在{demand_gap}……"
+  - "项目响应。{project_name}……"
+think_tank:
+  - "从“政策要求”到“区域缺口”再到“项目响应”，形成三段式必要性论证。"
+anti_patterns:
+  - "不把政策文件名称写成已批复或已纳入。"
+  - "不用空泛的“具有重要意义”代替需求证据。"
+  - "不虚构统计数据。"

@@ -1,0 +1,123 @@
+schema_version: "1.0"
+version: "2026-12-07"
+status: "generic"
+purpose: "写作侧布局形包：规定每一节输出成什么结构；不绑定项目、不写项目事实。"
+render_policy: "verbatim_structure"
+notes:
+  - "写作专家按 blocks 的顺序、编号、label、unit 渲染；不得合并、改写、增删项。"
+  - "值一律来自融合产物；缺失写 gap/批注，不得自造。"
+  - "layout: numbered_list 的 items 必须逐项输出；narrative 按 required_points 组织。"
+templates:
+  design_general:
+    title: "设计总说明"
+    applies_to: ["政府投资类可研报告-建筑工程"]
+    blocks:
+      - block_no: 1
+        key: design_basis
+        title: "设计依据"
+        layout: numbered_list
+        items:
+          - {item_no: 1, label: "法律法规与标准", value_key: design_basis_laws, required: true}
+          - {item_no: 2, label: "主管部门技术条件", value_key: design_basis_authority, required: true}
+          - {item_no: 3, label: "基础资料", value_key: design_basis_survey, required: true}
+          - {item_no: 4, label: "技术评价论证", value_key: design_basis_assessment, required: true}
+      - block_no: 2
+        key: engineering_overview
+        title: "工程概况"
+        layout: numbered_list
+        items:
+          - {item_no: 1, label: "用地性质", value_key: land_use_nature, required: true}
+          - {item_no: 2, label: "用地情况", value_key: land_area, required: true}
+          - {item_no: 3, label: "建设规模", value_key: construction_scale, required: true}
+          - {item_no: 4, label: "建筑使用性质", value_key: building_use_nature, required: true}
+          - {item_no: 5, label: "建筑类别", value_key: building_category, required: true}
+          - {item_no: 6, label: "建筑主要功能", value_key: building_functions, required: true}
+          - {item_no: 7, label: "设计使用年限", value_key: design_life, required: true}
+          - {item_no: 8, label: "抗震设防烈度", value_key: seismic_intensity, required: true}
+          - {item_no: 9, label: "建筑高度", value_key: building_height, required: true}
+          - {item_no: 10, label: "建筑分类", value_key: building_classification, required: true}
+          - {item_no: 11, label: "建筑耐火等级", value_key: fire_resistance, required: true}
+          - {item_no: 12, label: "人防工程防护等级", value_key: civil_defense_grade, required: true}
+          - {item_no: 13, label: "建筑防水等级", value_key: waterproof_grade, required: true}
+      - block_no: 3
+        key: overall_layout
+        title: "整体布局及规划设计思路"
+        layout: narrative
+        required_points: ["高密度校园", "教学区", "活动区", "文化区"]
+      - block_no: 4
+        key: circulation
+        title: "内部流线和分区规划设计思路"
+        layout: narrative
+        required_points: ["主入口", "次入口", "消防车道", "街坊路", "停车港湾", "人车分流"]
+      - block_no: 5
+        key: architecture_form
+        title: "建筑整体造型设计思路"
+        layout: narrative
+        required_points: ["简约现代", "体块", "立体纽带", "灰空间", "红砖折板", "穿孔板"]
+
+  site_plan:
+    title: "总平面设计"
+    applies_to: ["政府投资类可研报告-建筑工程"]
+    blocks:
+      - block_no: 1
+        key: site_layout
+        title: "总平面布置"
+        layout: narrative
+        required_points: ["功能分区", "教学区", "体育运动区", "地下空间", "屋面运动场"]
+      - block_no: 2
+        key: traffic
+        title: "交通组织"
+        layout: narrative
+        required_points: ["人车分流", "主入口", "次入口", "地下车库", "消防车道", "步行网络"]
+      - block_no: 3
+        key: roads
+        title: "道路布置"
+        layout: narrative
+        required_points: ["环形消防车道", "街坊路", "停车港湾", "应急与后勤"]
+      - block_no: 4
+        key: landscape
+        title: "绿化布置"
+        layout: narrative
+        required_points: ["建筑与景观结合", "立体绿化", "古树保护", "活动空间"]
+      - block_no: 5
+        key: utilities
+        title: "管线综合"
+        layout: narrative
+        required_points: ["燃气", "给排水", "电力", "弱电", "管线综合"]
+
+  architecture:
+    title: "建筑设计"
+    applies_to: ["政府投资类可研报告-建筑工程"]
+    blocks:
+      - block_no: 1
+        key: design_basis
+        title: "设计依据"
+        layout: standard_list
+        fields: ["code", "title", "version", "status"]
+        value_key: standards
+      - block_no: "①"
+        key: fire_design
+        title: "防火设计"
+        layout: narrative
+        required_points: ["耐火等级", "防火分区", "安全疏散", "消防设施"]
+      - block_no: "②"
+        key: accessibility
+        title: "建筑无障碍设计"
+        layout: narrative
+        required_points: ["无障碍坡道", "无障碍卫生间", "无障碍电梯", "走道与门净宽"]
+      - block_no: "③"
+        key: facade
+        title: "建筑外立面设计"
+        layout: narrative
+        required_points: ["外立面材料", "屋顶装饰", "门窗幕墙", "色彩与分格"]
+      - block_no: "④"
+        key: materials
+        title: "建筑各部分材料及装修做法"
+        layout: table
+        columns: ["部位或房间", "楼（地）面", "墙面", "顶棚"]
+        rows_key: finish_rows
+      - block_no: "⑤"
+        key: green_design
+        title: "绿色设计"
+        layout: narrative
+        required_points: ["绿建目标", "围护结构", "遮阳", "绿色建材", "室内环境", "雨水设施"]
