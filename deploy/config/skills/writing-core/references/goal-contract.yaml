@@ -1,0 +1,76 @@
+schema_version: "1.0"
+version: "2026-12-07"
+purpose: "三个角色统一使用 Goal / State / Evidence / Stop 契约；循环方式按角色不同。"
+common:
+  rule: "没有证据的结论不得进入下一步；没有明确停止条件不得无限循环。"
+  fields:
+    goal: "本轮要达成什么；成功/失败判据"
+    state: "允许读的输入、必须写的产物、当前开放项"
+    actions: "允许动作 / 禁止动作"
+    evidence: "每个动作必须留下的来源/产物/hash"
+    stop: "成功、失败、预算、升级条件"
+roles:
+  extraction:
+    loop: "react"
+    goal:
+      objective: "把项目信息填进形包-抽取的每一个槽位"
+      success: "每个槽位 status ∈ {filled, partial, conflict, gap, na, blocked}；无未处理空白"
+      failure: "仍有无结论空白；或需要客户/审批但未登记"
+    state:
+      inputs: ["客户资料", "形包-抽取", "标准库", "项目库", "历史缺口队列"]
+      artifacts: ["fusion.json", "slots/facts/fact_locations", "gap/conflict register"]
+      open_items: ["gap", "conflict", "blocked", "not_found"]
+    actions:
+      allowed: ["读取客户资料", "查项目库", "查标准库", "公开标准/政策/数据 web 检索", "计算", "写 slot/状态", "发缺口请求"]
+      forbidden: ["写正文", "做 PASS/FAIL", "裁决冲突", "用 web 补客户项目事实", "用参考报告事实"]
+    evidence:
+      required: ["value", "unit", "source", "excerpt", "status"]
+      web: ["title", "url", "publisher", "published_at", "excerpt", "content_sha256"]
+      rule: "搜索摘要不算证据；必须抓原文；无 source 不得 filled"
+    stop:
+      success: "覆盖率完成且开放项都有状态"
+      failure: "预算内无法闭合 → gap/blocked，写 searched 与责任方"
+      budget: "每 gap ≤5 query；每 query ≤2 次；同一信号 2 轮无改善停手"
+      escalation: "需客户/审批/权限 → blocked + owner/stage"
+  writing:
+    loop: "workflow_with_react_on_failure"
+    goal:
+      objective: "按 Section Contract 写出干净正文并通过发布门禁"
+      success: "C1–C6 + 布局 + 批注 + proof 全过"
+      failure: "blocking gap 未闭合；门禁失败且超过返修预算"
+    state:
+      inputs: ["形包-写作", "融合结果 fusion.json", "项目证据/计算", "可选 reference_report_address"]
+      artifacts: ["teams/write/<节>.md", "_annotations/<节>.json", "manifest/proof", "gap request"]
+      open_items: ["blocking gaps", "conflicts", "audit findings", "repair rounds"]
+    actions:
+      allowed: ["写/局部修", "读融合结果", "读参考片段", "跑机检", "发 gap request", "写批注"]
+      forbidden: ["改结构/编号/字段", "编事实/数字/标准", "用参考报告事实", "web 补客户事实", "自判 PASS"]
+    evidence:
+      required: ["claim → evidence/calc/standard", "段落 → claim", "布局 → shape", "批注 → 正文锚点"]
+      rule: "没有证据的句子不写；缺口进批注/gap queue"
+    stop:
+      success: "发布门禁通过"
+      failure: "blocking gap 或返修超预算 → blocked"
+      budget: "每节 repair ≤2；同一信号 2 轮无改善停手"
+      escalation: "blocking gap → gap request；冲突 → 披露不裁决"
+  audit:
+    loop: "structured_judgment"
+    goal:
+      objective: "独立判定 PASS / FAIL / cannot_audit"
+      success: "R1–R10 + P1–P7 全部有结论；verdict 有证据"
+      failure: "判据无法覆盖且输入缺失 → cannot_audit"
+    state:
+      inputs: ["客户输入", "待判正文", "形包/布局 Contract", "可选参考报告", "304 大纲/说明"]
+      artifacts: ["evaluation record / verdict", "findings", "blockers"]
+      open_items: ["未判 criterion", "缺输入", "证据不足"]
+    actions:
+      allowed: ["读", "抽样", "复算", "公开标准/政策复核检索", "写判定文件"]
+      forbidden: ["改正文", "改数据", "裁决冲突", "用参考报告事实", "用抽取侧结论代替客户输入", "自评"]
+    evidence:
+      required: ["criterion → finding/location/source", "verdict hash-bound", "blockers 可复核"]
+      rule: "不能以“没时间/上游没交”记 cannot_audit；只有输入缺失才可用"
+    stop:
+      success: "所有 criterion 有结论，verdict 已记录"
+      failure: "输入缺失 → cannot_audit；判据冲突 → 记录并升级"
+      budget: "单节一次判定 + 必要的定向复核；不做无限重审"
+      escalation: "判据冲突/输入缺失 → 上报，不猜"

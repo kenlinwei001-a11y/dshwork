@@ -1,0 +1,46 @@
+schema_version: "1.0"
+version: "2026-12-07"
+purpose: "目标驱动缺口闭合：每个 gap/not_found 必须有结论；公开标准/政策允许自动 web 检索，客户项目事实禁止用 web 代替。"
+goal: "所有 gap 收敛为 filled / conflict / gap(owner+stage) / blocked / na；不允许无结论的 gap。"
+source_classes:
+  customer_fact: "客户任务书/批复/图纸/纪要/合同；禁止 web 代替"
+  internal_project: "报告上下文.db / 项目档案 / 历史同项目资料；只读内部"
+  public_standard: "国家标准/行业标准/地方标准；允许 web 检索 + 原文抓取"
+  public_policy: "国家/地方政策、规划、公报；允许 web 检索 + 原文抓取"
+  public_data: "统计年鉴/公开统计/公开价格信息；允许 web 检索，须带发布机构与年份"
+  calculation: "由已填槽位/标准参数推导；先备参数再算"
+  approval: "审批/批复/审查意见；只能客户提供，禁止 web 代替"
+order:
+  - customer_fact
+  - internal_project
+  - public_standard
+  - public_policy
+  - public_data
+  - calculation
+  - gap
+web_trigger:
+  allowed_classes: [public_standard, public_policy, public_data]
+  forbidden_classes: [customer_fact, internal_project, approval]
+  preconditions:
+    - "slot status in [gap, not_found, partial]"
+    - "search_allowed != false"
+    - "query contains no project name, customer name, address, confidential value"
+query_policy:
+  standard: "标准号 + 标准名称 + 发布机构 + 条款号；优先官方/标准全文库"
+  policy: "政策名称 + 发文机关 + 年份 + 关键条款"
+  public_data: "指标名称 + 地区 + 年份 + 发布机构"
+  max_queries_per_gap: 5
+  max_attempts_per_query: 2
+evidence:
+  required: [title, url, publisher, published_at, excerpt, fetched_at, content_sha256]
+  rule: "搜索摘要不算证据；必须 web_fetch 原文并逐字摘录；无法抓取原文则记 not_found/blocked。"
+stop:
+  success: "找到并核验原文 → filled/partial，写 source"
+  conflict: "多来源互斥 → conflict，列 candidates，不裁决"
+  not_found: "达到查询预算仍无结果 → gap，写 searched 列表"
+  blocked: "需要客户/审批/内部权限 → blocked，写 blocked_by"
+forbidden:
+  - "用 web 结果补客户项目事实（投资、规模、用地、批复等）"
+  - "用搜索摘要冒充原文"
+  - "无限重试同一 query"
+  - "把 web 结果写成已批复/已取得"

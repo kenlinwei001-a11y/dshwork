@@ -1,0 +1,51 @@
+schema_version: "1.0"
+version: "2026-12-07"
+purpose: "写作专家发现缺少信息时，向抽取专家提出结构化缺口请求；不靠聊天，靠队列/事件。"
+artifact:
+  path: "_gaps/<run_id>/<gap_id>.json"
+  append_only: true
+fields:
+  gap_id: "G-<section>-<nnn>"
+  section: "5.2.1"
+  slot_id: "S-..."
+  need: "需要什么值/证据/判断"
+  why: "哪条 claim/段落需要"
+  source_class: "customer_fact | internal_project | public_standard | public_policy | public_data | calculation | approval"
+  blocking: "true/false"
+  attempted: ["已查过什么"]
+  status: "open | resolved | blocked | conflict"
+  owner: "extraction | client | approval"
+  value: "resolved 时填"
+  unit: null
+  source: "P-id / 标准条款 / URL / 计算 ID"
+  excerpt: "逐字摘录"
+  searched: ["query 列表"]
+  stage: "补齐阶段"
+  created_by: "chapter-writer"
+  resolved_by: "extraction"
+state_machine:
+  open:
+    - "extraction 接受 → resolved / blocked / conflict"
+    - "客户/审批类 → blocked(owner=client/approval)"
+  resolved: "写手填值，不重新打开"
+  blocked: "写手在正文批注披露，blocking=true 时该节不得发布"
+  conflict: "两侧并列，写手不裁决"
+writer_rules:
+  - "发现缺信息：先查已有融合产物/节包/证据；仍缺则发 gap request，不自己编、不用参考报告事实、不用 web 补客户事实。"
+  - "blocking=false 的缺口：可继续写其他段，但发布前必须 resolved 或按合同披露。"
+  - "blocking=true 的缺口：该节不得发布；其他节继续。"
+  - "不直接给抽取专家发长聊天；请求只写结构化字段。"
+extraction_rules:
+  - "按 source_class 选来源：客户资料→项目库→标准库→公开 web→计算。"
+  - "公开标准/政策/公开数据可自动 web；客户项目事实禁止 web 代替。"
+  - "预算内未找到：status=blocked，写 searched 与 stage；不得反复追问。"
+  - "多来源互斥：status=conflict，列 candidates，不裁决。"
+audit_rules:
+  - "发布前检查 blocking=true 的 gap 不得为 open/blocked。"
+  - "正文不得出现未披露的缺口值。"
+  - "参考报告不得作为 gap 的证据。"
+events:
+  - "gap.requested"
+  - "gap.resolved"
+  - "gap.blocked"
+  - "gap.conflict"

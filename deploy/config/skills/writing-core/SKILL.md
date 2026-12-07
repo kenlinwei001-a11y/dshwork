@@ -115,6 +115,67 @@ python3 "$HOME/.agents/skills/writing-core/scripts/docx_export.py" \
 - 标题、编号、字段、顺序、单位仍只认形包 Contract；参考不得改变结构。
 - 参考片段最多取 2–3 段，不要整份报告塞进上下文。
 
+## 目标驱动缺口闭合（P0）
+
+每个 `gap / not_found / partial` 必须有闭合结论，不能停在“不知道”。详见 `references/gap-closure.yaml`。
+
+闭合顺序：
+
+1. 客户资料（客户任务书/批复/图纸/纪要）
+2. 项目内部资料（报告上下文.db / 项目档案）
+3. 公开标准（标准号/名称/发布机构/条款；允许自动 web 检索）
+4. 公开政策（政策名称/发文机关/年份；允许自动 web 检索）
+5. 公开数据（统计年鉴/公开统计；允许 web 检索）
+6. 计算/推导（先备齐参数再算）
+7. 仍无法闭合 → gap（缺什么、责任方、补齐阶段）
+
+规则：
+
+- **客户项目事实禁止用 web 代替**：投资、规模、用地、批复、合同、客户名称等，只能客户提供。
+- 公开标准/政策/公开数据才允许自动触发 web；检索前先查项目库和标准库。
+- 搜索摘要不算证据；必须抓取原文并逐字摘录，记录 title/url/publisher/date/excerpt/hash。
+- 同一 gap 最多 5 个 query，同一 query 最多 2 次；超预算写 `not_found` + `searched` 列表。
+- 多来源互斥 → `conflict`，列 candidates，不裁决。
+- 需要客户/审批/权限 → `blocked`，写 `blocked_by`。
+- 不把 web 结果写成“已批复/已取得/已达标”。
+
+## 写作—抽取缺口互动（P0）
+
+写作专家发现缺少信息时，**不要自己编、不要用参考报告事实、不要用 web 补客户项目事实**；向抽取专家发结构化缺口请求。
+
+请求最小字段（详见 `references/gap-request.yaml`）：
+
+- `gap_id` / `section` / `slot_id`
+- `need`：需要什么值/证据/判断
+- `why`：哪条 claim/段落需要
+- `source_class`：customer_fact / internal_project / public_standard / public_policy / public_data / calculation / approval
+- `blocking`：是否阻塞本节发布
+- `attempted`：已查过什么
+- `status`：open / resolved / blocked / conflict
+
+规则：
+
+- 先查已有融合产物、节包、证据；仍缺才发请求。
+- `blocking=true`：该节不得发布，其他节继续。
+- `blocking=false`：可继续写其他段，发布前必须 resolved 或按合同披露。
+- 客户项目事实只能客户提供；公开标准/政策/公开数据由抽取专家按预算自动 web 检索。
+- 抽取返回 resolved 后写手才填值；blocked 时正文只写披露，不写猜测值。
+- 不通过长聊天传缺口；请求只走 `_gaps/<run_id>/<gap_id>.json` 或等价队列/事件。
+
+## 统一目标契约（P0）
+
+三个角色统一使用 **Goal / State / Actions / Evidence / Stop**，但循环方式不同。详见 `references/goal-contract.yaml`。
+
+- 抽取：`loop=react`，目标是槽位覆盖；允许查资料/web（仅公开信息）、计算、写 slot；不得写正文/裁决。
+- 写作：`loop=workflow_with_react_on_failure`，目标是 Section Contract + 门禁；只在门禁失败时进入“观察 findings → 局部修 → 复验”。
+- 审核：`loop=structured_judgment`，目标是 verdict；只读/复算/复核，不改稿、不裁决、不自评。
+
+统一规则：
+
+- 没有证据的结论不得进入下一步；没有明确停止条件不得无限循环。
+- 每个动作必须留下来源/产物/hash；缺口必须有结论或 blocked。
+- 不满足停止条件时，不得用“看起来可以”代替证据。
+
 ## 输入
 
 | 输入 | 必填 | 来源/路径 | 校验 |
